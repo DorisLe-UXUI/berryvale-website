@@ -353,16 +353,14 @@ POST = {'strawberry': ['pos-straw-berry', 'pos-straw-good', 'soc-straw-box', 'po
 
 def reviews():
     cards = ''
-    used = {k: 0 for k in POST}
     for img, name, city, k, when, txt, likes, comm, pos in REVIEWS:
         f = F[k]
-        post = POST[k][used[k] % len(POST[k])]; used[k] += 1
         cards += f'''<article class="xrev" style="--c:{f['c']}">
-  <header class="xrev__head"><span class="xrev__av xrev__av--char" style="background-image:url(assets/char-{k}.webp)"></span>
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-{img}.webp);background-position:{pos}"></span>
     <div><b>{name}</b><small>{when} · {city} · 🌐</small></div><span class="xrev__dots">•••</span></header>
   <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>{f['name']}</b></p>
   <p class="xrev__txt">{txt}</p>
-  <figure class="xrev__img"><img src="assets/soc/{post}.webp" alt="{f['name']} campaign poster" loading="lazy"><span class="xrev__tag"><img src="{A}{ICON[k]}.webp" alt="">{f['name']}</span></figure>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-{img}.webp" alt="{name} with a can of {f['name']}" loading="lazy"><span class="xrev__tag"><img src="{A}{ICON[k]}.webp" alt="">{f['name']}</span></figure>
   <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> {likes}</span><span>{comm} comments</span></footer>
   <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
 </article>'''
@@ -371,7 +369,7 @@ def reviews():
     <div class="xhead center">{tag('#TasteTheValley')}
       {sprigs('<h2 class="display display--xl reveal">Straight from<br><span class="red">the valley crowd.</span></h2>')}
       <p class="lead">Picnics, patios and backyard parties — here’s how Berryvale fans are sipping. Share yours with <b>#TasteTheValley</b> and tag <b>@berryvalecraft</b>.</p></div>
-    <div class="xreviews__feat"><img src="assets/soc/ph-variety-life.webp" alt="The Berryvale 4-pack carrier on a market table" loading="lazy">
+    <div class="xreviews__feat"><img src="assets/ugc/ugc-4.webp" alt="The four Berryvale cans with fresh fruit" loading="lazy">
       <div><span class="kicker">Rated by the valley</span><b class="xreviews__score">★★★★★</b><p>“Real fruit, real herbs, really good.”</p><a href="products.html#shop" class="btn btn--red btn--sm">Try the 4-Pack <span class="arrow">→</span></a></div></div>
     <div class="xreviews__rail" data-rail><div class="xreviews__track">{cards}{cards.replace('<article class="xrev"', '<article aria-hidden="true" class="xrev"')}</div></div>
     <p class="xreviews__hint">← Swipe or hover to pause →</p>
