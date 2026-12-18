@@ -4,7 +4,7 @@ It writes the 7 pages into ../site/
 """
 import os
 OUT = os.path.join(os.path.dirname(__file__), '..', 'site')
-V = '64'  # cache-busting version for css/js
+import time as _t; V = str(int(_t.time()))  # cache-busting: changes every build so phones never keep old css/js
 
 FLAVORS = [
     dict(key='strawberry', no='01', name='Strawberry Fizz', l1='Strawberry', l2='Fizz', style='Wild Berry Apéritif', emoji='🍓', c='#B4252F', bg='#F2C9B4',
