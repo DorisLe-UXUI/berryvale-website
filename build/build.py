@@ -115,11 +115,11 @@ def chrome(active, page):
   <img class="agegate__bg" src="{A}age-bg.webp" alt="">
   <div class="ticket ticket--img">
     <img class="ticket__art" src="{A}age-card.webp" alt="Berryvale — Admit one to the valley">
-    <h2 id="ag-title" class="sr">Are you 18 or older?</h2>
+    <h2 id="ag-title" class="sr">Are you 21 or older?</h2>
     <button class="ticket__hit ticket__hit--yes" data-age="yes" aria-label="Yes, pour me one!"></button>
     <button class="ticket__hit ticket__hit--no" data-age="no" aria-label="Not yet"></button>
   </div>
-  <p class="ticket__no" hidden>Come back when you’re 18 — the valley will wait for you. 🍓</p>
+  <p class="ticket__no" hidden>Come back when you’re 21 — the valley will wait for you. 🍓</p>
 </div>
 <div class="loader" id="loader" aria-hidden="true"><div class="loader__rays"></div><div class="loader__dots"></div><div class="loader__pop"><img class="loader__fr" src="{A}fr-strawberry.webp" alt="" style="--x:-30vmin;--y:-22vmin;--r:-24deg"><img class="loader__fr" src="{A}fr-melonwedge.webp" alt="" style="--x:30vmin;--y:-20vmin;--r:18deg"><img class="loader__fr" src="{A}fr-blueberries.webp" alt="" style="--x:-33vmin;--y:16vmin;--r:12deg"><img class="loader__fr" src="{A}fr-pinewedge.webp" alt="" style="--x:32vmin;--y:17vmin;--r:-14deg"><img class="loader__fr" src="{A}fr-leaf.webp" alt="" style="--x:-14vmin;--y:30vmin;--r:40deg"><img class="loader__fr" src="{A}fr-strawhalf.webp" alt="" style="--x:16vmin;--y:-31vmin;--r:-30deg"><img class="loader__burst2" src="{A}pssht.webp" alt=""></div></div>
 <div class="curtain" aria-hidden="true"><img src="{A}curtain.webp" alt=""></div>
@@ -148,7 +148,7 @@ def chrome(active, page):
       <div class="crow"><span>Delivery</span><b id="cship">$0.00</b></div>
       <div class="crow crow--total"><span>Total</span><b id="ctotal">$0.00</b></div>
       <button class="btn btn--red cart__go" id="checkoutbtn">Checkout <span class="arrow">→</span></button>
-      <p class="cart__note">18+ only · ID may be checked on delivery</p>
+      <p class="cart__note">21+ only · ID may be checked on delivery</p>
     </footer>
   </div>
 </aside>
@@ -172,7 +172,7 @@ def chrome(active, page):
         <label class="payopt"><input type="radio" name="pay" value="Cash on delivery" checked><span><b>Cash on delivery</b><small>Pay the courier when your Berryvale arrives</small></span></label>
         <label class="payopt"><input type="radio" name="pay" value="Bank transfer"><span><b>Bank transfer</b><small>We’ll send transfer details with your order email</small></span></label>
       </fieldset>
-      <label class="agecheck"><input type="checkbox" required> I confirm I am 18 or older and will drink responsibly.</label>
+      <label class="agecheck"><input type="checkbox" required> I confirm I am 21 or older and will drink responsibly.</label>
       <button class="btn btn--red co-submit" type="submit"><span class="co-label">Place order · <span data-total>$0.00</span></span><span class="co-wait">Sending your order<i></i></span></button>
     </form>
     <div class="bill" id="bill">
@@ -223,7 +223,7 @@ FOOT = f'''</main>
     </div>
   </div>
   <div class="footer__big" aria-hidden="true"><span>★</span> Taste the Valley <span>★</span></div>
-  <div class="footer__legal wrap"><span>© 2026 Berryvale Craft Cocktails</span><span>18+ only · Please drink responsibly · Do not drink and drive</span></div>
+  <div class="footer__legal wrap"><span>© 2026 Berryvale Craft Cocktails</span><span>21+ only · Please drink responsibly · Do not drink and drive</span></div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -497,7 +497,7 @@ def page_story():
       <span class="bcover__sub">Wild at heart · Crafted by hand</span>
       <div class="bcover__chars"><img src="assets/char-strawberry.webp" alt=""><img src="assets/char-watermelon.webp" alt=""><img src="assets/char-blueberry.webp" alt=""><img src="assets/char-pineapple.webp" alt=""></div>
       <span class="bcover__open">Tap to open ↻</span></div></div>'''
-    back = f'''<div class="bcover bcover--back"><div class="bcover__frame"><img src="assets/logo.webp" alt="" class="bcover__logo"><span class="bcover__sub">Taste the valley ✦ 18+ · Drink responsibly</span>{stamp('abv', 'bcover__stamp')}</div></div>'''
+    back = f'''<div class="bcover bcover--back"><div class="bcover__frame"><img src="assets/logo.webp" alt="" class="bcover__logo"><span class="bcover__sub">Taste the valley ✦ 21+ · Drink responsibly</span>{stamp('abv', 'bcover__stamp')}</div></div>'''
     BB = [('Born at the edge of an orchard', 'Our story'), ('Five honest steps from field to fizz', 'Farm to can'), ('Real fruit. Real herbs. Real good times.', 'Mission & vision'),
           ('If Berryvale walked into a party', 'Personality'), ('Three lines we live by', 'Taglines'), ('Four friends, four flavours', 'The crew'),
           ('Rosie & Mel', 'Characters'), ('Blu & Pina', 'Characters'), ('Strawberry Fizz', 'Flavour No. 01'), ('Watermelon Splash', 'Flavour No. 02'),
@@ -739,7 +739,7 @@ def page_products():
       <div><b>💵</b><span><strong>Cash on delivery</strong> or bank transfer</span></div>
       <div><b>🔞</b><span><strong>ID checked</strong> on delivery · drink responsibly</span></div>
     </div>
-    <p class="shop__note">Sold only to adults aged 18+ (21+ where required by law). Prices in USD, sales tax included.</p>
+    <p class="shop__note">Sold only to adults aged 21+. Prices in USD, sales tax included.</p>
   </div>
 </section>
 {find_block()}
@@ -818,7 +818,7 @@ def page_faq():
         ('Serving &amp; storage', [('How should I serve it?', 'Ice-cold. Pour over plenty of ice with a sprig of mint or a slice of fruit, or enjoy straight from the can.'),
                                    ('How should I store it?', 'Store in a cool, dry place away from direct sunlight. Chill before serving. Do not freeze.')]),
         ('Buying', [('Where can I buy it?', 'Berryvale is available at supermarkets and convenience stores nationwide, and right here in our online shop.'),
-                    ('Who can buy Berryvale?', 'Berryvale contains alcohol and is sold only to adults aged 18 and over. Please drink responsibly — never drink and drive.'),
+                    ('Who can buy Berryvale?', 'Berryvale contains alcohol and is sold only to adults aged 21 and over. Please drink responsibly — never drink and drive.'),
                     ('Do you do events or wholesale?', 'We’d love to! Send us a message below with your event or venue details and our team will get back to you.')]),
     ]
     faq = ''
