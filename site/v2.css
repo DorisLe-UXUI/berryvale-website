@@ -1827,3 +1827,4 @@ html,body{overflow-x:clip}
 .fruitrain__f,.dfruit,.loader__fr,.boomfx__f,.xdeco,img[src*="fr-"],img[src*="deco-"]{object-fit:contain}
 img[src*="/lc-"]{object-fit:contain}
 .xpack__img img{opacity:1;transform:none}
+.xrecipe__img img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}

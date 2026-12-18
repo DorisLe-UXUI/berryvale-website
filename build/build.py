@@ -757,7 +757,7 @@ def page_serve():
     rc = ''
     for i, (k, n, g, st) in enumerate(R):
         li = ''.join(f'<li>{x}</li>' for x in st)
-        rc += f'''<article class="xrecipe" style="--c:{F[k]['c']}"><div class="xrecipe__img"><img src="{A}recipe-{i+1}.webp" alt=""></div>
+        rc += f'''<article class="xrecipe" style="--c:{F[k]['c']}"><div class="xrecipe__img"><img src="assets/soc/ph-{k}.webp" alt="{F[k]['name']} with fresh fruit"></div>
   <div class="xrecipe__body"><small>with {F[k]['name']}</small><h3>{n}</h3><ol>{li}</ol><span class="xrecipe__glass">{g}</span></div></article>'''
     pt = ''.join(f'<div><h4><img src="{A}{ICON[f["key"]]}.webp" alt="">{f["l1"]}</h4><ul>' + ''.join(f'<li>{x}</li>' for x in p) + f'</ul><img src="{A}{ICON[f["key"]]}.webp" alt="" class="xnibble__ico"></div>' for f, p in zip(FLAVORS, [
         ['Burrata &amp; tomatoes', 'Salty potato crisps', 'Prosciutto &amp; melon'], ['Feta &amp; olive salad', 'Grilled prawns', 'Fresh spring rolls'],
