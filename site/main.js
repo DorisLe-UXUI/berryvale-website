@@ -280,12 +280,16 @@
       cur = (i + tabs.length) % tabs.length;
       tabs.forEach((t, j) => { t.classList.toggle('is-on', j === cur); t.setAttribute('aria-selected', j === cur); $('.xfilm__p i', t).style.width = '0%'; });
       const k = tabs[cur].dataset.filmK;
-      film.poster = `assets/film/${k}.webp`;
+      film.poster = `assets/film/${k}.jpg`;
       film.src = `assets/film/${k}${hd ? '' : '-720'}.mp4`;
       name.textContent = tabs[cur].dataset.name;
       film.closest('.xfilm__screen').classList.remove('is-cut'); void film.offsetWidth; film.closest('.xfilm__screen').classList.add('is-cut');
       if (play) film.play().catch(() => {});
     };
+    const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'xfilm__snd';
+    const paintS = () => { sb.innerHTML = film.muted ? '<i>🔇</i> Tap for sound' : '<i>🔊</i> Sound on'; sb.setAttribute('aria-pressed', !film.muted); };
+    sb.addEventListener('click', () => { film.muted = !film.muted; paintS(); film.play().catch(() => {}); });
+    film.closest('.xfilm__screen').appendChild(sb); paintS();
     tabs.forEach((t, i) => t.addEventListener('click', () => set(i, true)));
     film.addEventListener('timeupdate', () => {
       const p = film.duration ? film.currentTime / film.duration * 100 : 0;
@@ -322,7 +326,7 @@
       }
       if (window.BVBoom && boom.classList.contains('is-3d')) {   // clean 3D can + fruit burst instead of the clip
         window.BVBoom(s, local); boomFx(s, local);
-        if (window.gsap) { const on = local > .2 && local < .5; gsap.to('.boom__sfx', { opacity: on ? 1 : 0, scale: on ? 1 : 0, rotate: on ? -8 : -40, duration: .35, ease: on ? 'back.out(3)' : 'power2.in', overwrite: 'auto' }); }
+        if (window.gsap) { const on = local > .18 && local < .55; gsap.to('.boom__sfx', { opacity: on ? 1 : 0, scale: on ? 1 : 0, rotate: on ? -8 : -40, duration: .22, ease: on ? 'back.out(3)' : 'power2.in', overwrite: 'auto' }); }
         return;
       }
       const im = b.sq.nearest(Math.round(local * 63)); if (!im) return;
@@ -354,9 +358,9 @@
     const boomFx = (s, local) => {
       if (!bits.length) return;
       if (s !== fxSeg) { fxSeg = s; bits.forEach((b, i) => (b.im.src = `assets/cv/${FX[BOOM[s].k][i]}.webp`)); }
-      const wide = innerWidth > innerHeight * 1.15, cx = wide ? 64 : 50, cy = wide ? 50 : 26;
+      const wide = innerWidth > innerHeight * 1.15, cx = wide ? 64 : 50, cy = wide ? 50 : 30;
       const t = Math.min(1, Math.max(0, (local - .1) / .38)), e = 1 - Math.pow(1 - t, 3);
-      const out = Math.min(1, Math.max(0, (local - .82) / .16));
+      const out = s === NB - 1 ? 0 : Math.min(1, Math.max(0, (local - .93) / .07));
       const R = Math.min(innerWidth, innerHeight) * (wide ? .42 : .48);
       bits.forEach(b => {
         const dist = R * b.d * (e + local * .18), x = Math.cos(b.a) * dist, y = Math.sin(b.a) * dist * .8 + out * 120;
@@ -440,6 +444,8 @@
       tabs.forEach((t, j) => j !== cur && t.style.setProperty('--p', 0));
       vids.forEach((v, j) => { if (j !== cur) v.pause(); });
       const v = vids[cur]; if (!v.src) v.src = v.dataset.psrc; try { v.currentTime = 0; } catch (_) {} if (seen) v.play().catch(() => {});
+      const SND = ['ice', 'add', 'pour', 'clink'];
+      if (seen && window.__bvGesture && window.BVSfx && pl.closest('.xritual, .xserves')) setTimeout(() => { if (vids[cur] === v && !v.paused) window.BVSfx(SND[cur % 4]); }, 450);
       const nx = vids[(cur + 1) % vids.length]; if (!nx.src) { nx.preload = 'auto'; nx.src = nx.dataset.psrc; }
       if (window.gsap) { gsap.fromTo(sfx[cur], { scale: 0, rotate: -40 }, { scale: 1, rotate: -8, duration: .6, delay: .5, ease: 'back.out(3)' }); gsap.fromTo(caps[cur], { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' }); }
     };
@@ -849,7 +855,7 @@
       'main section p:not(.bpage p)', 'main section .btn', 'main section img:not(.bpage img):not(.bcover img):not(.xrev img):not(.pcan):not(.reel__title):not(.reel__ribbon)',
       'main section .xpd__char', 'main section .xspecs > div', 'main section .note', 'main section .xpd__meta > div', 'main section .qty',
       'main section .xfaq__item', 'main section details', 'main section li', 'main section figure', 'main section .card', 'main section table tr'].join(',');
-    const els = $$(SEL).filter(el => !el.closest('.reel, .xhero, .xshero, .xbook, .boom__pin, .xreviews__rail, header, footer, .marquee, .xjump, .cartdrawer, .modal, .product__buy, .xpd__buy, .xfilm__tabs')
+    const els = $$(SEL).filter(el => !el.closest('.reel, .xhero, .xshero, .xbook, .boom__pin, .xreviews__rail, header, footer, .marquee, .xjump, .cartdrawer, .modal, .product__buy, .xpd__buy, .xfilm__tabs, .xpack__img, .xpack__pick, .xrev')
       && !gsap.getTweensOf(el).length && !(el.parentElement && gsap.getTweensOf(el.parentElement).length) && el.getBoundingClientRect().top > innerHeight * .9);
     gsap.set(els, { opacity: 0, y: 46 });
     ScrollTrigger.batch(els, { start: 'top 92%', once: true,
@@ -931,4 +937,28 @@
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
   if (document.readyState === 'complete') fit(); else addEventListener('load', fit);
   document.fonts && document.fonts.ready.then(fit);
+})();
+
+/* shop: flavour picker swaps the box photo and what goes into the basket; the single can follows its dropdown */
+(() => {
+  const NM = { strawberry: 'Strawberry Fizz', watermelon: 'Watermelon Splash', blueberry: 'Blueberry Kiss', pineapple: 'Pineapple Paradise', variety: 'Mix' };
+  const BASE = { pack4: '4-Pack', pack12: 'Market Crate 12', pack24: '24 Carton' };
+  document.querySelectorAll('.xpack').forEach(card => {
+    const img = card.querySelector('.xpack__img img'), add = card.querySelector('.addcart');
+    const swap = src => { if (!img || img.getAttribute('src') === src) return; img.style.opacity = 0; const n = new Image(); n.onload = () => { img.src = src; img.style.opacity = 1; }; n.src = src; };
+    const sel = card.querySelector('.product__sel');
+    if (sel && img && img.hasAttribute('data-single-img')) sel.addEventListener('change', () => { swap(`assets/soc/ph-${sel.value}.webp`); img.alt = `A can of ${NM[sel.value]}`; });
+    const opts = card.querySelectorAll('.xpack__opt');
+    if (!opts.length || !add) return;
+    const base = add.dataset.id.split('-')[0];
+    opts.forEach(o => o.addEventListener('click', () => {
+      opts.forEach(x => x.classList.toggle('is-on', x === o));
+      const k = o.dataset.k;
+      swap(o.dataset.img);
+      add.dataset.id = k === 'variety' ? base : `${base}-${k}`;
+      add.dataset.name = `${BASE[base]} · ${NM[k]}`;
+      add.dataset.img = o.dataset.img;
+      if (img) img.alt = `Berryvale ${BASE[base]} — ${NM[k]}`;
+    }));
+  });
 })();

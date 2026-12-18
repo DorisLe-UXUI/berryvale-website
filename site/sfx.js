@@ -8,7 +8,9 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const init = () => {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
     try { ctx = new AC(); } catch (e) { return false; }
+    try { const b = ctx.createBuffer(1, 1, 22050), s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0); } catch (e) {}
     master = ctx.createGain(); master.gain.value = .55; master.connect(ctx.destination);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 1.2, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -35,10 +37,14 @@
       tone(660, 660, .16, .08, 'triangle', .34); tone(990, 990, .22, .07, 'triangle', .42);
     },
     flip() { noise(.32, .2, 'bandpass', 900, .6, 0, 3200); noise(.07, .12, 'highpass', 2500, .5, .26); },
-    whoosh() { noise(.6, .16, 'bandpass', 300, .7, 0, 1800); }
+    whoosh() { noise(.6, .16, 'bandpass', 300, .7, 0, 1800); },
+    ice() { for (let i = 0; i < 6; i++) { const d = i * .09 + Math.random() * .05; tone(2400 + Math.random() * 1800, 1800 + Math.random() * 900, .12, .09, 'sine', d); noise(.03, .07, 'highpass', 4000, .8, d); } },
+    pour() { noise(1.3, .2, 'bandpass', 700, .9, 0, 1300); for (let i = 0; i < 10; i++) tone(500 + Math.random() * 700, 900 + Math.random() * 600, .05, .04, 'sine', .15 + i * .11); },
+    clink() { tone(1760, 1740, .9, .16, 'sine'); tone(2637, 2600, .7, .09, 'sine', .003); tone(3520, 3500, .5, .05, 'triangle', .006); tone(1760, 1745, .7, .1, 'sine', .14); }
   };
   const play = k => { if (!on || reduce && k === 'hover') return; if (init()) S[k](); };
   window.BVSfx = play;
+  window.BVSoundOn = () => on;
 
   // toggle
   const btn = document.createElement('button');
@@ -48,7 +54,11 @@
     : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6" fill="none"/></svg>'; };
   btn.addEventListener('click', () => { on = !on; localStorage.setItem('bv-sound', on ? 'on' : 'off'); paint(); if (on) play('click'); });
   paint();
-  const mount = () => document.body.appendChild(btn);
+  const mount = () => {   // lives in the nav next to the menu button, never over the content
+    const nr = document.querySelector('.nav__right'), bg = document.querySelector('#burger');
+    if (nr) { btn.classList.add('sndtog--nav'); nr.insertBefore(btn, bg && bg.parentElement === nr ? bg : null); }
+    else document.body.appendChild(btn);
+  };
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
 
   // wiring
@@ -70,6 +80,6 @@
     else play('click');
   }, true);
   // unlock the context on the first gesture so the very first sound is not swallowed
-  const unlock = () => { if (on) init(); removeEventListener('pointerdown', unlock, true); removeEventListener('keydown', unlock, true); };
-  addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true);
+  const unlock = () => { if (on) init(); ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => removeEventListener(ev, unlock, true)); window.__bvGesture = true; };
+  ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, unlock, true));
 })();

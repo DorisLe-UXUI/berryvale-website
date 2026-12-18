@@ -344,20 +344,20 @@
       <p class="xfilm__sub">Four short films, one for each character. Pick a flavour and roll the tape.</p></div>
     <div class="xfilm__grid">
       <div class="xfilm__screen">
-        <video class="xfilm__v" muted playsinline preload="none" poster="assets/film/strawberry.webp" aria-label="Berryvale product film" data-film></video>
+        <video class="xfilm__v" muted playsinline preload="none" poster="assets/film/strawberry.jpg" aria-label="Berryvale product film" data-film></video>
         <span class="xfilm__rec"><i></i> Now pouring</span>
         <span class="xfilm__now" data-film-name>Strawberry Fizz</span>
         <div class="xfilm__bar"><i data-film-bar></i></div>
       </div>
       <ul class="xfilm__tabs" role="tablist">
         <li><button class="xfilm__tab is-on" role="tab" aria-selected="true" data-film-k="strawberry" data-name="Strawberry Fizz">
-          <img src="assets/film/photo-strawberry.webp" alt="Strawberry Fizz can with fresh strawberries" loading="lazy">
+          <img src="assets/soc/ph-strawberry.webp" alt="Strawberry Fizz can with fresh strawberries" loading="lazy">
           <span class="xfilm__t"><b>Strawberry Fizz</b><small>Wild berry apéritif, poured over crystal.</small></span><span class="xfilm__p"><i></i></span></button></li><li><button class="xfilm__tab" role="tab" aria-selected="false" data-film-k="watermelon" data-name="Watermelon Splash">
-          <img src="assets/film/photo-watermelon.webp" alt="Watermelon Splash can with fresh watermelon" loading="lazy">
+          <img src="assets/soc/ph-watermelon.webp" alt="Watermelon Splash can with fresh watermelon" loading="lazy">
           <span class="xfilm__t"><b>Watermelon Splash</b><small>Sliced on the farm, served over ice.</small></span><span class="xfilm__p"><i></i></span></button></li><li><button class="xfilm__tab" role="tab" aria-selected="false" data-film-k="blueberry" data-name="Blueberry Kiss">
-          <img src="assets/film/photo-blueberry.webp" alt="Blueberry Kiss can with fresh blueberries" loading="lazy">
+          <img src="assets/soc/ph-blueberry.webp" alt="Blueberry Kiss can with fresh blueberries" loading="lazy">
           <span class="xfilm__t"><b>Blueberry Kiss</b><small>Blueberries drop in. Bubbles rise.</small></span><span class="xfilm__p"><i></i></span></button></li><li><button class="xfilm__tab" role="tab" aria-selected="false" data-film-k="pineapple" data-name="Pineapple Paradise">
-          <img src="assets/film/photo-pineapple.webp" alt="Pineapple Paradise can with fresh pineapple" loading="lazy">
+          <img src="assets/soc/ph-pineapple.webp" alt="Pineapple Paradise can with fresh pineapple" loading="lazy">
           <span class="xfilm__t"><b>Pineapple Paradise</b><small>A fresh cut, a touch of Amaro.</small></span><span class="xfilm__p"><i></i></span></button></li>
       </ul>
     </div>
@@ -371,31 +371,33 @@
     <div class="xshop__grid">
       <article class="product xpack">
         <span class="xpack__badge">Try one</span>
-        <div class="xpack__img"><img src="assets/cv/pack-single.webp" alt="A single can of Berryvale"></div>
+        <div class="xpack__img"><img src="assets/soc/ph-strawberry.webp" alt="A can of Strawberry Fizz with fresh strawberries" data-single-img></div>
         <h3>The Single</h3><p>One 330 ml can, any flavour. For the curious.</p>
         <select class="product__sel" aria-label="Choose flavour"><option value="strawberry">Strawberry Fizz</option><option value="watermelon">Watermelon Splash</option><option value="blueberry">Blueberry Kiss</option><option value="pineapple">Pineapple Paradise</option></select>
         <div class="product__buy"><span class="price">$4.99</span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="48" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-single data-price="4.99">Add +</button></div>
       </article>
       <article class="product xpack xpack--hero">
         <span class="xpack__ribbon">Best seller</span>
-        <div class="xpack__img"><img src="assets/cv/box-4.webp" alt="Berryvale Variety Pack: 4 × 330 ml cans in a carry box"></div>
-        <h3>Variety 4-Pack</h3><p>One of each flavour in a carry box. The perfect intro to Berryvale.</p>
-        <ul class="xpack__inc"><li><img src="assets/cv/fr-strawberry.webp" alt="">Strawberry</li><li><img src="assets/cv/fr-melon.webp" alt="">Watermelon</li><li><img src="assets/cv/fr-blueberries.webp" alt="">Blueberry</li><li><img src="assets/cv/fr-pinering.webp" alt="">Pineapple</li></ul>
-        <div class="product__buy"><span class="price">$17.99 <s>$19.96</s></span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="24" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-id="pack4" data-name="Variety 4-Pack" data-price="17.99" data-img="assets/cv/box-4.webp">Add +</button></div>
+        <div class="xpack__img"><img src="assets/soc/pk4-variety.webp" alt="Berryvale 4-pack carry box"></div>
+        <h3>The 4-Pack</h3><p>Four cans in a kraft carry box — mix all four or pick your favourite.</p>
+        <div class="xpack__pick" role="group" aria-label="Choose a 4-pack"><button type="button" class="xpack__opt is-on" data-k="variety" data-img="assets/soc/pk4-variety.webp">Mix</button><button type="button" class="xpack__opt" data-k="strawberry" data-img="assets/soc/pk4-strawberry.webp" aria-label="Strawberry Fizz"><img src="assets/cv/fr-strawberry.webp" alt=""></button><button type="button" class="xpack__opt" data-k="watermelon" data-img="assets/soc/pk4-watermelon.webp" aria-label="Watermelon Splash"><img src="assets/cv/fr-melon.webp" alt=""></button><button type="button" class="xpack__opt" data-k="blueberry" data-img="assets/soc/pk4-blueberry.webp" aria-label="Blueberry Kiss"><img src="assets/cv/fr-blueberries.webp" alt=""></button><button type="button" class="xpack__opt" data-k="pineapple" data-img="assets/soc/pk4-pineapple.webp" aria-label="Pineapple Paradise"><img src="assets/cv/fr-pinering.webp" alt=""></button></div>
+        <div class="product__buy"><span class="price">$17.99 <s>$19.96</s></span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="24" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-id="pack4" data-name="4-Pack · Mix" data-price="17.99" data-img="assets/soc/pk4-variety.webp">Add +</button></div>
       </article>
       <article class="product xpack">
         <span class="xpack__badge">Party mode</span>
-        <div class="xpack__img"><img src="assets/cv/box-12.webp" alt="Berryvale Variety Pack: 12 × 330 ml cans"></div>
-        <h3>Variety 12-Pack</h3><p>Three of each flavour. For picnics, rooftops and long tables.</p>
+        <div class="xpack__img"><img src="assets/cv/box-12.webp" alt="Berryvale 12-can market crate"></div>
+        <h3>Market Crate · 12</h3><p>Twelve cans — mix all four or stock up on one. For picnics and long tables.</p>
+        <div class="xpack__pick" role="group" aria-label="Choose a crate"><button type="button" class="xpack__opt is-on" data-k="variety" data-img="assets/cv/box-12.webp">Mix</button><button type="button" class="xpack__opt" data-k="strawberry" data-img="assets/soc/pk12-strawberry.webp" aria-label="Strawberry Fizz"><img src="assets/cv/fr-strawberry.webp" alt=""></button><button type="button" class="xpack__opt" data-k="watermelon" data-img="assets/soc/pk12-watermelon.webp" aria-label="Watermelon Splash"><img src="assets/cv/fr-melon.webp" alt=""></button><button type="button" class="xpack__opt" data-k="blueberry" data-img="assets/soc/pk12-blueberry.webp" aria-label="Blueberry Kiss"><img src="assets/cv/fr-blueberries.webp" alt=""></button><button type="button" class="xpack__opt" data-k="pineapple" data-img="assets/soc/pk12-pineapple.webp" aria-label="Pineapple Paradise"><img src="assets/cv/fr-pinering.webp" alt=""></button></div>
         <span class="xpack__save">Save 17%</span>
-        <div class="product__buy"><span class="price">$49.99 <s>$59.88</s></span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-id="pack12" data-name="Variety 12-Pack" data-price="49.99" data-img="assets/cv/box-12.webp">Add +</button></div>
+        <div class="product__buy"><span class="price">$49.99 <s>$59.88</s></span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-id="pack12" data-name="Market Crate 12 · Mix" data-price="49.99" data-img="assets/cv/box-12.webp">Add +</button></div>
       </article>
       <article class="product xpack">
         <span class="xpack__badge">Best value</span>
-        <div class="xpack__img"><img src="assets/cv/box-24.webp" alt="Berryvale 24-can Variety Pack"></div>
-        <h3>Variety 24-Pack</h3><p>Six of each flavour — stock the fridge for the whole season.</p>
+        <div class="xpack__img"><img src="assets/cv/box-24.webp" alt="Berryvale 24-can carton"></div>
+        <h3>The 24 Carton</h3><p>Twenty-four cans — the full mix or one flavour all season.</p>
+        <div class="xpack__pick" role="group" aria-label="Choose a carton"><button type="button" class="xpack__opt is-on" data-k="variety" data-img="assets/cv/box-24.webp">Mix</button><button type="button" class="xpack__opt" data-k="strawberry" data-img="assets/soc/pk24-strawberry.webp" aria-label="Strawberry Fizz"><img src="assets/cv/fr-strawberry.webp" alt=""></button><button type="button" class="xpack__opt" data-k="watermelon" data-img="assets/soc/pk24-watermelon.webp" aria-label="Watermelon Splash"><img src="assets/cv/fr-melon.webp" alt=""></button><button type="button" class="xpack__opt" data-k="blueberry" data-img="assets/soc/pk24-blueberry.webp" aria-label="Blueberry Kiss"><img src="assets/cv/fr-blueberries.webp" alt=""></button><button type="button" class="xpack__opt" data-k="pineapple" data-img="assets/soc/pk24-pineapple.webp" aria-label="Pineapple Paradise"><img src="assets/cv/fr-pinering.webp" alt=""></button></div>
         <span class="xpack__save">Save 21%</span>
-        <div class="product__buy"><span class="price">$94.99 <s>$119.76</s></span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="6" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-id="pack24" data-name="Variety 24-Pack" data-price="94.99" data-img="assets/cv/box-24.webp">Add +</button></div>
+        <div class="product__buy"><span class="price">$94.99 <s>$119.76</s></span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="6" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-id="pack24" data-name="24 Carton · Mix" data-price="94.99" data-img="assets/cv/box-24.webp">Add +</button></div>
       </article>
     </div>
     <div class="xperks">

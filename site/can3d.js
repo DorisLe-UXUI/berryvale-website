@@ -140,7 +140,7 @@
     const r = stage.getBoundingClientRect(); W = Math.max(1, r.width); Hh = Math.max(1, r.height);
     renderer.setSize(W, Hh, false); cam.aspect = W / Hh;
     const vf = T.MathUtils.degToRad(cam.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
-    const needW = 4.35, needH = 3.0;
+    const portrait = cam.aspect < 1, needW = portrait ? 5.1 : 4.35, needH = 3.0;
     const d = Math.max((needW / 2) / Math.tan(hf / 2), (needH / 2) / Math.tan(vf / 2));
     cam.userData.d = d; cam.updateProjectionMatrix();
   };
@@ -281,9 +281,9 @@
     renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.position.set(0, .25, 9); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
     const visH = 2 * Math.tan(T.MathUtils.degToRad(cam.fov / 2)) * 9, visW = visH * cam.aspect;
     const wide = W > Hh * 1.15;
-    const want = (wide ? .6 : .4) * visH;            // can height on screen
+    const want = (wide ? .6 : .32) * visH;            // can height on screen
     holder.scale.setScalar(want / H);
-    holder.position.set(wide ? (.64 - .5) * visW : 0, wide ? -visH * .03 : visH * .24, 0);
+    holder.position.set(wide ? (.64 - .5) * visW : 0, wide ? -visH * .03 : visH * .2, 0);
   }
   new ResizeObserver(frame).observe(pin);
 

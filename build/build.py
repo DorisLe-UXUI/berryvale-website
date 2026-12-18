@@ -345,16 +345,24 @@ REVIEWS = [
 ]
 
 
+POST = {'strawberry': ['pos-straw-berry', 'pos-straw-good', 'soc-straw-box', 'pos-straw-world', 'pos-ed-straw'],
+        'watermelon': ['pos-melon-summer', 'soc-melon-box', 'pos-melon-splash', 'pos-ed-melon'],
+        'blueberry': ['pos-blue-magic', 'soc-blue-box', 'pos-blue-dream', 'pos-ed-blue'],
+        'pineapple': ['pos-pine-find', 'soc-pine-box', 'pos-pine-paradise', 'pos-ed-pine']}
+
+
 def reviews():
     cards = ''
+    used = {k: 0 for k in POST}
     for img, name, city, k, when, txt, likes, comm, pos in REVIEWS:
         f = F[k]
+        post = POST[k][used[k] % len(POST[k])]; used[k] += 1
         cards += f'''<article class="xrev" style="--c:{f['c']}">
-  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-{img}.webp);background-position:{pos}"></span>
+  <header class="xrev__head"><span class="xrev__av xrev__av--char" style="background-image:url(assets/char-{k}.webp)"></span>
     <div><b>{name}</b><small>{when} · {city} · 🌐</small></div><span class="xrev__dots">•••</span></header>
   <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>{f['name']}</b></p>
   <p class="xrev__txt">{txt}</p>
-  <figure class="xrev__img"><img src="assets/ugc/ugc-{img}.webp" alt="{name} with a can of {f['name']}" loading="lazy"><span class="xrev__tag"><img src="{A}{ICON[k]}.webp" alt="">{f['name']}</span></figure>
+  <figure class="xrev__img"><img src="assets/soc/{post}.webp" alt="{f['name']} campaign poster" loading="lazy"><span class="xrev__tag"><img src="{A}{ICON[k]}.webp" alt="">{f['name']}</span></figure>
   <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> {likes}</span><span>{comm} comments</span></footer>
   <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
 </article>'''
@@ -363,7 +371,7 @@ def reviews():
     <div class="xhead center">{tag('#TasteTheValley')}
       {sprigs('<h2 class="display display--xl reveal">Straight from<br><span class="red">the valley crowd.</span></h2>')}
       <p class="lead">Picnics, patios and backyard parties — here’s how Berryvale fans are sipping. Share yours with <b>#TasteTheValley</b> and tag <b>@berryvalecraft</b>.</p></div>
-    <div class="xreviews__feat"><img src="assets/ugc/ugc-4.webp" alt="The four Berryvale cans with fresh fruit" loading="lazy">
+    <div class="xreviews__feat"><img src="assets/soc/ph-variety-life.webp" alt="The Berryvale 4-pack carrier on a market table" loading="lazy">
       <div><span class="kicker">Rated by the valley</span><b class="xreviews__score">★★★★★</b><p>“Real fruit, real herbs, really good.”</p><a href="products.html#shop" class="btn btn--red btn--sm">Try the 4-Pack <span class="arrow">→</span></a></div></div>
     <div class="xreviews__rail" data-rail><div class="xreviews__track">{cards}{cards.replace('<article class="xrev"', '<article aria-hidden="true" class="xrev"')}</div></div>
     <p class="xreviews__hint">← Swipe or hover to pause →</p>
@@ -453,7 +461,7 @@ def page_home():
   </div>
 </section>
 
-<section class="xstats"><img src="{A}statsband.webp" alt="100% natural fruit · 5% alc. vol. · 0 artificial anything · 330 ml of golden hour · 4 characters to collect"></section>
+<section class="xstats"><div class="xstats__track"><img src="{A}statsband.webp" alt="100% natural fruit · 5% alc. vol. · 0 artificial anything · 330 ml of golden hour · 4 characters to collect"><img class="xstats__dup" src="{A}statsband.webp" alt="" aria-hidden="true"></div></section>
 
 <section class="xritual">
   <div class="wrap">
@@ -671,14 +679,14 @@ def page_products():
       <p class="xfilm__sub">Four short films, one for each character. Pick a flavour and roll the tape.</p></div>
     <div class="xfilm__grid">
       <div class="xfilm__screen">
-        <video class="xfilm__v" muted playsinline preload="none" poster="assets/film/strawberry.webp" aria-label="Berryvale product film" data-film></video>
+        <video class="xfilm__v" muted playsinline preload="none" poster="assets/film/strawberry.jpg" aria-label="Berryvale product film" data-film></video>
         <span class="xfilm__rec"><i></i> Now pouring</span>
         <span class="xfilm__now" data-film-name>Strawberry Fizz</span>
         <div class="xfilm__bar"><i data-film-bar></i></div>
       </div>
       <ul class="xfilm__tabs" role="tablist">
         {''.join(f"""<li><button class="xfilm__tab{' is-on' if i == 0 else ''}" role="tab" aria-selected="{'true' if i == 0 else 'false'}" data-film-k="{k}" data-name="{n}">
-          <img src="assets/film/photo-{k}.webp" alt="{n} can with fresh {fr}" loading="lazy">
+          <img src="assets/soc/ph-{k}.webp" alt="{n} can with fresh {fr}" loading="lazy">
           <span class="xfilm__t"><b>{n}</b><small>{line}</small></span><span class="xfilm__p"><i></i></span></button></li>""" for i, (k, n, fr, line) in enumerate([
             ('strawberry', 'Strawberry Fizz', 'strawberries', 'Wild berry apéritif, poured over crystal.'),
             ('watermelon', 'Watermelon Splash', 'watermelon', 'Sliced on the farm, served over ice.'),
@@ -696,31 +704,33 @@ def page_products():
     <div class="xshop__grid">
       <article class="product xpack">
         <span class="xpack__badge">Try one</span>
-        <div class="xpack__img"><img src="{A}pack-single.webp" alt="A single can of Berryvale"></div>
+        <div class="xpack__img"><img src="assets/soc/ph-strawberry.webp" alt="A can of Strawberry Fizz with fresh strawberries" data-single-img></div>
         <h3>The Single</h3><p>One 330 ml can, any flavour. For the curious.</p>
         <select class="product__sel" aria-label="Choose flavour">{''.join(f'<option value="{f["key"]}">{f["name"]}</option>' for f in FLAVORS)}</select>
         <div class="product__buy"><span class="price">$4.99</span>{qty()}<button class="btn btn--red btn--sm addcart" data-single data-price="4.99">Add +</button></div>
       </article>
       <article class="product xpack xpack--hero">
         <span class="xpack__ribbon">Best seller</span>
-        <div class="xpack__img"><img src="{A}box-4.webp" alt="Berryvale Variety Pack: 4 × 330 ml cans in a carry box"></div>
-        <h3>Variety 4-Pack</h3><p>One of each flavour in a carry box. The perfect intro to Berryvale.</p>
-        <ul class="xpack__inc">{''.join(f'<li><img src="{A}{ICON[f["key"]]}.webp" alt="">{f["l1"]}</li>' for f in FLAVORS)}</ul>
-        <div class="product__buy"><span class="price">$17.99 <s>$19.96</s></span>{qty(24)}<button class="btn btn--red btn--sm addcart" data-id="pack4" data-name="Variety 4-Pack" data-price="17.99" data-img="assets/cv/box-4.webp">Add +</button></div>
+        <div class="xpack__img"><img src="assets/soc/pk4-variety.webp" alt="Berryvale 4-pack carry box"></div>
+        <h3>The 4-Pack</h3><p>Four cans in a kraft carry box — mix all four or pick your favourite.</p>
+        <div class="xpack__pick" role="group" aria-label="Choose a 4-pack"><button type="button" class="xpack__opt is-on" data-k="variety" data-img="assets/soc/pk4-variety.webp">Mix</button>{''.join(f'<button type="button" class="xpack__opt" data-k="{f["key"]}" data-img="assets/soc/pk4-{f["key"]}.webp" aria-label="{f["name"]}"><img src="{A}{ICON[f["key"]]}.webp" alt=""></button>' for f in FLAVORS)}</div>
+        <div class="product__buy"><span class="price">$17.99 <s>$19.96</s></span>{qty(24)}<button class="btn btn--red btn--sm addcart" data-id="pack4" data-name="4-Pack · Mix" data-price="17.99" data-img="assets/soc/pk4-variety.webp">Add +</button></div>
       </article>
       <article class="product xpack">
         <span class="xpack__badge">Party mode</span>
-        <div class="xpack__img"><img src="{A}box-12.webp" alt="Berryvale Variety Pack: 12 × 330 ml cans"></div>
-        <h3>Variety 12-Pack</h3><p>Three of each flavour. For picnics, rooftops and long tables.</p>
+        <div class="xpack__img"><img src="assets/cv/box-12.webp" alt="Berryvale 12-can market crate"></div>
+        <h3>Market Crate · 12</h3><p>Twelve cans — mix all four or stock up on one. For picnics and long tables.</p>
+        <div class="xpack__pick" role="group" aria-label="Choose a crate"><button type="button" class="xpack__opt is-on" data-k="variety" data-img="assets/cv/box-12.webp">Mix</button>{''.join(f'<button type="button" class="xpack__opt" data-k="{f["key"]}" data-img="assets/soc/pk12-{f["key"]}.webp" aria-label="{f["name"]}"><img src="{A}{ICON[f["key"]]}.webp" alt=""></button>' for f in FLAVORS)}</div>
         <span class="xpack__save">Save 17%</span>
-        <div class="product__buy"><span class="price">$49.99 <s>$59.88</s></span>{qty(10)}<button class="btn btn--red btn--sm addcart" data-id="pack12" data-name="Variety 12-Pack" data-price="49.99" data-img="assets/cv/box-12.webp">Add +</button></div>
+        <div class="product__buy"><span class="price">$49.99 <s>$59.88</s></span>{qty(10)}<button class="btn btn--red btn--sm addcart" data-id="pack12" data-name="Market Crate 12 · Mix" data-price="49.99" data-img="assets/cv/box-12.webp">Add +</button></div>
       </article>
       <article class="product xpack">
         <span class="xpack__badge">Best value</span>
-        <div class="xpack__img"><img src="{A}box-24.webp" alt="Berryvale 24-can Variety Pack"></div>
-        <h3>Variety 24-Pack</h3><p>Six of each flavour — stock the fridge for the whole season.</p>
+        <div class="xpack__img"><img src="assets/cv/box-24.webp" alt="Berryvale 24-can carton"></div>
+        <h3>The 24 Carton</h3><p>Twenty-four cans — the full mix or one flavour all season.</p>
+        <div class="xpack__pick" role="group" aria-label="Choose a carton"><button type="button" class="xpack__opt is-on" data-k="variety" data-img="assets/cv/box-24.webp">Mix</button>{''.join(f'<button type="button" class="xpack__opt" data-k="{f["key"]}" data-img="assets/soc/pk24-{f["key"]}.webp" aria-label="{f["name"]}"><img src="{A}{ICON[f["key"]]}.webp" alt=""></button>' for f in FLAVORS)}</div>
         <span class="xpack__save">Save 21%</span>
-        <div class="product__buy"><span class="price">$94.99 <s>$119.76</s></span>{qty(6)}<button class="btn btn--red btn--sm addcart" data-id="pack24" data-name="Variety 24-Pack" data-price="94.99" data-img="assets/cv/box-24.webp">Add +</button></div>
+        <div class="product__buy"><span class="price">$94.99 <s>$119.76</s></span>{qty(6)}<button class="btn btn--red btn--sm addcart" data-id="pack24" data-name="24 Carton · Mix" data-price="94.99" data-img="assets/cv/box-24.webp">Add +</button></div>
       </article>
     </div>
     <div class="xperks">
