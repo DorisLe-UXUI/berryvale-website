@@ -863,11 +863,12 @@
       'main section p:not(.bpage p)', 'main section .btn', 'main section img:not(.bpage img):not(.bcover img):not(.xrev img):not(.pcan):not(.reel__title):not(.reel__ribbon)',
       'main section .xpd__char', 'main section .xspecs > div', 'main section .note', 'main section .xpd__meta > div', 'main section .qty',
       'main section .xfaq__item', 'main section details', 'main section li', 'main section figure', 'main section .card', 'main section table tr'].join(',');
-    const els = $$(SEL).filter(el => !el.closest('.reel, .xhero, .xshero, .xbook, .boom__pin, .xreviews__rail, header, footer, .marquee, .xjump, .cartdrawer, .modal, .product__buy, .xpd__buy, .xfilm__tabs, .xpack__img, .xpack__pick, .xrev')
+    const els = $$(SEL).filter(el => !el.closest('.reel, .xhero, .xshero, .xbook, .boom__pin, .xreviews__rail, header, footer, .marquee, .xjump, .cartdrawer, .modal, .product__buy, .xpd__buy, .xfilm__tabs, .xpack__img, .xpack__pick, .xrev, .xpd__stage, .xpd__viewer, .xpd__views, .xnibble__box, .xrecipe, .xpack, .quiz__box, .xcompare__wrap')
       && !gsap.getTweensOf(el).length && !(el.parentElement && gsap.getTweensOf(el.parentElement).length) && el.getBoundingClientRect().top > innerHeight * .9);
-    gsap.set(els, { opacity: 0, y: 46 });
-    ScrollTrigger.batch(els, { start: 'top 92%', once: true,
-      onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .75, stagger: .07, ease: 'power3.out', overwrite: true, clearProps: 'transform' }) });
+    const ph = innerWidth < 820;   // phones: quicker, earlier pops so nothing looks empty while scrolling
+    gsap.set(els, { opacity: 0, y: ph ? 24 : 46 });
+    ScrollTrigger.batch(els, { start: ph ? 'top 100%' : 'top 92%', once: true,
+      onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: ph ? .45 : .75, stagger: ph ? .03 : .07, ease: 'power3.out', overwrite: true, clearProps: 'transform' }) });
     ScrollTrigger.refresh();
   }, 60);
 

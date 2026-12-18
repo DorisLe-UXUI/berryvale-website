@@ -735,7 +735,7 @@ def page_products():
       <div><b>🚚</b><span><strong>Free delivery</strong> on orders over $30</span></div>
       <div><b>❄️</b><span><strong>Chill-ready</strong> — fridge 2 hours and go</span></div>
       <div><b>💵</b><span><strong>Cash on delivery</strong> or bank transfer</span></div>
-      <div><b>🔞</b><span><strong>ID checked</strong> on delivery · drink responsibly</span></div>
+      <div><b>🪪</b><span><strong>21+ ID checked</strong> on delivery · drink responsibly</span></div>
     </div>
     <p class="shop__note">Sold only to adults aged 21+. Prices in USD, sales tax included.</p>
   </div>

@@ -1854,3 +1854,14 @@ img[src*="/lc-"]{object-fit:contain}
 
 /* phone storybook: always snap to one whole page */
 @media (max-width:820px){.xbook .book__body{scroll-snap-type:x mandatory!important;overscroll-behavior-x:contain}.xbook .bface{scroll-snap-align:center!important;scroll-snap-stop:always}}
+
+/* ---- QA pass: mobile polish ---- */
+.xwhy__box{min-width:0}
+@media (max-width:820px){
+  .xwhy ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xwhy li b{overflow-wrap:anywhere}
+  .xlineup .xdeco{width:50px!important;top:14px!important}
+  .xlineup .xdeco:first-of-type{left:4%!important}
+  .xlineup .xdeco:last-of-type{right:4%!important}
+  .footer__legal{padding-bottom:64px}
+}
