@@ -281,9 +281,9 @@
     renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.position.set(0, .25, 9); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
     const visH = 2 * Math.tan(T.MathUtils.degToRad(cam.fov / 2)) * 9, visW = visH * cam.aspect;
     const wide = W > Hh * 1.15;
-    const want = (wide ? .6 : .48) * visH;            // can height on screen
+    const want = (wide ? .6 : .4) * visH;            // can height on screen
     holder.scale.setScalar(want / H);
-    holder.position.set(wide ? (.64 - .5) * visW : 0, wide ? -visH * .03 : visH * .1, 0);
+    holder.position.set(wide ? (.64 - .5) * visW : 0, wide ? -visH * .03 : visH * .24, 0);
   }
   new ResizeObserver(frame).observe(pin);
 

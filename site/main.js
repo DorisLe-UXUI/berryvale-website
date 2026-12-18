@@ -354,7 +354,7 @@
     const boomFx = (s, local) => {
       if (!bits.length) return;
       if (s !== fxSeg) { fxSeg = s; bits.forEach((b, i) => (b.im.src = `assets/cv/${FX[BOOM[s].k][i]}.webp`)); }
-      const wide = innerWidth > innerHeight * 1.15, cx = wide ? 64 : 50, cy = wide ? 50 : 40;
+      const wide = innerWidth > innerHeight * 1.15, cx = wide ? 64 : 50, cy = wide ? 50 : 26;
       const t = Math.min(1, Math.max(0, (local - .1) / .38)), e = 1 - Math.pow(1 - t, 3);
       const out = Math.min(1, Math.max(0, (local - .82) / .16));
       const R = Math.min(innerWidth, innerHeight) * (wide ? .42 : .48);

@@ -1715,3 +1715,13 @@ html.book-lock,html.book-lock body{overflow:hidden}
 @media (max-width:820px){.book{--pw:min(88vw,460px)}.bpage__gut{display:none}}
 @media (max-width:820px){.xbook .book{--pw:min(88vw,460px)}}
 @media (max-width:820px){.xbook .book{--ph:calc(var(--pw) * 1.126)!important}.xbook .bface{height:calc(var(--pw) * 1.126)!important;flex-basis:var(--pw)!important}}
+@media (max-width:820px){
+  .boom__copy{bottom:3vh!important;padding:12px 16px!important}
+  .boom__stamp{display:none!important}
+  .boom__word{font-size:28px!important;margin:6px 0 8px!important}
+  .boom__lead{font-size:13px;margin-bottom:4px}
+  .boom__list li{padding:4px 0!important;gap:10px}
+  .boom__list img{width:26px;height:26px}
+  .boom__list b{font-size:13px}.boom__list span{font-size:12px}
+  .boom__sfx{top:8vh!important}
+}
