@@ -745,12 +745,19 @@
     return tl;
   }
 
-  function loaderThen(next) {
+  function loaderThen(next) {   // red rays fill the screen, then the PSSHT! badge pops from tiny to big and flings fruit
+    gsap.set(loader, { clipPath: 'circle(150% at 50% 50%)', display: 'grid' });
+    gsap.set('.loader__burst2', { scale: 0, rotate: -25 });
+    gsap.set('.loader__fr', { x: 0, y: 0, scale: .2, opacity: 0, rotate: 0 });
     gsap.timeline()
-      .to('.loader__img', { scale: 1, opacity: 1, duration: .55, ease: 'back.out(2.4)' })
-      .to('.loader__img', { x: 8, duration: .05, repeat: 7, yoyo: true, ease: 'none' })
-      .to('.loader__img', { scale: 1.08, duration: .5, ease: 'sine.out' }, '<')
-      .to(loader, { clipPath: 'circle(0% at 50% 50%)', duration: .65, ease: 'power3.inOut' }, '+=.25')
+      .fromTo('.loader__rays, .loader__dots', { opacity: 0 }, { opacity: 1, duration: .25, ease: 'none' })
+      .to('.loader__burst2', { scale: 1, rotate: -6, duration: .6, ease: 'back.out(2.6)' }, '+=.05')
+      .add(() => window.BVSfx && window.BVSfx('add'), '<')
+      .to('.loader__fr', { x: i => getComputedStyle($$('.loader__fr')[i]).getPropertyValue('--x'), y: i => getComputedStyle($$('.loader__fr')[i]).getPropertyValue('--y'),
+        rotate: i => getComputedStyle($$('.loader__fr')[i]).getPropertyValue('--r'), scale: 1, opacity: 1, duration: .6, stagger: .03, ease: 'back.out(1.8)' }, '<+.1')
+      .to('.loader__burst2', { x: 6, duration: .05, repeat: 7, yoyo: true, ease: 'none' })
+      .to('.loader__burst2', { scale: 1.1, duration: .5, ease: 'sine.out' }, '<')
+      .to(loader, { clipPath: 'circle(0% at 50% 50%)', duration: .65, ease: 'power3.inOut' }, '+=.2')
       .set(loader, { display: 'none' })
       .add(next, '-=.35');
   }
