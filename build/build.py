@@ -697,7 +697,7 @@ def page_products():
   </div>
 </section>
 <section class="xshop" id="shop">
-  <img src="{A}orn-green.webp" alt="" class="xcrew__orn xcrew__orn--l"><img src="{A}orn-green.webp" alt="" class="xcrew__orn xcrew__orn--r">
+  <img src="{A}orn-cream.webp" alt="" class="xcrew__orn xcrew__orn--l"><img src="{A}orn-cream.webp" alt="" class="xcrew__orn xcrew__orn--r">
   <div class="wrap">
     <div class="xhead center">{tag('The market stall')}
       {sprigs('<h2 class="display display--xl cream reveal">Grab a pack.</h2>')}</div>
@@ -759,7 +759,7 @@ def page_serve():
         li = ''.join(f'<li>{x}</li>' for x in st)
         rc += f'''<article class="xrecipe" style="--c:{F[k]['c']}"><div class="xrecipe__img"><img src="assets/soc/ph-{k}.webp" alt="{F[k]['name']} with fresh fruit"></div>
   <div class="xrecipe__body"><small>with {F[k]['name']}</small><h3>{n}</h3><ol>{li}</ol><span class="xrecipe__glass">{g}</span></div></article>'''
-    pt = ''.join(f'<div><h4><img src="{A}{ICON[f["key"]]}.webp" alt="">{f["l1"]}</h4><ul>' + ''.join(f'<li>{x}</li>' for x in p) + f'</ul><img src="{A}{ICON[f["key"]]}.webp" alt="" class="xnibble__ico"></div>' for f, p in zip(FLAVORS, [
+    pt = ''.join(f'<div style="--c:{f["c"]}"><h4><img src="{A}{ICON[f["key"]]}.webp" alt="">{f["l1"]}</h4><ul>' + ''.join(f'<li>{x}</li>' for x in p) + f'</ul><img src="{A}{ICON[f["key"]]}.webp" alt="" class="xnibble__ico"></div>' for f, p in zip(FLAVORS, [
         ['Burrata &amp; tomatoes', 'Salty potato crisps', 'Prosciutto &amp; melon'], ['Feta &amp; olive salad', 'Grilled prawns', 'Fresh spring rolls'],
         ['Goat cheese toast', 'Dark chocolate', 'Charcuterie board'], ['Spicy tacos', 'BBQ skewers', 'Coconut curry']]))
     left = '<img src="assets/char-strawberry.webp" alt="" class="xhero__char">'
@@ -798,9 +798,9 @@ def page_serve():
 </section>
 
 <section class="xnibble">
-  <img src="{A}orn-green.webp" alt="" class="xcrew__orn xcrew__orn--l"><img src="{A}orn-green.webp" alt="" class="xcrew__orn xcrew__orn--r">
+  <img src="{A}orn-cream.webp" alt="" class="xcrew__orn xcrew__orn--l"><img src="{A}orn-cream.webp" alt="" class="xcrew__orn xcrew__orn--r">
   <div class="wrap">
-    <div class="xhead center">{tag('What to nibble')}
+    <div class="xhead center">{tag('Pairing guide')}
       {sprigs('<h2 class="display display--xl cream reveal">What to <span class="red-on-green">nibble.</span></h2>')}</div>
     <div class="xnibble__box"><div class="xnibble__grid">{pt}</div></div>
   </div>
