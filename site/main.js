@@ -504,7 +504,15 @@
       show();
     };
     const turn = d => {
-      if (flat()) { body.scrollBy({ left: d * body.clientWidth * .9, behavior: 'smooth' }); return; }
+      if (flat()) {   // phones: jump exactly one page and centre it (no half-pages)
+        const fs = $$('.bface', book).filter(f => f.offsetWidth);
+        const br = body.getBoundingClientRect(), mid = br.left + body.clientWidth / 2;
+        let i = 0, best = 1e9;
+        fs.forEach((f, k) => { const r = f.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - mid); if (dd < best) { best = dd; i = k; } });
+        const t = fs[Math.min(fs.length - 1, Math.max(0, i + d))]; if (!t) return;
+        const tr = t.getBoundingClientRect();
+        body.scrollTo({ left: body.scrollLeft + tr.left + tr.width / 2 - mid, behavior: 'smooth' });
+        return; }
       at = d > 0 ? (at >= LAST ? FIRST : at + 1) : Math.max(FIRST, at - 1); render();
     };
     prev.addEventListener('click', () => turn(-1)); next.addEventListener('click', () => turn(1));
