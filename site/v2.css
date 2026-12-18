@@ -1659,3 +1659,59 @@ html.book-lock,html.book-lock body{overflow:hidden}
   .xfilm__tabs li{scroll-snap-align:start}
   .xfilm__screen{box-shadow:8px 8px 0 var(--red)}
 }
+
+/* story hero v6: the copy sits on a proper ticket card instead of a blurred patch */
+.xshero__copy::before{display:none!important}
+@media (min-width:821px){
+  .xshero__copy{top:28%;width:min(40%,780px);padding:clamp(26px,2.4vw,40px) clamp(26px,2.8vw,48px) clamp(24px,2.2vw,36px);
+    background:var(--card);border:3px solid var(--ink);border-radius:20px;
+    box-shadow:inset 0 0 0 7px var(--card),inset 0 0 0 9px rgba(30,74,45,.35),12px 12px 0 var(--red),0 30px 60px -20px rgba(30,40,20,.45)}
+  .xshero__copy::after{content:"";position:absolute;left:18px;right:18px;top:-16px;height:28px;border-radius:10px 10px 0 0;
+    background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--cream) 34px 68px);border:3px solid var(--ink);border-bottom:0;
+    -webkit-mask:radial-gradient(circle at 17px 100%,transparent 0,#000 0) ;}
+  .xshero__tag{margin-top:6px}
+  .xshero__h{font-size:clamp(30px,3.1vw,58px)!important}
+  .xshero__h .l1,.xshero__h .l2{text-shadow:3px 3px 0 rgba(30,74,45,.18)}
+}
+
+/* boom v4: clean 3D can + fruit burst */
+.bvboom3d{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:none}
+.boom.is-3d .bvboom3d{display:block}
+.boom.is-3d .boom__cv{visibility:hidden}
+.boomfx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.boomfx--back{z-index:1}.boomfx--front{z-index:2}
+.boomfx__f{position:absolute;width:clamp(70px,7.5vw,140px);height:auto;opacity:0;will-change:transform;filter:drop-shadow(0 14px 14px rgba(40,30,10,.22))}
+.boom__copy{z-index:4}
+@media (min-width:821px){
+  .boom__copy{top:calc(50% + 46px)!important;transform:none!important;translate:0 -50%!important;max-height:calc(100svh - 130px)}
+  .boom__panels{min-height:0!important}
+  .boom__list li{padding:clamp(6px,1vh,12px) 0!important}
+}
+.boom__panels{display:grid;min-height:0!important}
+.boom__panel{position:relative!important;inset:auto!important;grid-area:1/1}
+@media (min-width:821px){.boom__copy{top:calc(50% + 40px)!important}}
+@media (min-width:1101px){.xpd2{align-items:center!important;box-sizing:border-box}}
+
+/* sound toggle */
+.sndtog{position:fixed;left:18px;bottom:18px;z-index:60;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:var(--card,#fbf6ea);border:2.5px solid var(--ink,#1e4a2d);box-shadow:0 4px 0 var(--ink,#1e4a2d);transition:translate .15s,box-shadow .15s}
+.sndtog:hover{translate:0 -2px;box-shadow:0 6px 0 var(--ink,#1e4a2d)}
+.sndtog:active{translate:0 2px;box-shadow:0 2px 0 var(--ink,#1e4a2d)}
+.sndtog svg{width:22px;height:22px;fill:var(--red,#c8412b);stroke:var(--ink,#1e4a2d);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sndtog[aria-pressed="false"] svg{fill:#c9bfa9}
+@media (max-width:820px){.sndtog{width:40px;height:40px;left:12px;bottom:12px}}
+
+/* storybook v5: the pages are the brand book itself — each spread is one brand-book page across the gutter */
+.book{--ph:calc(var(--pw) * 1.126)}
+.xbook .book{--pw:min(47vw,calc((100svh - 170px) / 1.126),860px)}
+.bpage--img{padding:0!important;border:0!important;background:#F6EEDC!important;overflow:hidden}
+.bpage--img::before,.bpage--img::after{display:none!important}
+.bpage--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.bpage__gut{position:absolute;top:0;bottom:0;width:14%;pointer-events:none}
+.bface--front .bpage__gut{left:0;background:linear-gradient(90deg,rgba(60,40,10,.28),rgba(60,40,10,.08) 35%,transparent)}
+.bface--back .bpage__gut{right:0;background:linear-gradient(270deg,rgba(60,40,10,.28),rgba(60,40,10,.08) 35%,transparent)}
+.bface--front .bpage--img{border-radius:0 10px 10px 0}
+.bface--back .bpage--img{border-radius:10px 0 0 10px}
+@media (max-width:820px){.book{--pw:min(88vw,460px)}.bpage__gut{display:none}}
+@media (max-width:820px){.xbook .book{--pw:min(88vw,460px)}}
+@media (max-width:820px){.xbook .book{--ph:calc(var(--pw) * 1.126)!important}.xbook .bface{height:calc(var(--pw) * 1.126)!important;flex-basis:var(--pw)!important}}

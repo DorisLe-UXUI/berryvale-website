@@ -320,6 +320,11 @@
         $$('.boom__steps b', boom).forEach((el, i) => el.classList.toggle('is-on', i === s)); $$('.boom__panel', boom).forEach((el, i) => el.classList.toggle('is-on', i === s));
         if (window.gsap) gsap.fromTo('.boom__copy .display', { scale: .7, rotate: -4 }, { scale: 1, rotate: 0, duration: .6, ease: 'back.out(3)' });
       }
+      if (window.BVBoom && boom.classList.contains('is-3d')) {   // clean 3D can + fruit burst instead of the clip
+        window.BVBoom(s, local); boomFx(s, local);
+        if (window.gsap) { const on = local > .2 && local < .5; gsap.to('.boom__sfx', { opacity: on ? 1 : 0, scale: on ? 1 : 0, rotate: on ? -8 : -40, duration: .35, ease: on ? 'back.out(3)' : 'power2.in', overwrite: 'auto' }); }
+        return;
+      }
       const im = b.sq.nearest(Math.round(local * 63)); if (!im) return;
       fitCanvas(cv);
       const W = cv.width, H = cv.height;
@@ -330,7 +335,38 @@
       } else drawCover(ctx, im, W, H, b.bg, 1.7);
       if (window.gsap) { const on = local > .22 && local < .62; gsap.to('.boom__sfx', { opacity: on ? 1 : 0, scale: on ? 1 : 0, rotate: on ? -8 : -40, duration: .35, ease: on ? 'back.out(3)' : 'power2.in', overwrite: 'auto' }); }
     };
+    /* fruit burst around the 3D can: each flavour throws its own fruit out from the can and lets it drift */
+    const FX = {
+      strawberry: ['fr-strawberry', 'fr-strawhalf', 'fr-leaf', 'fr-strawberry', 'fr-leaves', 'fr-strawhalf', 'fr-flower', 'fr-strawberry', 'fr-leaf', 'fr-strawhalf', 'fr-leaves', 'fr-strawberry'],
+      watermelon: ['fr-melonwedge', 'fr-melon', 'fr-leaf', 'fr-melonwedge', 'fr-leaves', 'fr-melonwedge', 'fr-sprig', 'fr-melon', 'fr-leaf', 'fr-melonwedge', 'fr-leaves', 'fr-melonwedge'],
+      blueberry: ['fr-blueberries', 'fr-leaf', 'fr-flower2', 'fr-blueberries', 'fr-sprig', 'fr-blueberries', 'fr-leaves', 'fr-flower2', 'fr-blueberries', 'fr-leaf', 'fr-blueberries', 'fr-sprig'],
+      pineapple: ['fr-pinewedge', 'fr-pinering', 'fr-leaves', 'fr-pinewedge', 'fr-leaf', 'fr-pinering', 'fr-pinewedge', 'fr-sprig', 'fr-pinering', 'fr-leaves', 'fr-pinewedge', 'fr-pinering']
+    };
+    const fxBack = $('.boomfx--back', boom), fxFront = $('.boomfx--front', boom);
+    const bits = [];
+    if (fxBack) for (let i = 0; i < 12; i++) {
+      const im = new Image(); im.alt = ''; im.className = 'boomfx__f';
+      (i % 3 === 0 ? fxFront : fxBack).appendChild(im);
+      const a = (i / 12) * Math.PI * 2 + (i % 2 ? .25 : -.15);
+      bits.push({ im, a, d: .62 + (i * 37 % 10) / 22, r: (i * 53 % 90) - 45, s: .75 + (i * 29 % 10) / 18, spin: (i % 2 ? 1 : -1) * (40 + i * 9) });
+    }
+    let fxSeg = -1;
+    const boomFx = (s, local) => {
+      if (!bits.length) return;
+      if (s !== fxSeg) { fxSeg = s; bits.forEach((b, i) => (b.im.src = `assets/cv/${FX[BOOM[s].k][i]}.webp`)); }
+      const wide = innerWidth > innerHeight * 1.15, cx = wide ? 64 : 50, cy = wide ? 50 : 40;
+      const t = Math.min(1, Math.max(0, (local - .1) / .38)), e = 1 - Math.pow(1 - t, 3);
+      const out = Math.min(1, Math.max(0, (local - .82) / .16));
+      const R = Math.min(innerWidth, innerHeight) * (wide ? .42 : .48);
+      bits.forEach(b => {
+        const dist = R * b.d * (e + local * .18), x = Math.cos(b.a) * dist, y = Math.sin(b.a) * dist * .8 + out * 120;
+        b.im.style.left = cx + '%'; b.im.style.top = cy + '%';
+        b.im.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(b.r + b.spin * local).toFixed(1)}deg) scale(${(b.s * (.3 + .7 * e)).toFixed(3)})`;
+        b.im.style.opacity = (t > 0 ? 1 - out : 0).toFixed(3);
+      });
+    };
     boomAPI.draw = draw;
+    window.BVBoomRefresh = () => { seg = -1; draw(last); };
     BOOM.forEach((b, i) => (b.sq.onload = () => { if (Math.min(NB - 1, Math.floor(last * NB)) === i) draw(last); }));
     new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { BOOM.forEach(b => b.sq.load()); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(boom);
     addEventListener('resize', () => draw(last));
@@ -458,7 +494,7 @@
       book.classList.add('is-open'); book.classList.remove('is-end');
       prev.disabled = at === FIRST;
       next.innerHTML = at === LAST ? 'Start again ↺' : 'Turn the page →';
-      cnt.textContent = `Pages ${at * 2 - 1}–${at * 2} of ${LAST * 2}`;
+      cnt.textContent = `Spread ${at} of ${LAST}`;
       show();
     };
     const turn = d => {
@@ -861,4 +897,31 @@
   }
 
   addEventListener('load', () => ScrollTrigger.refresh());
+})();
+
+/* products: every flavour block fits one desktop screen — scale the whole block down if it is taller than the view */
+(() => {
+  const arts = [...document.querySelectorAll('.xpd2')];
+  if (!arts.length) return;
+  const fit = () => {
+    const wide = innerWidth > 1100;
+    const hdr = document.querySelector('header');
+    const hb = hdr ? Math.max(96, (parseFloat(getComputedStyle(hdr).top) || 0) + hdr.offsetHeight + 14) : 110;
+    arts.forEach(a => {
+      a.style.zoom = ''; a.style.paddingTop = ''; a.style.paddingBottom = ''; a.style.minHeight = '';
+      if (!wide) return;
+      const cols = [...a.children].filter(c => c.matches('.xpd2__left, .xpd2__right'));
+      const need = Math.max(...cols.map(c => c.scrollHeight)) + 8;
+      const top = hb + 18, bot = 22, avail = innerHeight - top - bot;
+      const z = Math.max(.6, Math.min(1, avail / need));
+      a.style.zoom = z;
+      a.style.setProperty('padding-top', (top / z) + 'px', 'important');
+      a.style.setProperty('padding-bottom', (bot / z) + 'px', 'important');
+      a.style.setProperty('min-height', (innerHeight / z) + 'px', 'important');
+    });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  };
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
+  if (document.readyState === 'complete') fit(); else addEventListener('load', fit);
+  document.fonts && document.fonts.ready.then(fit);
 })();

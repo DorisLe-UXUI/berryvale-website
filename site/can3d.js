@@ -222,3 +222,89 @@
     requestAnimationFrame(tick);
   });
 })();
+
+/* "Inside every can" scroll section: one clean 3D can that spins as you scroll,
+   swapping to each flavour's 360° label (replaces the generated clip, whose label text was garbled). */
+(() => {
+  const cv = document.querySelector('[data-boom3d]');
+  if (!cv || !window.THREE) return;
+  const T = THREE, boom = cv.closest('.boom'), pin = cv.closest('.boom__pin');
+  let renderer;
+  try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { return; }
+  renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.NoToneMapping;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(22, 1, .1, 50);
+  const pm = new T.PMREMGenerator(renderer), room = new T.Scene();
+  room.background = new T.Color('#eadfca');
+  [['#ffffff', 1.8, -5, 3, 4, 2, 6], ['#fff4dc', 1.3, 6, 2, 2, 1.5, 6], ['#ffffff', 1.2, 0, 7, 0, 5, 2]].forEach(([c, k, x, y, z, w, h]) => {
+    const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m);
+  });
+  scene.environment = pm.fromScene(room, .03).texture;
+  scene.add(new T.HemisphereLight(0xfff6e6, 0x9a7a4c, .4));
+  const key = new T.DirectionalLight(0xfff1dc, 1.05); key.position.set(-3, 5, 6); scene.add(key);
+  const rim = new T.DirectionalLight(0xffe2a8, .8); rim.position.set(4, 2, -3); scene.add(rim);
+
+  const KEYS = ['strawberry', 'watermelon', 'blueberry', 'pineapple'];
+  const holder = new T.Group(); scene.add(holder);
+  const can = new T.Group(); holder.add(can);
+  let body, maps = [], H = 1, cur = -1;
+  const loader = new T.TextureLoader();
+  const load = u => new Promise(r => loader.load(u, r, undefined, () => r(null)));
+
+  const ready = (async () => {
+    const prof = await fetch('assets/3d/profile.json').then(r => r.json()).catch(() => null);
+    if (!prof) return false;
+    let pts = prof.profile, a = pts.findIndex(p => p[1] > .86), b = pts.length - 1;
+    while (b > a && pts[b][1] < .8) b--;
+    pts = pts.slice(a, b + 1);
+    const yt = pts[0][0], yb = pts[pts.length - 1][0], R = .34;
+    H = prof.aspect * 2 * R * (yb - yt);
+    const geo = new T.LatheGeometry(pts.slice().reverse().map(p => new T.Vector2(Math.max(.001, p[1] * R), (yb - p[0]) / (yb - yt) * H)), 128);
+    maps = await Promise.all(KEYS.map(k => load(`assets/3d/label-${k}.webp`)));
+    if (maps.some(m => !m)) return false;
+    maps.forEach(m => { m.encoding = T.sRGBEncoding; m.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.wrapS = T.RepeatWrapping; m.offset.set(.25, 1 - yb); m.repeat.set(1, yb - yt); });
+    body = new T.Mesh(geo, new T.MeshPhysicalMaterial({ map: maps[0], roughness: .4, metalness: .05, clearcoat: .4, clearcoatRoughness: .28, envMapIntensity: .55 }));
+    const metal = new T.MeshStandardMaterial({ color: '#d9dbde', metalness: .95, roughness: .26 });
+    const topR = pts[0][1] * R;
+    const lid = new T.Mesh(new T.CircleGeometry(topR * .97, 64), metal); lid.rotation.x = -Math.PI / 2; lid.position.y = H - .01;
+    const rimM = new T.Mesh(new T.TorusGeometry(topR * .97, .016, 10, 64), metal); rimM.rotation.x = Math.PI / 2; rimM.position.y = H;
+    can.add(body, lid, rimM); can.position.y = -H / 2;
+    boom.classList.add('is-3d');
+    frame();
+    return true;
+  })();
+
+  let W = 1, Hh = 1;
+  function frame() {
+    const r = pin.getBoundingClientRect(); W = Math.max(1, r.width); Hh = Math.max(1, r.height);
+    renderer.setSize(W, Hh, false); cam.aspect = W / Hh; cam.position.set(0, .25, 9); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix();
+    const visH = 2 * Math.tan(T.MathUtils.degToRad(cam.fov / 2)) * 9, visW = visH * cam.aspect;
+    const wide = W > Hh * 1.15;
+    const want = (wide ? .6 : .48) * visH;            // can height on screen
+    holder.scale.setScalar(want / H);
+    holder.position.set(wide ? (.64 - .5) * visW : 0, wide ? -visH * .03 : visH * .1, 0);
+  }
+  new ResizeObserver(frame).observe(pin);
+
+  const st = { s: 0, local: 0, pop: 1 };
+  const render = () => {
+    if (!body) return;
+    const l = st.local;
+    can.rotation.y = -Math.PI * 2 * l * 1.15 + .15;
+    holder.rotation.z = Math.sin(l * Math.PI * 2) * .07;
+    holder.rotation.x = .06;
+    can.position.y = -H / 2 + Math.sin(l * Math.PI) * .12;
+    can.scale.setScalar(st.pop);
+    renderer.render(scene, cam);
+  };
+  window.BVBoom = (s, local) => {
+    st.local = local;
+    if (s !== cur && body) {
+      cur = s; body.material.map = maps[s]; body.material.needsUpdate = true;
+      if (window.gsap) gsap.fromTo(st, { pop: .82 }, { pop: 1, duration: .7, ease: 'back.out(2.2)', onUpdate: render });
+    }
+    render();
+  };
+  ready.then(ok => { if (ok && window.BVBoomRefresh) window.BVBoomRefresh(); });
+})();

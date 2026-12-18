@@ -4,7 +4,7 @@ It writes the 7 pages into ../site/
 """
 import os
 OUT = os.path.join(os.path.dirname(__file__), '..', 'site')
-V = '63'  # cache-busting version for css/js
+V = '64'  # cache-busting version for css/js
 
 FLAVORS = [
     dict(key='strawberry', no='01', name='Strawberry Fizz', l1='Strawberry', l2='Fizz', style='Wild Berry Apéritif', emoji='🍓', c='#B4252F', bg='#F2C9B4',
@@ -228,6 +228,7 @@ FOOT = f'''</main>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="sfx.js?v={V}"></script>
 <script src="main.js?v={V}"></script>
 </body>
 </html>
@@ -419,6 +420,9 @@ def page_home():
 <section class="boom" id="boom">
   <div class="boom__pin">
     <canvas class="boom__cv" aria-label="Berryvale cans bursting with fresh fruit"></canvas>
+    <div class="boomfx boomfx--back" aria-hidden="true"></div>
+    <canvas class="bvboom3d" data-boom3d aria-hidden="true"></canvas>
+    <div class="boomfx boomfx--front" aria-hidden="true"></div>
     <div class="boom__copy">
       {tag('Inside every can')}
       <h2 class="display display--xxl boom__word">Real <span class="red">fruit.</span></h2>
@@ -486,32 +490,18 @@ def page_story():
       <div class="bcover__chars"><img src="assets/char-strawberry.webp" alt=""><img src="assets/char-watermelon.webp" alt=""><img src="assets/char-blueberry.webp" alt=""><img src="assets/char-pineapple.webp" alt=""></div>
       <span class="bcover__open">Tap to open ↻</span></div></div>'''
     back = f'''<div class="bcover bcover--back"><div class="bcover__frame"><img src="assets/logo.webp" alt="" class="bcover__logo"><span class="bcover__sub">Taste the valley ✦ 18+ · Drink responsibly</span>{stamp('abv', 'bcover__stamp')}</div></div>'''
-    P = [
-        cover,
-        pg(f'''<span class="bkick">Chapter One</span><h3 class="btitle">The origin.</h3>
-           <p class="bdrop">Great cocktails shouldn’t wait for a rooftop bar or a Friday night.</p>
-           <p>Berryvale began at a wooden table on the edge of our orchard — a few friends, a basket of sun-warmed fruit, a handful of garden herbs and a very stubborn idea: that a proper cocktail should taste like the place it comes from.</p>
-           <div class="bcast"><b class="bcast__h">Meet the market crew</b>
-             <div class="bcast__row"><figure><img src="assets/char-strawberry.webp" alt=""><figcaption>Rosie<small>Strawberry</small></figcaption></figure><figure><img src="assets/char-watermelon.webp" alt=""><figcaption>Mel<small>Watermelon</small></figcaption></figure><figure><img src="assets/char-blueberry.webp" alt=""><figcaption>Blu<small>Blueberry</small></figcaption></figure><figure><img src="assets/char-pineapple.webp" alt=""><figcaption>Pina<small>Pineapple</small></figcaption></figure></div></div>''', 1),
-        pg(f'<figure class="bpanel"><img src="{A}comic-a.webp" alt=""></figure><p class="bcap">It started at a wooden table on the edge of our orchard…</p><p>Long summer evenings, string lights in the apple trees and the market stalls packing up below — that’s where the first recipes were scribbled down.</p>', 2),
-        pg(f'<figure class="bpanel bpanel--wide"><img src="{A}comic-b.webp" alt=""></figure><p class="bcap">…armed with crushed garden herbs and sun-warmed fruit.</p><p>Basil from the kitchen garden, mint from by the well, strawberries still warm from the morning sun.</p>', 3),
-        pg(f'<figure class="bpanel"><img src="{A}comic-c.webp" alt=""></figure><p class="bcap">Plus a stubborn refusal to use anything artificial.</p><p>No syrups. No concentrates. No shortcuts. If it didn’t grow in the valley, it didn’t go in the can.</p>', 4),
-        pg(f'<figure class="bpanel"><img src="{A}comic-d.webp" alt=""></figure><p class="bcap">So we sealed that golden-hour magic into every crisp 5% spritz.</p><p>Four flavours, four friends from the market — Rosie, Mel, Blu and Pina.</p>', 5),
-        pg(f'''<span class="bkick">Chapter Two</span><h3 class="btitle">Farm to can.</h3>
-           <p class="bdrop">Every flavour begins in the field — hand-picked at peak ripeness, cold-pressed with garden herbs, and canned right in the valley.</p>
-           <ul class="bfacts"><li><b>Dawn</b><span>fruit picked as the sun comes up</span></li><li><b>Same day</b><span>cold-pressed, never from concentrate</span></li><li><b>24 h</b><span>garden herbs steeped in-house</span></li><li><b>5.0%</b><span>a light, crisp sparkling spritz</span></li></ul>
-           <img src="{A}notebook.webp" alt="The Berryvale recipe notebook" class="bbook">''', 6),
-        pg(f'<div class="bsteps">{step(1, "01 Pick")}{step(2, "02 Press")}</div>', 7),
-        pg(f'<div class="bsteps">{step(3, "03 Steep")}{step(4, "04 Blend")}</div>', 8),
-        pg(f'<div class="bsteps bsteps--one">{step(5, "05 Fizz &amp; seal")}</div><p class="bcap">A sparkle of bubbles, a crisp can — golden hour, sealed fresh.</p><div class="bbatch"><span>Batch No. 001</span><span>330 ml</span><span>5.0% alc./vol.</span><span>Small batch</span></div>', 9),
-        pg(f'''<span class="bkick">Chapter Three</span><h3 class="btitle">Three rules.</h3>
-           <ol class="brules"><li><b>100% natural fruit.</b> Real juice from sun-ripened fruit — no concentrates.</li>
-           <li><b>Fresh garden herbs.</b> Basil, mint and rosemary, crushed and steeped in-house.</li>
-           <li><b>Small batch only.</b> Every can tastes as fresh as the very first batch.</li></ol>
-           <p class="bend">The end… <span>or your first sip.</span></p>
-           <a href="products.html" class="btn btn--red btn--sm">Meet the flavours <span class="arrow">→</span></a>''', 10),
-        back,
-    ]
+    BB = [('Born at the edge of an orchard', 'Our story'), ('Five honest steps from field to fizz', 'Farm to can'), ('Real fruit. Real herbs. Real good times.', 'Mission & vision'),
+          ('If Berryvale walked into a party', 'Personality'), ('Three lines we live by', 'Taglines'), ('Four friends, four flavours', 'The crew'),
+          ('Rosie & Mel', 'Characters'), ('Blu & Pina', 'Characters'), ('Strawberry Fizz', 'Flavour No. 01'), ('Watermelon Splash', 'Flavour No. 02'),
+          ('Blueberry Kiss', 'Flavour No. 03'), ('Pineapple Paradise', 'Flavour No. 04'), ('Every can is a tiny storybook', 'Packaging'),
+          ('Chill. Crack. Pour. Cheers.', 'The serve'), ('Come say hello at the valley', 'Taste the valley')]
+    def bb(n, side, alt):
+        return (f'<div class="bpage bpage--img bpage--{"l" if side == "l" else "r"}"><img src="assets/book/s{n:02d}-{side}.webp" alt="{alt}" decoding="async" draggable="false">'
+                f'<span class="bpage__gut"></span></div>')
+    P = [cover]
+    for n, (t, k) in enumerate(BB, 1):
+        P += [bb(n, 'l', f'{k}: {t} (left page)'), bb(n, 'r', f'{k}: {t} (right page)')]
+    P += [back]
     leaves = ''
     for j in range(0, len(P), 2):
         leaves += f'<div class="bleaf" data-i="{j // 2}"><div class="bface bface--front">{P[j]}</div><div class="bface bface--back">{P[j + 1]}</div></div>'
