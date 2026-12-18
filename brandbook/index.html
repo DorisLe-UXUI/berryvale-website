@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BERRYVALE Brand Book</title>
+<meta name="claude:search" content="The BERRYVALE brand book: a 35-page guide to a craft cocktail brand in slim cans, covering story, values, tone of voice, logo, colour, type, graphic elements, flavours, characters, packaging, social poster styles, photography, serve ritual and applications. Pages read like a vintage comic on cream paper with forest-green ink, tomato-red awnings, sunbursts and stamps. Also known as brand guidelines, style guide or brand bible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700&family=Bangers&family=Caveat:wght@600;700&family=Oswald:wght@500;600;700&family=Rye&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ---- page specific ---- */
+/* cover */
+#cover .cv-title{position:absolute;left:50%;top:606px;transform:translateX(-50%);text-align:center;z-index:6;width:760px}
+#cover .cv-rib{display:inline-block;position:relative;background:var(--green);color:var(--cream);font:400 64px/1 var(--f-rye);padding:16px 50px 18px;border:4px solid var(--green);box-shadow:0 0 0 4px var(--cream),10px 10px 0 4px rgba(30,74,45,.35)}
+#cover .cv-title .ed{background:var(--card);border:3px solid var(--green);border-radius:30px;display:inline-flex;padding:6px 20px;margin-top:20px}
+#cover .cv-pill{display:inline-flex;align-items:center;gap:16px;margin-top:22px;background:var(--card);border:3px solid var(--green);border-radius:40px;padding:4px 26px;box-shadow:5px 5px 0 var(--green)}
+#cover .cv-pill .hand{font-size:32px}
+#cover .cv-pill i{width:3px;height:26px;background:var(--green)}
+#cover .cv-pill .lab{color:var(--green)}
+#cover .xx{color:var(--red);text-shadow:2px 2px 0 var(--card),-2px -2px 0 var(--card),2px -2px 0 var(--card),-2px 2px 0 var(--card)}
+#cover .cv-can{position:absolute;bottom:20px;z-index:5;filter:drop-shadow(10px 12px 6px rgba(60,20,0,.35))}
+#cover{background:var(--red)}
+#cover .rays-red{position:absolute;inset:-200px}
+#cover .ticket{position:absolute;left:96px;top:170px;width:640px;padding:34px 40px 36px;background:var(--card);border:4px solid var(--green);border-radius:22px;box-shadow:14px 14px 0 var(--green);text-align:center;z-index:5}
+#cover .ticket::before,#cover .ticket::after{content:"";position:absolute;top:66%;width:40px;height:40px;border-radius:50%;background:var(--red);border:4px solid var(--green);transform:translateY(-50%)}
+#cover .ticket::before{left:-22px;border-left-color:transparent;border-bottom-color:transparent;transform:translateY(-50%) rotate(45deg)}
+#cover .ticket::after{right:-22px;border-right-color:transparent;border-top-color:transparent;transform:translateY(-50%) rotate(45deg)}
+#cover .ticket img{width:470px;margin:0 auto}
+#cover .bb{font:400 78px/1 var(--f-rye);color:var(--green);margin-top:18px;text-shadow:3px 3px 0 var(--peach)}
+#cover .ed{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:16px;font:600 16px var(--f-lab);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+#cover .ed i{width:60px;height:3px;background:var(--green)}
+#cover .tagl{font:700 40px var(--f-hand);color:var(--green);margin-top:8px}
+#cover .cans{position:absolute;right:40px;bottom:-30px;width:780px;height:760px;z-index:4}
+#cover .cans img{position:absolute;bottom:0;height:640px;filter:drop-shadow(10px 10px 0 rgba(30,74,45,.55))}
+#cover .sticker{position:absolute;z-index:6;width:150px;height:150px;border-radius:50%;background:var(--gold);border:4px solid var(--green);box-shadow:6px 6px 0 var(--green);display:grid;place-items:center;text-align:center;font:600 15px/1.1 var(--f-lab);letter-spacing:.1em;text-transform:uppercase;transform:rotate(12deg)}
+#cover .sticker b{display:block;font:400 40px/1 var(--f-slab);color:var(--red)}
+
+/* contents */
+#contents .crew{position:absolute;left:80px;top:350px;width:620px;height:520px}
+#contents .crew img{position:absolute;width:190px;border-radius:10px;box-shadow:6px 6px 0 var(--green)}
+#contents ol{position:absolute;right:80px;top:96px;width:740px;columns:2;column-gap:44px;list-style:none;margin:0;padding:0;counter-reset:c}
+#contents li{break-inside:avoid;counter-increment:c;border-bottom:2px dashed rgba(30,74,45,.35);padding:12px 0}
+#contents li a{display:flex;align-items:baseline;gap:12px;color:var(--green);text-decoration:none}
+#contents li a::before{content:counter(c,decimal-leading-zero);font:400 18px var(--f-slab);color:var(--red);width:32px;flex:none}
+#contents li span{flex:1;font:600 20px/1.2 var(--f-lab);text-transform:uppercase;letter-spacing:.04em}
+#contents li em{font:400 17px var(--f-slab);font-style:normal}
+
+/* story */
+#story .pic{position:absolute;right:70px;top:70px;width:820px}
+#story .comic{position:absolute;right:110px;bottom:70px;width:400px;z-index:3}
+#story .tx{position:absolute;left:80px;top:64px;width:600px}
+#story .tx p{margin-top:16px;font-size:19px}
+
+/* farm to can */
+#farm .steps{position:absolute;left:80px;right:80px;top:300px;display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+#farm .steps img{width:100%;border-radius:8px;box-shadow:6px 6px 0 var(--green)}
+#farm .steps>div:nth-child(odd){transform:rotate(-1.5deg)}#farm .steps>div:nth-child(even){transform:rotate(1.5deg) translateY(10px)}
+#farm .note{position:absolute;right:80px;top:96px;width:520px}
+
+/* mission */
+#mission .mv{position:absolute;left:80px;right:80px;top:265px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+#mission .mv .card{padding:24px 30px}
+#mission .mv h3{font:400 30px var(--f-rye);color:var(--red)}
+#mission .mv p{font-size:21px;margin-top:8px;line-height:1.4}
+#mission .vals{position:absolute;left:80px;right:80px;top:490px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+#mission .val{padding:14px 14px 16px;text-align:center}
+#mission .val .im{height:170px;border-radius:8px;overflow:hidden;background:var(--cream);display:grid;place-items:center}
+#mission .val .im img{width:100%;height:100%;object-fit:cover}
+#mission .val h4{font:400 22px/1.1 var(--f-slab);margin-top:12px;color:var(--red)}
+#mission .val p{font-size:16px;line-height:1.35;margin-top:6px}
+
+/* personality */
+#personality .traits{position:absolute;left:80px;top:270px;width:760px;display:grid;gap:14px}
+#personality .tr{display:grid;grid-template-columns:200px 1fr 210px;align-items:center;gap:16px}
+#personality .tr b{font:400 24px var(--f-slab);color:var(--green);text-align:right}
+#personality .tr span{font:600 16px var(--f-lab);letter-spacing:.08em;text-transform:uppercase;color:rgba(30,74,45,.55)}
+#personality .track{position:relative;height:16px;border:3px solid var(--green);border-radius:10px;background:var(--card)}
+#personality .track i{position:absolute;top:50%;width:30px;height:30px;border-radius:50%;background:var(--red);border:3px solid var(--green);transform:translate(-50%,-50%)}
+#personality .side{position:absolute;right:80px;top:70px;width:600px}
+#personality .arch{padding:22px 26px;margin-top:22px}
+#personality .arch h3{font:400 30px/1.1 var(--f-rye);color:var(--red)}
+
+/* tone */
+#tone .princ{position:absolute;left:80px;right:80px;top:265px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+#tone .princ .card{padding:16px 22px}
+#tone .princ h3{font:400 24px var(--f-slab);color:var(--red)}
+#tone .princ p{font-size:16px;line-height:1.4;margin-top:4px}
+#tone .dd{position:absolute;left:80px;top:445px;width:860px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#tone .dd p{font-size:17px;line-height:1.35;margin:6px 0}
+#tone .samp{position:absolute;right:80px;top:425px;width:520px}
+#tone .samp .card{padding:12px 20px;margin-bottom:12px}
+#tone .samp p{font-size:16px;line-height:1.4;margin-top:4px}
+
+/* taglines */
+#taglines .tl{position:absolute;display:grid;place-items:center;text-align:center}
+#taglines .rib{position:relative;background:var(--red);color:var(--cream);font:400 46px/1 var(--f-slab);padding:22px 54px;border:4px solid var(--green);box-shadow:8px 8px 0 var(--green)}
+#taglines .rib::before,#taglines .rib::after{content:"";position:absolute;top:18px;width:44px;height:100%;background:#A9301C;border:4px solid var(--green);z-index:-1}
+#taglines .rib::before{left:-34px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+#taglines .rib::after{right:-34px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+
+/* logo */
+#logo .main{position:absolute;left:80px;top:220px;width:820px;height:600px;display:grid;place-items:center}
+#logo .main img{width:720px}
+#logo .call{position:absolute;font:600 15px/1.2 var(--f-lab);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--green);border-radius:20px;padding:5px 12px 5px 6px;white-space:nowrap}
+#logo .call .pin{width:26px;height:26px;font-size:13px;border-width:2px}
+#logo .rules{position:absolute;right:80px;top:96px;width:560px;display:grid;gap:22px}
+#logo .rules .card{padding:20px 24px}
+#logo .rules h3{font:400 26px var(--f-slab);color:var(--red)}
+#logo .cs{position:relative;margin:18px auto 6px;width:330px;height:240px;border:2px dashed var(--red);display:grid;place-items:center;background:repeating-linear-gradient(45deg,rgba(208,65,42,.08) 0 8px,transparent 8px 16px)}
+#logo .cs img{width:240px;background:var(--card);box-shadow:0 0 0 0 var(--card)}
+#logo .cs .x{position:absolute;font:400 18px var(--f-slab);color:var(--red)}
+#logo .sizes{display:flex;align-items:flex-end;gap:28px;margin-top:14px}
+#logo .sizes figure{margin:0;text-align:center}
+#logo .sizes figcaption{font:600 13px var(--f-lab);letter-spacing:.08em;text-transform:uppercase;margin-top:6px}
+
+/* logo versions */
+#logover .vers{position:absolute;left:80px;right:80px;top:210px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+#logover .v{height:250px;border-radius:12px;border:3px solid var(--green);display:grid;place-items:center;padding:20px;position:relative}
+#logover .v img{width:100%}
+#logover .cap{font:600 14px/1.25 var(--f-lab);letter-spacing:.08em;text-transform:uppercase;margin-top:10px}
+#logover .cap em{display:block;font:500 15px var(--f-body);letter-spacing:0;text-transform:none;font-style:normal;opacity:.8}
+#logover .mis{position:absolute;left:80px;right:80px;top:600px;display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+#logover .m{height:150px;border-radius:10px;border:3px solid var(--green);background:var(--card);display:grid;place-items:center;overflow:hidden;position:relative}
+#logover .m img{width:180px}
+#logover .m::after{content:"✕";position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;font-size:16px;border:2px solid var(--green)}
+
+/* palette */
+#palette .sw{position:absolute;left:80px;right:80px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:212px 212px;gap:18px}
+#palette .s{border-radius:14px;border:3px solid var(--green);padding:18px 20px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:6px 6px 0 var(--green)}
+#palette .s h4{font:400 26px/1.05 var(--f-slab)}
+#palette .s .code{font:500 14px/1.45 var(--f-lab);letter-spacing:.06em;margin-top:8px}
+#palette .s .use{font-size:14px;line-height:1.3;margin-top:6px;opacity:.9}
+#palette .ratio{position:absolute;left:80px;right:80px;top:752px;height:58px;display:flex;border:3px solid var(--green);border-radius:10px;overflow:hidden}
+#palette .ratio div{display:flex;align-items:center;justify-content:center;font:600 14px var(--f-lab);letter-spacing:.06em;text-transform:uppercase;border-right:2px solid var(--green);white-space:nowrap}
+#palette .ratio div:last-child{border:0}
+
+/* flavour colours */
+#flcol .cols{position:absolute;left:80px;right:80px;top:220px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+#flcol .c{border:3px solid var(--green);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:6px 6px 0 var(--green)}
+#flcol .c .top{height:250px;position:relative;display:flex;justify-content:center;align-items:flex-end}
+#flcol .c .top img{height:236px;position:relative;z-index:2}
+#flcol .c .chip{position:absolute;left:14px;top:14px;width:84px;height:84px;border-radius:50%;border:3px solid var(--green)}
+#flcol .c .bd{padding:14px 18px 16px;border-top:3px solid var(--green)}
+#flcol .c h4{font:400 23px var(--f-slab)}
+#flcol .c .code{font:500 14px/1.5 var(--f-lab);letter-spacing:.05em;margin-top:6px}
+#flcol .rule{position:absolute;left:80px;right:80px;bottom:62px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:16px;line-height:1.4}
+
+/* type */
+#type .grid{position:absolute;left:80px;right:80px;top:250px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:282px 282px;gap:20px}
+#type .f{padding:18px 22px;display:flex;flex-direction:column;overflow:hidden}
+#type .f .nm{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--green);padding-bottom:6px}
+#type .f .nm b{font:600 18px var(--f-lab);letter-spacing:.08em;text-transform:uppercase}
+#type .f .nm span{font:500 13px var(--f-lab);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+#type .f .sp{flex:1;display:flex;align-items:center;gap:20px}
+#type .f .sp .aa{font-size:96px;line-height:1;color:var(--red);flex:none}
+#type .f .sp .ab{font-size:22px;line-height:1.25;word-break:break-all}
+#type .f p{font-size:15px;line-height:1.35}
+
+/* hierarchy */
+#hier .ladder{position:absolute;left:80px;top:200px;width:780px}
+#hier .row{display:grid;grid-template-columns:150px 1fr;align-items:center;border-bottom:2px dashed rgba(30,74,45,.3);padding:8px 0}
+#hier .row .k{font:600 13px/1.3 var(--f-lab);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+#hier .row .k em{display:block;color:var(--green);font-style:normal;opacity:.7}
+#hier .pair{position:absolute;right:80px;top:96px;width:560px;display:grid;gap:18px}
+#hier .pair .card{padding:18px 24px}
+
+/* elements */
+#elem1 .tiles,#elem2 .tiles{position:absolute;left:80px;right:80px;top:250px;bottom:70px;display:grid;gap:22px}
+#elem1 .tiles{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr}
+#elem2 .tiles{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr}
+.tile{position:relative;border:3px solid var(--green);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:6px 6px 0 var(--green)}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--green);padding:9px 16px;font-size:14.5px;line-height:1.3;z-index:10}
+.tile .cap b{font:600 15px var(--f-lab);letter-spacing:.1em;text-transform:uppercase;margin-right:6px;color:var(--red)}
+
+/* illustration */
+#illus .hero{position:absolute;left:80px;top:205px;width:820px}
+#illus .prin{position:absolute;right:80px;top:96px;width:560px}
+#illus .prin ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:p}
+#illus .prin li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:12px;margin-bottom:12px;font-size:16.5px;line-height:1.4}
+#illus .prin li::before{content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);color:var(--cream);font:400 18px var(--f-slab);border:3px solid var(--green)}
+#illus .prin li b{font:400 20px var(--f-slab);display:block}
+#illus .strip{position:absolute;left:100px;top:650px;width:820px;display:flex;gap:22px;align-items:flex-end}
+#illus .strip img{height:140px;width:100%;object-fit:cover}
+
+/* flavour sheets */
+.fl .art{position:absolute;left:70px;top:60px;width:624px;height:780px}
+.fl .shot{position:absolute;left:560px;top:520px;width:230px;height:300px;background:var(--card);border:4px solid var(--green);padding:8px;box-shadow:8px 8px 0 var(--green);transform:rotate(4deg);z-index:6}
+.fl .shot img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.fl .art .bgimg{width:100%;height:100%;object-fit:cover;border:4px solid var(--green);border-radius:16px;box-shadow:10px 10px 0 var(--green)}
+.fl .info{position:absolute;left:850px;right:70px;top:64px;bottom:64px}
+.fl .no{font:400 17px var(--f-slab);color:var(--cream);background:var(--green);display:inline-block;padding:4px 12px;border-radius:6px}
+.fl .nm{font:400 60px/1 var(--f-slab);margin-top:14px;text-shadow:3px 3px 0 var(--cream),6px 6px 0 var(--green)}
+.fl .st{font:600 19px var(--f-lab);letter-spacing:.14em;text-transform:uppercase;margin-top:12px;color:var(--green)}
+.fl .q{font:700 34px/1.1 var(--f-hand);margin-top:10px}
+.fl .stats{display:flex;gap:12px;margin-top:22px}
+.fl .stats div{flex:1;text-align:center;border:3px solid var(--green);border-radius:10px;background:var(--card);padding:6px 4px}
+.fl .stats b{display:block;font:400 26px/1.1 var(--f-slab)}
+.fl .stats span{font:600 12px var(--f-lab);letter-spacing:.1em;text-transform:uppercase}
+.fl .rows{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px 26px}
+.fl .rows h5{margin:0;font:600 15px var(--f-lab);letter-spacing:.12em;text-transform:uppercase}
+.fl .rows p{font-size:17px;line-height:1.38;margin-top:2px}
+.fl .full{grid-column:1/-1}
+.fl .meters{display:grid;grid-template-columns:auto auto;gap:6px 14px;align-items:center;font:600 13px var(--f-lab);letter-spacing:.1em;text-transform:uppercase}
+.fl .price{position:absolute;right:0;bottom:0;display:flex;gap:10px}
+.fl .price div{background:var(--green);color:var(--cream);border-radius:10px;padding:8px 14px;text-align:center;font:600 12px/1.2 var(--f-lab);letter-spacing:.1em;text-transform:uppercase}
+.fl .price b{display:block;font:400 24px/1.1 var(--f-slab);color:var(--gold);letter-spacing:0}
+.fl .can{position:absolute;left:600px;bottom:46px;height:400px;z-index:4;filter:drop-shadow(8px 8px 0 rgba(30,74,45,.6));transform:rotate(6deg)}
+
+/* crew */
+#crew .cards{position:absolute;left:80px;right:80px;top:200px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+#crew .cc{text-align:center}
+#crew .cc img{height:400px;margin:0 auto;border-radius:12px;box-shadow:8px 8px 0 var(--gold)}
+#crew .cc h3{font:400 30px var(--f-rye);margin-top:16px;color:var(--gold)}
+#crew .cc .t{font:600 14px var(--f-lab);letter-spacing:.12em;text-transform:uppercase}
+#crew .cc p{font:700 24px/1.1 var(--f-hand);margin-top:8px;color:var(--peach)}
+
+/* character guides */
+.chg .col{position:absolute;top:64px;bottom:64px;width:690px}
+.chg .col.l{left:70px}.chg .col.r{right:70px}
+.chg .fig{position:absolute;left:0;top:90px;width:290px;height:620px;display:flex;align-items:flex-end;justify-content:center}
+.chg .fig img{max-height:600px;max-width:290px;object-fit:contain}
+.chg .fig .floor{position:absolute;bottom:-6px;left:10px;right:10px;height:22px;border-radius:50%;background:rgba(30,74,45,.18)}
+.chg .txt{position:absolute;left:310px;right:0;top:0}
+.chg h3{font:400 46px/1 var(--f-rye)}
+.chg .t{font:600 15px var(--f-lab);letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+.chg .bub{position:relative;background:var(--card);border:3px solid var(--green);border-radius:18px;padding:10px 16px;font:700 25px/1.1 var(--f-hand);margin-top:12px}
+.chg .bub::after{content:"";position:absolute;left:-16px;top:20px;width:22px;height:20px;background:var(--card);border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:skewY(30deg) rotate(10deg)}
+.chg h5{margin:12px 0 2px;font:600 14px var(--f-lab);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.chg p,.chg li{font-size:15px;line-height:1.38}
+.chg ul.dots li{margin:3px 0}
+.chg .sw{display:flex;gap:6px;margin-top:4px}.chg .sw i{width:28px;height:28px;border-radius:50%;border:2px solid var(--green)}
+.chg .dd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.chg .dd .do,.chg .dd .dont{padding:10px 12px}
+.chg .dd p{font-size:14px;line-height:1.35}
+.chg .name-tag{position:absolute;left:0;top:0}
+
+/* packaging */
+#pack .row{position:absolute;left:70px;right:70px;top:205px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#pack .grp{text-align:center}
+#pack .grp .cn{display:flex;justify-content:center;gap:2px;height:350px;align-items:flex-end;padding:12px 6px 0;border-radius:12px 12px 0 0;border:3px solid var(--green);border-bottom:0}
+#pack .grp .cn img{height:330px}
+#pack .grp .lbl{border:3px solid var(--green);border-radius:0 0 12px 12px;background:var(--green);color:var(--cream);padding:6px;font:600 14px var(--f-lab);letter-spacing:.1em;text-transform:uppercase}
+#pack .grp .fb{display:flex;justify-content:space-around;font:600 11px var(--f-lab);letter-spacing:.1em;text-transform:uppercase;margin-top:6px;opacity:.8}
+#pack .spec{position:absolute;left:70px;right:70px;top:640px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#pack .spec .card{padding:14px 18px}
+#pack .spec h4{font:400 20px var(--f-slab);color:var(--red)}
+#pack .spec p{font-size:15px;line-height:1.38;margin-top:4px}
+
+/* packs */
+#packs .pk{position:absolute;left:80px;right:80px;top:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+#packrange .range{position:absolute;left:80px;right:80px;top:240px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+#packrange .fc{border:3px solid var(--green);border-radius:14px;background:var(--card);box-shadow:6px 6px 0 var(--green);overflow:hidden}
+#packrange .fc .ims{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:230px 230px;gap:3px;background:var(--green)}
+#packrange .fc .ims img{width:100%;height:100%;object-fit:cover;background:#fff}
+#packrange .fc .ims img:first-child{grid-column:span 2}
+#packrange .fc .lb{padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+#packrange .fc h4{font:400 20px var(--f-slab)}
+#packrange .fc span{font:600 12px var(--f-lab);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+#packs .p{padding:16px;text-align:center}
+#packs .p img{width:100%;height:290px;object-fit:cover;object-position:center 60%;border-radius:8px;border:2px solid var(--green)}
+#packs .p h3{font:400 28px var(--f-slab);margin-top:12px}
+#packs .p .pr{font:400 40px/1 var(--f-slab);color:var(--red);margin-top:4px}
+#packs .p p{font-size:15.5px;line-height:1.38;margin-top:8px}
+
+/* photo */
+#photo .ref{position:absolute;left:80px;top:250px;width:760px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:250px 250px;gap:16px}
+#photo .ref figure{margin:0;position:relative;border:3px solid var(--green);border-radius:10px;overflow:hidden;background:#fff}
+#photo .ref img{width:100%;height:100%;object-fit:cover}
+#photo .ref figcaption{position:absolute;left:10px;bottom:10px;background:var(--card);border:2px solid var(--green);border-radius:6px;padding:3px 10px;font:600 13px var(--f-lab);letter-spacing:.08em;text-transform:uppercase}
+#photo .dir{position:absolute;right:80px;top:96px;width:620px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#photo .dir .card{padding:12px 16px}
+#photo .dir h4{font:400 19px var(--f-slab);color:var(--red)}
+#photo .dir p{font-size:15.5px;line-height:1.38;margin-top:3px}
+
+/* social families */
+.fam{position:absolute;left:80px;right:80px;height:300px;display:grid;grid-template-columns:300px 1fr;gap:30px}
+.fam .ft{border-top:4px solid var(--green);padding-top:10px}
+.fam h3{font:400 28px/1.05 var(--f-slab);color:var(--red)}
+.fam p{font-size:15.5px;line-height:1.4;margin-top:8px}
+.fam .hd{font:700 22px/1.15 var(--f-hand);color:var(--green)}
+.fam .ps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.fam .poster{height:290px;box-shadow:6px 6px 0 var(--green);border-width:3px}
+/* serve */
+#serve .steps{position:absolute;left:80px;right:80px;top:240px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+#serve .st img{width:100%;height:270px;object-fit:cover;border-radius:8px;box-shadow:7px 7px 0 var(--green)}
+#serve .st:nth-child(odd){transform:rotate(-1.5deg)}#serve .st:nth-child(even){transform:rotate(1.5deg)}
+#serve .st h3{font:400 34px var(--f-slab);margin-top:20px;color:var(--red)}
+#serve .st p{font-size:18px;line-height:1.4;margin-top:4px}
+
+/* apps */
+#web .browser{position:absolute;left:80px;top:205px;width:900px;height:590px;border:4px solid var(--green);border-radius:14px;overflow:hidden;background:var(--cream);box-shadow:10px 10px 0 var(--green)}
+#web .chrome{height:40px;background:var(--green);display:flex;align-items:center;gap:8px;padding:0 14px}
+#web .chrome i{width:12px;height:12px;border-radius:50%;background:var(--peach)}
+#web .chrome span{margin-left:16px;background:var(--card);border-radius:12px;padding:2px 16px;font:500 13px var(--f-body)}
+#web .nav{height:62px;display:flex;align-items:center;gap:22px;padding:0 22px;background:var(--card);border-bottom:3px solid var(--green);position:relative;z-index:3}
+#web .nav img{height:50px}
+#web .nav a{font:600 13px var(--f-lab);letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+#web .nav .btn{margin-left:auto;background:var(--red);color:var(--cream);border:2px solid var(--green);border-radius:20px;padding:6px 14px;box-shadow:3px 3px 0 var(--green)}
+#web .hero{position:absolute;left:0;right:0;top:102px;bottom:0;overflow:hidden}
+#web .hero .rays{position:absolute;inset:-300px}
+#web .social{position:absolute;right:80px;top:70px;width:470px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#web .post{border:3px solid var(--green);border-radius:10px;overflow:hidden;background:var(--card);box-shadow:5px 5px 0 var(--green)}
+#web .post .sq{aspect-ratio:4/5;position:relative;overflow:hidden}#web .post .sq img{width:100%;height:100%;object-fit:cover}
+#web .post .cp{padding:7px 10px;font-size:12.5px;line-height:1.3}
+#web .post .cp b{font:600 12px var(--f-lab);letter-spacing:.06em}
+
+#posm .zone{position:absolute;border:3px solid var(--green);border-radius:14px;background:var(--card);box-shadow:6px 6px 0 var(--green);overflow:hidden}
+#posm .zone h4{font:400 22px var(--f-slab);color:var(--red)}
+#posm .zone p{font-size:14.5px;line-height:1.35}
+
+/* legal */
+#legal .card{padding:18px 22px}
+#legal h4{font:400 21px var(--f-slab);color:var(--red)}
+#legal p,#legal li{font-size:15.5px;line-height:1.4}
+
+/* contact */
+#contact .rays-green{position:absolute;inset:-300px}
+</style>
+</head>
+<body>
+<nav class="bar" id="bar"><b>BERRYVALE</b></nav>
+<main class="book" id="book">
+
+<!-- ============ COVER ============ -->
+<section class="pg" id="cover" data-t="Cover">
+  <img src="assets/curtain.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div class="cv-title">
+    <div class="cv-rib">The Brand Book</div>
+    <div class="cv-pill"><span class="hand">A little sip of happiness.</span><i></i><span class="lab">Brand guidelines · Edition 01 · 2026</span></div>
+  </div>
+  <img class="cv-can" src="assets/can-strawberry-front.webp" alt="" style="left:40px;height:600px;transform:rotate(-7deg)">
+  <img class="cv-can" src="assets/can-watermelon-front.webp" alt="" style="left:230px;height:540px;transform:rotate(4deg)">
+  <img class="cv-can" src="assets/can-blueberry-front.webp" alt="" style="right:230px;height:540px;transform:rotate(-4deg)">
+  <img class="cv-can" src="assets/can-pineapple-front.webp" alt="" style="right:40px;height:600px;transform:rotate(7deg)">
+  <div class="sticker" style="left:350px;top:150px"><div><b>5.0%</b>alc./vol.</div></div>
+  <div class="sticker" style="right:350px;top:150px;background:var(--card);transform:rotate(-10deg)"><div><b>4</b>flavours<br>1 valley</div></div>
+  <div class="ticker" style="bottom:0"><span>100% natural fruit</span><b>✦</b><span>Garden herbs</span><b>✦</b><span>Small batch</span><b>✦</b><span>Craft cocktails</span><b>✦</b><span>5.0% alc./vol.</span><b>✦</b><span>Naturally refreshing</span><b>✦</b><span>Taste the Valley</span><b>✦</b><span>100% natural fruit</span><b>✦</b><span>Garden herbs</span></div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="pg rays" id="contents" data-t="Contents">
+  <div class="in">
+    <span class="kick">Contents</span>
+    <h2 class="h">What's in<br>the crate</h2>
+    <p class="hand" style="margin-top:14px;font-size:30px">Everything you need to make it look, sound<br>and taste like the Valley.</p>
+  </div>
+  <div class="crew">
+    <img src="assets/crew-1.webp" alt="Rosie card" style="left:0;top:40px;transform:rotate(-7deg)">
+    <img src="assets/crew-2.webp" alt="Mel card" style="left:150px;top:0;transform:rotate(-2deg)">
+    <img src="assets/crew-3.webp" alt="Blu card" style="left:300px;top:20px;transform:rotate(3deg)">
+    <img src="assets/crew-4.webp" alt="Pina card" style="left:440px;top:60px;transform:rotate(8deg)">
+  </div>
+  <ol id="toc"></ol>
+</section>
+
+<!-- ============ BRAND STORY ============ -->
+<section class="pg" id="story" data-t="Brand story" data-toc="Brand story">
+  <div class="tx">
+    <span class="kick">Brand story</span>
+    <h2 class="h">Born at the edge of an orchard.</h2>
+    <p class="lede" style="font-size:20px">BERRYVALE started at a wooden table on the edge of our orchard: a basket of sun-warm fruit, a handful of herbs from the kitchen garden and one simple question — why can't a ready-to-drink cocktail taste like the real thing?</p>
+    <p>So we made our own. We press whole fruit, steep garden herbs, blend them with a smooth craft spirit and seal the lot into a slim 330 ml can with a happy little fizz. No syrups, no shortcuts, no artificial anything.</p>
+    <p>Every can carries the Valley with it: the market stalls, the picnic blankets, the café tables and the friends who gather round them. That is the feeling we bottle — sorry, can.</p>
+    <p class="hand" style="margin-top:18px">"Fresh flavours. Playful moments."</p>
+  </div>
+  <div class="pic frame tilt-r"><img src="assets/farm.webp" alt="Illustrated BERRYVALE farm and market stall"></div>
+  <span class="tape" style="right:420px;top:52px;transform:rotate(-4deg)"></span>
+  <div class="comic frame tilt-l"><img src="assets/comic-c.webp" alt="Comic panel: no syrups, no shortcuts"></div>
+  <div class="stamp" style="position:absolute;left:640px;bottom:90px;width:170px;height:170px;z-index:4"><div>Est. in<b>the Valley</b>small batch</div></div>
+</section>
+
+<!-- ============ FARM TO CAN ============ -->
+<section class="pg" id="farm" data-t="Farm to can">
+  <div class="in">
+    <span class="kick">Brand story · Farm to can</span>
+    <h2 class="h">Five honest steps<br>from field to fizz.</h2>
+  </div>
+  <div class="note">
+    <p style="font-size:18px;line-height:1.45">We keep the journey short and the method simple. Fruit is picked at sunrise, pressed the same day and blended with herbs from our own garden. Nothing joins it that you couldn't find at a farmers' market.</p>
+    <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+      <span class="kick" style="transform:rotate(1deg)">100% cold-pressed</span>
+      <span class="kick" style="transform:rotate(-1deg);background:var(--gold)">Whole herbs</span>
+      <span class="kick" style="transform:rotate(2deg)">Sealed fresh</span>
+    </div>
+  </div>
+  <div class="steps">
+    <div><img src="assets/step-1.webp" alt="01 Pick"></div>
+    <div><img src="assets/step-2.webp" alt="02 Press"></div>
+    <div><img src="assets/step-3.webp" alt="03 Steep"></div>
+    <div><img src="assets/step-4.webp" alt="04 Blend"></div>
+    <div><img src="assets/step-5.webp" alt="05 Fizz and seal"></div>
+  </div>
+</section>
+
+<!-- ============ MISSION ============ -->
+<section class="pg dark" id="mission" data-t="Mission, vision, values" data-toc="Mission, vision & values">
+  <div class="half" style="position:absolute;inset:0;opacity:.35;background-image:radial-gradient(circle,rgba(246,238,220,.18) 1.6px,transparent 1.9px)"></div>
+  <div class="in">
+    <span class="kick">Mission · Vision · Values</span>
+    <h2 class="h">Real fruit. Real herbs.<br>Real good times.</h2>
+  </div>
+  <div class="mv">
+    <div class="card"><h3>Our mission</h3><p>To pour the honest taste of the orchard into every can — whole fruit, garden herbs and a craft spirit — so a little moment of happiness is always within reach.</p></div>
+    <div class="card"><h3>Our vision</h3><p>To become the most-loved craft cocktail brand on the picnic blanket, the café table and the market stall: the can people reach for when they want something real.</p></div>
+  </div>
+  <div class="vals">
+    <div class="val card"><div class="im"><img src="assets/rule-1.webp" alt=""></div><h4>100% natural fruit</h4><p>Whole fruit, picked ripe and cold-pressed. Never concentrates, never syrups.</p></div>
+    <div class="val card"><div class="im"><img src="assets/rule-2.webp" alt=""></div><h4>Fresh garden herbs</h4><p>Basil, mint and rosemary from our garden, steeped into botanical extracts.</p></div>
+    <div class="val card"><div class="im"><img src="assets/rule-3.webp" alt=""></div><h4>Small batch</h4><p>Blended and canned in small runs so every batch tastes like the first.</p></div>
+    <div class="val card"><div class="im" style="background:var(--card)"><img src="assets/stamp-natural.webp" alt="" style="width:86%;height:auto;object-fit:contain"></div><h4>Zero artificial</h4><p>No artificial colours, sweeteners, flavours or preservatives. Anything.</p></div>
+  </div>
+</section>
+
+<!-- ============ PERSONALITY ============ -->
+<section class="pg" id="personality" data-t="Brand personality" data-toc="Personality & tone of voice">
+  <div class="in">
+    <span class="kick">Brand personality</span>
+    <h2 class="h">If BERRYVALE<br>walked into a party…</h2>
+  </div>
+  <div class="traits">
+    <p class="lab" style="color:var(--red);margin-left:216px">We are this… · not that</p>
+    <div class="tr"><b>Playful</b><div class="track"><i style="left:28%"></i></div><span>not silly</span></div>
+    <div class="tr"><b>Crafted</b><div class="track"><i style="left:22%"></i></div><span>not fussy</span></div>
+    <div class="tr"><b>Nostalgic</b><div class="track"><i style="left:32%"></i></div><span>not old-fashioned</span></div>
+    <div class="tr"><b>Warm</b><div class="track"><i style="left:20%"></i></div><span>not saccharine</span></div>
+    <div class="tr"><b>Confident</b><div class="track"><i style="left:30%"></i></div><span>not loud</span></div>
+    <div class="tr"><b>Sunny</b><div class="track"><i style="left:18%"></i></div><span>not naive</span></div>
+    <p style="font-size:17px;margin-top:10px;max-width:740px">Five traits, always together: generous like a market-stall host, curious like a gardener, and quick with a wink. We never show off, never preach and never take ourselves too seriously — but we are serious about what goes in the can.</p>
+  </div>
+  <div class="side">
+    <div class="frame tilt-r"><img src="assets/comic-d.webp" alt="Comic panel of a can being cracked"></div>
+    <div class="arch card">
+      <h3>Archetype: the Market-Stall Host</h3>
+      <p style="font-size:17px;margin-top:8px;line-height:1.4">Knows every grower by name, remembers your favourite flavour and always has a cold one waiting. Part storyteller, part neighbour, all heart.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TONE ============ -->
+<section class="pg" id="tone" data-t="Tone of voice">
+  <div class="in">
+    <span class="kick">Tone of voice</span>
+    <h2 class="h">Talk like a friend<br>at the market.</h2>
+  </div>
+  <div style="position:absolute;right:80px;top:80px;width:560px;font-size:18px;line-height:1.45">Short sentences. Sensory words. A wink, never a shout. Write the way you would describe a perfect summer afternoon to a friend: specific, warm and a little bit funny.</div>
+  <div class="princ">
+    <div class="card"><h3>Paint with the senses</h3><p>Name the fruit, the herb, the sound. "Sun-warm strawberries and torn basil" beats "great taste".</p></div>
+    <div class="card"><h3>Wink, don't shout</h3><p>Gentle puns and comic SFX are welcome. Exclamation marks: one per line, maximum.</p></div>
+    <div class="card"><h3>Keep it honest</h3><p>We say exactly what's inside. No health claims, no exaggeration, no pressure to drink more.</p></div>
+  </div>
+  <div class="dd">
+    <div class="do"><h4>Do say</h4>
+      <p>"Picked at sunrise, poured by sunset."</p>
+      <p>"Strawberry, basil and a little fizz. That's it."</p>
+      <p>"One more slice of summer, coming right up."</p>
+      <p>"Chill it, crack it, share it."</p>
+    </div>
+    <div class="dont"><h4>Don't say</h4>
+      <p>"The ULTIMATE party fuel!!!"</p>
+      <p>"Zero calories, all the buzz."</p>
+      <p>"Premium-quality synergistic refreshment."</p>
+      <p>"Down it in one!"</p>
+    </div>
+  </div>
+  <div class="samp">
+    <p class="lab" style="color:var(--red);margin-bottom:8px">Sample copy</p>
+    <div class="card"><b class="lab">Product blurb</b><p>Wild strawberries, garden basil and a cool twist of mint, blended with craft spirit and a playful fizz. Berry picking? We'd rather be berry sipping.</p></div>
+    <div class="card"><b class="lab">Social caption</b><p>PSSHT! That's the sound of Saturday starting. Who's bringing the picnic blanket? 18+ · Enjoy responsibly.</p></div>
+    <div class="card"><b class="lab">Shelf talker</b><p>New in the chiller: four flavours, one valley. Taste the Valley.</p></div>
+  </div>
+</section>
+
+<!-- ============ TAGLINES ============ -->
+<section class="pg" id="taglines" data-t="Taglines">
+  <div class="rays" style="position:absolute;inset:-300px"></div>
+  <div class="awn"></div>
+  <div class="in" style="top:110px">
+    <span class="kick">Tone of voice · Taglines</span>
+    <h2 class="h">Three lines<br>we live by.</h2>
+  </div>
+  <div class="tl" style="left:640px;top:170px;width:880px"><img src="assets/title-happy.webp" alt="A little sip of Happiness" style="width:820px"><p class="lab" style="margin-top:10px">Master tagline · Campaigns, website hero, packaging</p></div>
+  <div class="tl" style="left:150px;top:470px"><div class="rib" style="transform:rotate(-3deg)">Fresh flavours. Playful moments.</div><p class="lab" style="margin-top:22px">Brand promise · Sign-offs, social bios</p></div>
+  <div class="tl" style="left:1010px;top:620px"><div class="rib" style="background:var(--green);transform:rotate(2deg)">Taste the Valley</div><p class="lab" style="margin-top:22px">Call to action · Retail, packs, sampling</p></div>
+  <div class="card" style="position:absolute;left:150px;bottom:70px;width:640px;padding:14px 20px;font-size:16px;line-height:1.4"><b class="lab" style="color:var(--red)">How to use</b><br>Use one tagline per layout. Set "A little sip of happiness" in Rye + Caveat as artwork; the other two in Alfa Slab One. Never rewrite them, translate them loosely or stack two together.</div>
+</section>
+
+<!-- ============ LOGO ============ -->
+<section class="pg" id="logo" data-t="Logo" data-toc="Logo">
+  <div class="in">
+    <span class="kick">Logo · The Valley badge</span>
+    <h2 class="h sm">Our badge, our<br>handshake.</h2>
+  </div>
+  <div class="main half" style="border-radius:20px">
+    <img src="assets/logo.webp" alt="BERRYVALE primary logo">
+  </div>
+  <div class="call" style="left:330px;top:285px"><span class="pin">1</span>Arc line · Premium craft cocktail</div>
+  <div class="call" style="left:96px;top:420px"><span class="pin">2</span>Mint leaves</div>
+  <div class="call" style="left:760px;top:520px"><span class="pin">3</span>Wordmark</div>
+  <div class="call" style="left:600px;top:740px"><span class="pin">4</span>Valley farm vignette</div>
+  <div class="call" style="left:130px;top:700px"><span class="pin">5</span>Badge ring &amp; sparkles</div>
+  <div class="rules">
+    <div class="card">
+      <h3>Clear space</h3>
+      <p style="font-size:16px;line-height:1.4">Keep a margin of <b>X</b> on every side, where X is the height of the "B" in the wordmark. Nothing — text, edges, other logos — enters this zone.</p>
+      <div class="cs"><img src="assets/logo.webp" alt=""><span class="x" style="top:6px">X</span><span class="x" style="bottom:6px">X</span><span class="x" style="left:12px">X</span><span class="x" style="right:12px">X</span></div>
+    </div>
+    <div class="card">
+      <h3>Minimum size</h3>
+      <p style="font-size:16px;line-height:1.4">The badge is detailed: keep it big enough for the arc line to read.</p>
+      <div class="sizes">
+        <figure><img src="assets/logo.webp" alt="" style="width:160px"><figcaption>Preferred · 160 px +</figcaption></figure>
+        <figure><img src="assets/logo.webp" alt="" style="width:100px"><figcaption>Digital min · 100 px</figcaption></figure>
+        <figure><img src="assets/logo.webp" alt="" style="width:76px"><figcaption>Print min · 25 mm</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGO VERSIONS ============ -->
+<section class="pg" id="logover" data-t="Logo versions">
+  <div class="in">
+    <span class="kick">Logo · Colour versions &amp; misuse</span>
+    <h2 class="h sm">Same badge, three grounds.</h2>
+  </div>
+  <div class="vers">
+    <div><div class="v" style="background:var(--cream)"><img src="assets/logo.webp" alt=""></div><p class="cap">Full colour on cream<em>Primary. Use whenever possible.</em></p></div>
+    <div><div class="v" style="background:var(--green)"><img src="assets/logo.webp" alt=""></div><p class="cap">Full colour on green<em>The cream badge sits proudly on forest green.</em></p></div>
+    <div><div class="v" style="background:var(--green)"><img src="assets/logo-mono-cream.png" alt=""></div><p class="cap">Cream one-colour on green<em>Footers, merch, embossing.</em></p></div>
+    <div><div class="v" style="background:var(--red)"><img src="assets/logo-mono-cream.png" alt=""></div><p class="cap">Cream one-colour on red<em>Awnings, posters, sampling kit.</em></p></div>
+    <div><div class="v" style="background:var(--card)"><img src="assets/logo-mono-green.png" alt=""></div><p class="cap">Green one-colour on cream<em>Stamps, kraft boxes, single-ink print.</em></p></div>
+  </div>
+  <p class="lab" style="position:absolute;left:80px;top:560px;color:var(--red)">Never do this</p>
+  <div class="mis">
+    <div><div class="m"><img src="assets/logo.webp" alt="" style="transform:scaleX(1.45) scaleY(.8)"></div><p class="cap">Don't stretch or squash</p></div>
+    <div><div class="m"><img src="assets/logo.webp" alt="" style="transform:rotate(-24deg)"></div><p class="cap">Don't rotate</p></div>
+    <div><div class="m"><img src="assets/logo.webp" alt="" style="filter:hue-rotate(160deg) saturate(1.6)"></div><p class="cap">Don't recolour</p></div>
+    <div><div class="m"><img src="assets/logo.webp" alt="" style="filter:drop-shadow(0 0 12px #ff00d4) drop-shadow(6px 10px 6px #000)"></div><p class="cap">Don't add glows or shadows</p></div>
+    <div><div class="m" style="background:url(assets/burst-pineapple.webp) center/cover"><img src="assets/logo-mono-cream.png" alt="" style="width:170px"></div><p class="cap">Don't place on busy art</p></div>
+    <div><div class="m"><img src="assets/logo.webp" alt="" style="width:340px;transform:translate(60px,30px)"></div><p class="cap">Don't crop the badge</p></div>
+  </div>
+</section>
+
+<!-- ============ PALETTE ============ -->
+<section class="pg" id="palette" data-t="Colour palette" data-toc="Colour palette">
+  <div class="in">
+    <span class="kick">Colour · Core palette</span>
+    <h2 class="h sm">Cream paper, green ink,<br>a splash of tomato.</h2>
+  </div>
+  <p style="position:absolute;right:80px;top:96px;width:520px;font-size:17px;line-height:1.45">Our colours come straight from the market stall: sun-faded paper, painted wood, ripe tomatoes and a gold sticker. CMYK values are approximations for coated stock — always proof against the HEX.</p>
+  <div class="sw" id="sw"></div>
+  <p class="lab" style="position:absolute;left:80px;top:722px">Usage ratio</p>
+  <div class="ratio" id="ratio"></div>
+</section>
+
+<!-- ============ FLAVOUR COLOURS ============ -->
+<section class="pg" id="flcol" data-t="Flavour accent colours">
+  <div class="in">
+    <span class="kick">Colour · Flavour accents</span>
+    <h2 class="h sm">One accent per flavour.</h2>
+  </div>
+  <p style="position:absolute;right:80px;top:96px;width:560px;font-size:17px;line-height:1.45">Each flavour owns one accent colour and a matching gingham. The accent leads only on that flavour's own materials; cream and forest green always stay the frame.</p>
+  <div class="cols" id="flc"></div>
+  <div class="rule">
+    <div class="do" style="padding:12px 16px"><h4>Do</h4>Use the accent for the flavour name, gingham, price tags and the character's world.</div>
+    <div class="dont" style="padding:12px 16px"><h4>Don't</h4>Mix two flavour accents in one panel, or use them for body text.</div>
+    <div class="card" style="padding:12px 16px"><b class="lab" style="color:var(--red)">Range layouts</b><br>Show all four in fixed order: Strawberry, Watermelon, Blueberry, Pineapple.</div>
+  </div>
+</section>
+
+<!-- ============ TYPE ============ -->
+<section class="pg" id="type" data-t="Typography" data-toc="Typography">
+  <div class="in">
+    <span class="kick">Typography · Six voices</span>
+    <h2 class="h sm">A type family with<br>market-stall manners.</h2>
+  </div>
+  <p style="position:absolute;right:80px;top:96px;width:540px;font-size:17px;line-height:1.45">All six are free Google Fonts. Each has one job — never swap roles. Fallbacks: Georgia for the slabs, Arial Narrow for Oswald, system sans for Archivo.</p>
+  <div class="grid" id="tg"></div>
+</section>
+
+<!-- ============ HIERARCHY ============ -->
+<section class="pg" id="hier" data-t="Type hierarchy">
+  <div class="in">
+    <span class="kick">Typography · Hierarchy &amp; pairing</span>
+  </div>
+  <div class="ladder">
+    <div class="row"><div class="k">Display<em>Rye · 96–160</em></div><div class="rye" style="font-size:92px;line-height:1">Taste the Valley</div></div>
+    <div class="row"><div class="k">H1<em>Alfa Slab · 56–80</em></div><div class="slab" style="font-size:58px;line-height:1.05;text-shadow:3px 3px 0 var(--cream),5px 5px 0 var(--red)">Four flavours</div></div>
+    <div class="row"><div class="k">H2<em>Alfa Slab · 28–40</em></div><div class="slab" style="font-size:34px;color:var(--red)">Strawberry Fizz</div></div>
+    <div class="row"><div class="k">Label<em>Oswald 600 · 13–18</em></div><div class="lab" style="font-size:17px">Wild berry apéritif · 330 ml · 5.0% alc./vol.</div></div>
+    <div class="row"><div class="k">Body<em>Archivo · 15–19</em></div><div style="font-size:18px;line-height:1.45">Sun-warm strawberries, torn basil and cool mint, blended with craft spirit and a playful fizz.</div></div>
+    <div class="row"><div class="k">Note<em>Caveat 700 · 24–40</em></div><div class="hand" style="font-size:36px">Berry sipping &gt; berry picking</div></div>
+    <div class="row" style="border:0"><div class="k">SFX<em>Bangers · 48–200</em></div><div class="sfx" style="font-size:72px">PSSHT! FIZZ!</div></div>
+  </div>
+  <div class="pair">
+    <p class="lab" style="color:var(--red)">Pairing examples</p>
+    <div class="card rays" style="text-align:center;padding:24px;overflow:hidden">
+      <div class="lab" style="color:var(--red)">Premium craft cocktail</div>
+      <div class="rye" style="font-size:60px;line-height:1">Golden Hour</div>
+      <div class="hand" style="font-size:30px;color:var(--green)">a little sip of happiness</div>
+      <p class="lab" style="margin-top:8px;font-size:12px;opacity:.7">Rye + Caveat + Oswald · posters</p>
+    </div>
+    <div class="card" style="display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center">
+      <img src="assets/can-watermelon-front.webp" alt="" style="height:200px;margin:auto">
+      <div><div class="lab" style="color:var(--red)">No. 02 · Melon &amp; herbal spritz</div><div class="slab" style="font-size:34px;line-height:1.05">Watermelon Splash</div><p style="font-size:15px;line-height:1.4;margin-top:6px">Juicy watermelon, basil and mint. Crisp, light and made for the picnic blanket.</p><p class="lab" style="margin-top:6px;font-size:12px;opacity:.7">Alfa Slab + Oswald + Archivo · product cards</p></div>
+    </div>
+    <div class="card" style="background:var(--green);color:var(--cream);display:flex;align-items:center;gap:20px;padding:16px 22px">
+      <div class="sfx" style="font-size:70px">CLINK!</div>
+      <div><div class="slab" style="font-size:26px">Cheers to Friday.</div><p class="lab" style="font-size:12px;opacity:.8;margin-top:4px">Bangers + Alfa Slab · social &amp; video</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ELEMENTS I ============ -->
+<section class="pg" id="elem1" data-t="Graphic elements" data-toc="Graphic elements">
+  <div class="in">
+    <span class="kick">Graphic elements · The stall kit</span>
+    <h2 class="h sm">Awnings, bunting<br>&amp; a little sunshine.</h2>
+  </div>
+  <p style="position:absolute;right:80px;top:96px;width:560px;font-size:17px;line-height:1.45">These shapes build the market-stall world. Use two or three per layout — an awning on top, rays behind the hero, gingham underneath — never all at once.</p>
+  <div class="tiles">
+    <div class="tile" style="grid-row:span 1">
+      <div class="awn" style="height:80px"></div>
+      <img src="assets/curtain.webp" alt="" style="position:absolute;left:0;right:0;top:80px;width:100%;height:200px;object-fit:cover;object-position:center 92%">
+      <div class="cap"><b>Painted awning</b>Always use the hand-painted awning art, repeated left to right. Each scallop follows its stripe. Never redraw it as flat CSS or vector.</div>
+    </div>
+    <div class="tile">
+      <div class="bunt" style="top:40px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ticker" style="top:128px;font-size:12px;padding:6px 12px"><span>Small batch</span><b>✦</b><span>100% natural fruit</span><b>✦</b><span>5.0% alc.</span><b>✦</b><span>Craft</span></div>
+      <div class="ticker red" style="top:164px;font-size:13px;padding:6px 12px"><span>Strawberry Fizz</span><b>✦</b><span>Watermelon Splash</span><b>✦</b><span>Blueberry Kiss</span></div>
+      <div class="cap"><b>Bunting &amp; tickers</b>Bunting: red · gold · cream · peach. Tickers: green with gold stars for claims, red for flavour names.</div>
+    </div>
+    <div class="tile">
+      <div class="rays" style="position:absolute;inset:-100px"></div>
+      <div class="rays-red" style="position:absolute;right:-110px;top:-110px;width:240px;height:240px;border-radius:50%;border:4px solid var(--green)"></div>
+      <div class="cap"><b>Sunburst</b>12° rays from the hero product. Peach on cream, or red on red.</div>
+    </div>
+    <div class="tile">
+      <div class="half" style="position:absolute;inset:0;background-color:var(--card)"></div>
+      <div class="half-red" style="position:absolute;right:20px;top:20px;width:220px;height:150px;border-radius:12px;background-color:var(--card);border:3px solid var(--green)"></div>
+      <div class="cap"><b>Halftone</b>11–12 px dot screen at 20–35%. Shading only, never behind text.</div>
+    </div>
+    <div class="tile" style="grid-column:span 2;display:grid;grid-template-columns:repeat(4,1fr)">
+      <div class="ging" style="--g:rgba(180,37,47,.3);display:grid;place-items:center"><img src="assets/fr-strawberry.webp" alt="" style="width:80px;margin-top:-50px"></div>
+      <div class="ging" style="--g:rgba(80,160,100,.3);display:grid;place-items:center"><img src="assets/fr-melonwedge.webp" alt="" style="width:100px;margin-top:-50px"></div>
+      <div class="ging" style="--g:rgba(53,58,122,.28);display:grid;place-items:center"><img src="assets/fr-blueberries.webp" alt="" style="width:110px;margin-top:-50px"></div>
+      <div class="ging" style="--g:rgba(246,203,70,.5);display:grid;place-items:center"><img src="assets/fr-pinewedge.webp" alt="" style="width:100px;margin-top:-50px"></div>
+      <div class="cap"><b>Gingham per flavour</b>Strawberry red · watermelon mint green · blueberry ink · pineapple gold. 40 px checks, 28–50% tint, as tablecloth and backgrounds.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ELEMENTS II ============ -->
+<section class="pg" id="elem2" data-t="Stamps, tape & SFX">
+  <div class="in">
+    <span class="kick">Graphic elements · Stamps, tape &amp; SFX</span>
+    <h2 class="h sm">Little badges,<br>big sounds.</h2>
+  </div>
+  <p style="position:absolute;right:80px;top:96px;width:560px;font-size:17px;line-height:1.45">The finishing touches. Stamps prove a claim, tape pins things to the page and comic SFX bring the sound of the can to life.</p>
+  <div class="tiles">
+    <div class="tile" style="display:flex;align-items:center;justify-content:space-around;padding-bottom:60px;background:var(--cream)">
+      <img src="assets/stamp-abv.webp" alt="" style="width:150px;transform:rotate(-6deg)">
+      <div class="postage" style="transform:rotate(5deg)"><div style="width:120px"><img src="assets/fr-strawberry.webp" alt="" style="width:70px;margin:0 auto"><div class="slab" style="font-size:18px;margin-top:4px;color:var(--red)">4.99</div><div class="lab" style="font-size:10px">Valley post</div></div></div>
+      <img src="assets/stamp-natural.webp" alt="" style="width:170px;transform:rotate(4deg)">
+      <div class="cap"><b>Postage stamps</b>Proof points only: ABV, all-natural, small batch. Red ink, slight tilt.</div>
+    </div>
+    <div class="tile" style="background:var(--cream)">
+      <div class="card" style="position:absolute;left:60px;top:46px;width:260px;height:150px;transform:rotate(-3deg);display:grid;place-items:center;font:700 30px var(--f-hand)">Picked today!</div>
+      <span class="tape" style="left:40px;top:34px;transform:rotate(-30deg)"></span>
+      <span class="tape pk" style="left:250px;top:40px;transform:rotate(28deg)"></span>
+      <div class="cap"><b>Tape labels</b>Gold or peach masking tape, 30–40 px, at the corners of photos and notes.</div>
+    </div>
+    <div class="tile rays-red" style="display:flex;align-items:center;justify-content:center;gap:6px;padding-bottom:60px">
+      <i class="bst" data-t="PSSHT!" data-c="#F6CB46" data-s="190"></i>
+      <i class="bst" data-t="FIZZ!" data-c="#FCF7EC" data-s="150"></i>
+      <div class="cap"><b>Comic SFX</b>Bangers in a starburst. One SFX per layout.</div>
+    </div>
+    <div class="tile" style="grid-column:span 2;display:flex;align-items:center;justify-content:space-around;padding:0 20px 60px">
+      <img src="assets/fr-strawberry.webp" alt="" style="height:110px"><img src="assets/fr-strawhalf.webp" alt="" style="height:100px"><img src="assets/fr-melon.webp" alt="" style="height:90px"><img src="assets/fr-melonwedge.webp" alt="" style="height:90px"><img src="assets/fr-blueberries.webp" alt="" style="height:90px"><img src="assets/fr-pinering.webp" alt="" style="height:100px"><img src="assets/fr-pinewedge.webp" alt="" style="height:90px"><img src="assets/fr-leaves.webp" alt="" style="height:80px"><img src="assets/fr-flower.webp" alt="" style="height:80px"><img src="assets/fr-star.webp" alt="" style="height:60px">
+      <div class="cap"><b>Fruit &amp; herb icons</b>Bold green outline, flat fill, light grain. Scatter, never pattern-fill.</div>
+    </div>
+    <div class="tile" style="display:flex;align-items:center;justify-content:center;padding-bottom:60px;background:var(--green)">
+      <i class="bst" data-t="CLINK!" data-c="#D0412A" data-s="210" data-tc="#FCF7EC"></i>
+      <div class="cap"><b>Sound map</b>PSSHT = crack · FIZZ = pour · CLINK = cheers · BRRR = chill.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ILLUSTRATION ============ -->
+<section class="pg" id="illus" data-t="Illustration style" data-toc="Illustration style">
+  <div class="in">
+    <span class="kick">Illustration style</span>
+    <h2 class="h sm">Vintage comic,<br>sunny afternoon.</h2>
+  </div>
+  <div class="hero frame tilt-l" style="top:250px"><img src="assets/comic.webp" alt="Comic strip from the Valley"></div>
+  <div class="strip">
+    <div class="frame tilt-r" style="width:260px;padding:6px"><img src="assets/panel-crack.webp" alt=""></div>
+    <div class="frame" style="width:260px;padding:6px"><img src="assets/batch-strawberry.webp" alt=""></div>
+    <div class="frame tilt-l" style="width:260px;padding:6px"><img src="assets/quiz-2.webp" alt="" style="height:142px;width:100%;object-fit:cover"></div>
+  </div>
+  <div class="prin">
+    <p style="font-size:17px;line-height:1.45">Every drawing should look like it was printed on a 1950s press and coloured by hand on a summer afternoon.</p>
+    <ol>
+      <li><div><b>Ink first</b>Confident forest-green or brown-black outlines, 2–4 px, slightly uneven.</div></li>
+      <li><div><b>Warm, flat colour</b>Only palette colours, flat fills with light shading. No gradients or 3D renders.</div></li>
+      <li><div><b>Paper &amp; halftone</b>Cream paper grain, halftone dots in shadows, a touch of misregistration.</div></li>
+      <li><div><b>Real fruit, real places</b>Orchards, market stalls, picnics, cafés. Fruit drawn ripe and recognisable.</div></li>
+      <li><div><b>Comic energy</b>Speech bubbles, SFX bursts and panels — playful, never chaotic.</div></li>
+    </ol>
+    <div class="dd" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px">
+      <div class="do" style="padding:10px 14px"><h4>Do</h4><p style="font-size:14px;line-height:1.35">Golden daylight, friendly faces, honest produce.</p></div>
+      <div class="dont" style="padding:10px 14px"><h4>Don't</h4><p style="font-size:14px;line-height:1.35">Photoreal, neon, glossy 3D, nightclub scenes.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLAVOUR SHEETS (generated) ============ -->
+<div id="flavours-slot"></div>
+
+<!-- ============ CREW ============ -->
+<section class="pg dark" id="crew" data-t="Characters" data-toc="Characters">
+  <div class="rays-green" style="position:absolute;inset:-300px;opacity:.9"></div>
+  <div class="in">
+    <span class="kick">Characters · The Valley Crew</span>
+    <h2 class="h sm">Four friends, four flavours.</h2>
+  </div>
+  <p style="position:absolute;right:80px;top:100px;width:560px;font-size:17px;line-height:1.45;color:var(--cream)">Every can has a face. The Crew are our hosts: they appear on pack, in comics and on social — always as themselves, always holding their own flavour.</p>
+  <div class="cards">
+    <div class="cc"><img src="assets/crew-1.webp" alt="Rosie"><h3>Rosie</h3><div class="t">The Market Daydreamer</div><p>"Berry picking? I'd rather be berry sipping."</p></div>
+    <div class="cc"><img src="assets/crew-2.webp" alt="Mel"><h3>Mel</h3><div class="t">The Picnic Captain</div><p>"One more slice of summer, coming right up!"</p></div>
+    <div class="cc"><img src="assets/crew-3.webp" alt="Blu"><h3>Blu</h3><div class="t">The Botanical Café Regular</div><p>"Slightly sharp. Perfectly balanced. Like me."</p></div>
+    <div class="cc"><img src="assets/crew-4.webp" alt="Pina"><h3>Pina</h3><div class="t">The Adventurer</div><p>"Grab your hat — we're going on an adventure!"</p></div>
+  </div>
+</section>
+
+<div id="chars-slot"></div>
+
+<!-- ============ PACKAGING ============ -->
+<section class="pg" id="pack" data-t="Packaging · The can" data-toc="Packaging">
+  <div class="in">
+    <span class="kick">Packaging · 330 ml slim can</span>
+    <h2 class="h sm">Every can is a tiny storybook.</h2>
+  </div>
+  <div class="row" id="canrow"></div>
+  <div class="spec">
+    <div class="card"><h4>Front</h4><p>Badge logo, flavour name in the accent colour, style line, the character and the striped awning cap.</p></div>
+    <div class="card"><h4>Story</h4><p>The character's market moment, drawn as a single comic panel. Change it seasonally; keep the awning.</p></div>
+    <div class="card"><h4>Back</h4><p>Ingredients, nutrition facts, 330 ml · 5.0% alc./vol., 18+ mark, recycling, barcode and contact line.</p></div>
+    <div class="card"><h4>Format</h4><p>330 ml slim aluminium can, wrap-around print, cream base, forest-green ink, matte varnish with gloss logo.</p></div>
+  </div>
+</section>
+
+<!-- ============ PACKS ============ -->
+<section class="pg" id="packs" data-t="Packs">
+  <div class="awn"></div>
+  <div class="in" style="top:108px">
+    <span class="kick">Packaging · Packs &amp; prices</span>
+    <h2 class="h sm">Grab one. Grab four. Grab the crate.</h2>
+  </div>
+  <div class="stamp" style="position:absolute;right:90px;top:120px;width:170px;height:170px;background:var(--gold);transform:rotate(8deg);border-color:var(--green);color:var(--green);z-index:22"><div>Free delivery<b>$30+</b>every order</div></div>
+  <div class="pk">
+    <div class="p card"><img src="assets/ph-strawberry2.webp" alt="Single can"><h3>Single can</h3><div class="pr">$4.99</div><p>One 330 ml can, any flavour. Chiller and market-stall hero.</p></div>
+    <div class="p card"><img src="assets/pk4-variety.webp" alt="Variety 4-pack"><h3>Taste the Valley 4-Pack</h3><div class="pr">$17.99</div><p>Kraft carrier with awning trim and handle. Variety or single flavour. Best seller.</p></div>
+    <div class="p card"><img src="assets/pk12-strawberry.webp" alt="12-can box"><h3>Market Crate · 12 cans</h3><div class="pr">$49.99</div><p>Kraft box with flip lid and window, 12 × 330 ml. Picnics, parties and gifting.</p></div>
+  </div>
+</section>
+
+<!-- ============ PACK RANGE ============ -->
+<section class="pg" id="packrange" data-t="Pack range by flavour">
+  <div class="in">
+    <span class="kick">Packaging · The kraft family</span>
+    <h2 class="h sm">One system, four flavours.</h2>
+  </div>
+  <p style="position:absolute;right:80px;top:96px;width:600px;font-size:17px;line-height:1.45">Every carton is natural kraft printed in forest green, topped with the painted awning in the flavour's colours, the badge logo and the character. The flavour accent colour and fruit change; nothing else does.</p>
+  <div class="range" id="range"></div>
+</section>
+
+<!-- ============ PHOTOGRAPHY ============ -->
+<section class="pg" id="photo" data-t="Photography & video" data-toc="Photography & video">
+  <div class="in">
+    <span class="kick">Photography &amp; video direction</span>
+    <h2 class="h sm">Golden hour,<br>real hands.</h2>
+  </div>
+  <div class="ref">
+    <figure><img src="assets/ph-strawberry.webp" alt="" style="object-position:center 40%"><figcaption>Hero · can + fresh fruit</figcaption></figure>
+    <figure><img src="assets/ph-variety-life.webp" alt=""><figcaption>Lifestyle · outdoors, golden hour</figcaption></figure>
+    <figure><img src="assets/ph-blueberry.webp" alt="" style="object-position:center 45%"><figcaption>Studio · warm cream sweep</figcaption></figure>
+    <figure><img src="assets/ph-watermelon.webp" alt="" style="object-position:center 45%"><figcaption>Hero · cut fruit, soft shadow</figcaption></figure>
+  </div>
+  <p style="position:absolute;left:80px;top:786px;font-size:14px;opacity:.75">Reference shots from the launch set. Every new shoot should match this light, set and colour.</p>
+  <div class="dir">
+    <div class="card"><h4>Light</h4><p>Natural, warm, low sun. Soft shadows; never flash or blue light.</p></div>
+    <div class="card"><h4>Setting</h4><p>Orchards, market stalls, picnic blankets, café tables, bikes.</p></div>
+    <div class="card"><h4>Props</h4><p>Whole fruit, herb sprigs, linen, gingham, wood crates, enamel cups.</p></div>
+    <div class="card"><h4>Composition</h4><p>Can as hero on the thirds; label facing camera; hands in frame.</p></div>
+    <div class="card"><h4>Grade</h4><p>Warm, slightly faded, lifted blacks, cream highlights, light grain.</p></div>
+    <div class="card"><h4>People</h4><p>Real friends, 25+, laughing and sharing — never drinking from the can mid-action.</p></div>
+    <div class="card" style="grid-column:span 2;background:var(--green);color:var(--cream)"><h4 style="color:var(--gold)">Video</h4><p>9:16 first. Hook in 2 s with the crack: PSSHT on screen, real sound. Cuts on the beat of Chill → Crack → Pour → Cheers. Stop-motion fruit, comic SFX overlays, end on logo + "Taste the Valley" + 18+ line.</p></div>
+  </div>
+</section>
+
+<!-- ============ SOCIAL STYLES ============ -->
+<section class="pg" id="social1" data-t="Social & campaign posters" data-toc="Social &amp; campaign posters">
+  <div class="in">
+    <span class="kick">Social &amp; campaign · Poster families</span>
+    <h2 class="h sm">Four looks, one Valley.</h2>
+  </div>
+  <p style="position:absolute;right:80px;top:96px;width:600px;font-size:17px;line-height:1.45">All social and campaign art is a portrait 4:5 poster with the real can as hero, the flavour's colours and a headline that sounds like us. Pick one family per campaign burst; never mix two in a grid row.</p>
+  <div class="fam" style="top:230px"><div class="ft"><h3>Surreal dreamscape</h3><p>Pastel sunbursts, checkerboard floors, rivers of juice and giant fruit. The can floats in an impossible Valley. For launches and hero moments.</p><p class="hd">"Splash into another world" · "A dream in blue"</p></div>
+    <div class="ps"><div class="poster"><img src="assets/pos-blue-dream.webp" alt=""></div><div class="poster"><img src="assets/pos-melon-splash.webp" alt=""></div><div class="poster"><img src="assets/pos-straw-world.webp" alt=""></div><div class="poster"><img src="assets/pos-pine-paradise.webp" alt=""></div><div class="poster"><img src="assets/pos-world.webp" alt=""></div></div></div>
+  <div class="fam" style="top:552px"><div class="ft"><h3>Retro letterpress</h3><p>Big Rye/slab headline on cream, blocks of flavour colour, real fruit splashes and stamp badges. Our everyday feed and print look.</p><p class="hd">"Berry good energy" · "Find your paradise"</p></div>
+    <div class="ps"><div class="poster"><img src="assets/pos-straw-good.webp" alt=""></div><div class="poster"><img src="assets/pos-melon-summer.webp" alt=""></div><div class="poster"><img src="assets/pos-blue-magic.webp" alt=""></div><div class="poster"><img src="assets/pos-pine-find.webp" alt=""></div><div class="poster"><img src="assets/pos-collection.webp" alt=""></div></div></div>
+</section>
+
+<section class="pg" id="social2" data-t="Social & campaign posters">
+  <div class="in">
+    <span class="kick">Social &amp; campaign · Poster families</span>
+    <h2 class="h sm">Editorial &amp; boxed.</h2>
+  </div>
+  <p style="position:absolute;right:80px;top:96px;width:600px;font-size:17px;line-height:1.45">Every post carries the logo or @berryvalecraft, 5.0% alc./vol. where the can is the hero, and an 18+ line in the caption or artwork.</p>
+  <div class="fam" style="top:230px"><div class="ft"><h3>Editorial grid</h3><p>Condensed headline, a fine grid, colour blocks and spec call-outs (330 ml, 5.0%, serve ice cold). For drops, retail and paid social.</p><p class="hd">"Summer has a new energy" · "Escape the ordinary"</p></div>
+    <div class="ps"><div class="poster"><img src="assets/pos-ed-four.webp" alt=""></div><div class="poster"><img src="assets/pos-ed-straw.webp" alt=""></div><div class="poster"><img src="assets/pos-ed-melon.webp" alt=""></div><div class="poster"><img src="assets/pos-ed-blue.webp" alt=""></div><div class="poster"><img src="assets/pos-ed-pine.webp" alt=""></div></div></div>
+  <div class="fam" style="top:552px"><div class="ft"><h3>Best-seller boxes</h3><p>Kraft boxes styled on a cream sweep with fruit, a slab headline and a "Best seller" stamp. For bundles, gifting and e-commerce.</p><p class="hd">"Your summer, boxed" · "A different shade of blue"</p></div>
+    <div class="ps"><div class="poster"><img src="assets/soc-straw-box.webp" alt=""></div><div class="poster"><img src="assets/soc-melon-box.webp" alt=""></div><div class="poster"><img src="assets/soc-blue-box.webp" alt=""></div><div class="poster"><img src="assets/soc-pine-box.webp" alt=""></div><div class="poster"><img src="assets/ph-variety.webp" alt=""></div></div></div>
+</section>
+
+<!-- ============ SERVE ============ -->
+<section class="pg rays" id="serve" data-t="The serve ritual" data-toc="The serve ritual">
+  <div class="awn"></div>
+  <div class="in" style="top:110px">
+    <span class="kick">The serve ritual</span>
+    <h2 class="h sm">Chill. Crack. Pour. Cheers.</h2>
+  </div>
+  <div class="steps" style="top:320px">
+    <div class="st"><img src="assets/rit-1.webp" alt="Chill"><h3>Chill</h3><p>Ice-cold for 30 minutes in an ice bucket, or 4 hours in the fridge. Best at 2–4 °C.</p></div>
+    <div class="st"><img src="assets/rit-2.webp" alt="Crack"><h3>Crack</h3><p>Pop the tab and listen for it: PSSHT! That's the sound of fresh fizz.</p></div>
+    <div class="st"><img src="assets/rit-3.webp" alt="Pour"><h3>Pour</h3><p>Over plenty of ice, glass tilted. Garnish with the flavour's herb and a slice of fruit.</p></div>
+    <div class="st"><img src="assets/rit-4.webp" alt="Cheers"><h3>Cheers</h3><p>Share the moment. Clink, sip slowly and enjoy responsibly.</p></div>
+  </div>
+</section>
+
+<!-- ============ APPLICATIONS: web + social ============ -->
+<section class="pg" id="web" data-t="Applications · Digital" data-toc="Applications">
+  <div class="in">
+    <span class="kick">Applications · Website &amp; social</span>
+  </div>
+  <div class="browser">
+    <div class="chrome"><i></i><i></i><i></i><span>www.berryvale.com</span></div>
+    <div class="nav"><img src="assets/logo.webp" alt=""><a>Flavours</a><a>Our story</a><a>Serve</a><a>Find us</a><span class="btn lab" style="font-size:12px">Shop the range</span></div>
+    <div class="awn" style="top:102px;height:46px"></div>
+    <div class="hero">
+      <div class="rays"></div>
+      <img src="assets/title-happy.webp" alt="" style="position:absolute;left:40px;top:80px;width:470px">
+      <img src="assets/ribbon.webp" alt="" style="position:absolute;left:60px;top:180px;width:420px">
+      <p style="position:absolute;left:50px;top:250px;width:420px;font-size:15px;line-height:1.45">Four craft cocktails made with 100% natural fruit and fresh garden herbs. Small batch, 5.0% alc./vol., zero artificial anything.</p>
+      <div style="position:absolute;left:50px;top:340px;display:flex;gap:12px"><span class="lab" style="background:var(--red);color:var(--cream);border:2px solid var(--green);border-radius:20px;padding:8px 16px;box-shadow:3px 3px 0 var(--green);font-size:13px">Meet the flavours</span><span class="lab" style="background:var(--card);border:2px solid var(--green);border-radius:20px;padding:8px 16px;box-shadow:3px 3px 0 var(--green);font-size:13px">Shop the range</span></div>
+      <img src="assets/avail-cans.webp" alt="" style="position:absolute;right:10px;top:70px;width:380px">
+      <div style="position:absolute;left:0;right:0;bottom:0;height:46px;background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:space-around" class="lab"><span>100% natural fruit</span><span>Garden herbs</span><span>Small batch</span><span>5.0% alc./vol.</span></div>
+    </div>
+  </div>
+  <div class="social">
+    <div class="post"><div class="sq"><img src="assets/pos-ed-straw.webp" alt=""></div><div class="cp"><b>@berryvalecraft</b> Berry good energy, served ice cold. 18+</div></div>
+    <div class="post"><div class="sq"><img src="assets/pos-melon-splash.webp" alt=""></div><div class="cp"><b>@berryvalecraft</b> Splash into another world. #TasteTheValley</div></div>
+    <div class="post"><div class="sq"><img src="assets/pos-blue-magic.webp" alt=""></div><div class="cp"><b>@berryvalecraft</b> A little blue magic for slow afternoons.</div></div>
+    <div class="post"><div class="sq"><img src="assets/soc-pine-box.webp" alt=""></div><div class="cp"><b>@berryvalecraft</b> Your tropical favourite, now boxed.</div></div>
+  </div>
+  <p class="lab" style="position:absolute;left:80px;bottom:62px;font-size:12px;opacity:.7">Social rules: one SFX or one quote per post · logo or handle on every asset · 18+ line on every alcohol post</p>
+</section>
+
+<!-- ============ APPLICATIONS: POSM, merch, pop-up ============ -->
+<section class="pg" id="posm" data-t="Applications · In the world">
+  <div class="in">
+    <span class="kick">Applications · POSM, merch &amp; pop-up</span>
+  </div>
+  <!-- popup -->
+  <div class="zone" style="left:80px;top:130px;width:760px;height:690px">
+    <img src="assets/story-hero.webp" alt="" style="width:100%;height:410px;object-fit:cover;border-bottom:3px solid var(--green)">
+    <div style="padding:16px 22px">
+      <h4>Market-stall pop-up</h4>
+      <p style="margin-top:4px">A 3 × 3 m stall that looks like the can came to life. Red-and-cream awning, bunting, a wooden counter with an ice barrel, a chalkboard menu and a Crew cut-out for photos.</p>
+      <ul class="dots" style="display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:6px;font-size:14.5px">
+        <li>Awning 80 cm stripes + scallop</li><li>Ice barrel: "BRRR!" decal</li><li>Chalkboard: flavours &amp; prices</li><li>18+ ID check sign at the front</li>
+      </ul>
+    </div>
+  </div>
+  <!-- POSM -->
+  <div class="zone" style="left:880px;top:96px;width:640px;height:340px">
+    <div style="display:grid;grid-template-columns:200px 1fr 170px;gap:18px;align-items:center;height:240px;padding:20px 20px 0">
+      <div style="width:190px;height:190px;border-radius:50%;border:4px solid var(--green);background:var(--gold);display:grid;place-items:center;text-align:center;box-shadow:5px 5px 0 var(--green);transform:rotate(-6deg)"><div><div class="sfx" style="font-size:40px;color:var(--red);-webkit-text-stroke:2px var(--green)">NEW!</div><div class="slab" style="font-size:20px">Taste the<br>Valley</div><div class="lab" style="font-size:11px">4 flavours · 5.0%</div></div></div>
+      <div style="height:220px;border:4px solid var(--green);border-radius:8px;overflow:hidden;position:relative;background:var(--cream)"><div class="rays" style="position:absolute;inset:-100px"></div><div class="awn" style="height:34px"></div><img src="assets/can-strawberry-front.webp" alt="" style="position:absolute;left:50%;bottom:8px;height:150px;transform:translateX(-50%) rotate(-5deg)"><div class="slab" style="position:absolute;left:10px;bottom:10px;font-size:20px;color:var(--red);text-shadow:2px 2px 0 var(--cream)">$4.99</div></div>
+      <div style="height:200px;border:4px solid var(--green);border-radius:10px;background:var(--red);display:grid;place-items:center;text-align:center;color:var(--cream)"><div><img src="assets/logo-mono-cream.png" alt="" style="width:130px;margin:0 auto"><div class="lab" style="font-size:12px;margin-top:6px">Ice-cold inside</div></div></div>
+    </div>
+    <div style="padding:10px 20px"><h4>POSM</h4><p>Shelf wobbler · A-board poster · chiller door sticker. Always: product, price, one tagline, 18+ line.</p></div>
+  </div>
+  <!-- merch -->
+  <div class="zone" style="left:880px;top:470px;width:640px;height:350px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:240px;padding:18px 18px 0">
+      <svg viewBox="0 0 160 200" style="width:100%;height:200px"><path d="M45 60 C45 10 115 10 115 60" fill="none" stroke="#1E4A2D" stroke-width="7"/><rect x="18" y="58" width="124" height="138" rx="6" fill="#EFE2C3" stroke="#1E4A2D" stroke-width="4"/><image href="assets/logo-mono-green.png" x="30" y="95" width="100" height="69"/></svg>
+      <svg viewBox="0 0 180 200" style="width:100%;height:200px"><path d="M60 14 Q90 34 120 14 L170 40 L152 82 L136 74 L136 192 L44 192 L44 74 L28 82 L10 40 Z" fill="#D0412A" stroke="#1E4A2D" stroke-width="4" stroke-linejoin="round"/><image href="assets/logo-mono-cream.png" x="56" y="70" width="68" height="47"/><text x="90" y="150" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="18" fill="#FCF7EC">Taste the Valley</text></svg>
+      <svg viewBox="0 0 160 200" style="width:100%;height:200px"><circle cx="80" cy="110" r="66" fill="#F6CB46" stroke="#1E4A2D" stroke-width="6"/><circle cx="80" cy="110" r="54" fill="#FCF7EC" stroke="#1E4A2D" stroke-width="3"/><image href="assets/fr-strawberry.webp" x="52" y="72" width="56" height="72"/><text x="80" y="190" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="12" letter-spacing="2" fill="#1E4A2D">ENAMEL PIN</text></svg>
+      <svg viewBox="0 0 160 200" style="width:100%;height:200px"><path d="M30 120 Q30 50 80 50 Q130 50 130 120 Z" fill="#1E4A2D" stroke="#1E4A2D" stroke-width="4"/><path d="M14 126 Q80 104 146 126 L140 140 Q80 122 20 140 Z" fill="#234B31" stroke="#1E4A2D" stroke-width="3"/><image href="assets/logo-mono-cream.png" x="48" y="66" width="64" height="44"/></svg>
+    </div>
+    <div style="padding:8px 20px"><h4>Merch</h4><p>Tote, tee, enamel pin, bucket hat. One-colour logo on natural fabric; flavour icons as pins and patches.</p></div>
+  </div>
+</section>
+
+<!-- ============ LEGAL ============ -->
+<section class="pg" id="legal" data-t="Responsible drinking & legal" data-toc="Responsible drinking & legal">
+  <div class="in">
+    <span class="kick">Responsible drinking &amp; legal</span>
+    <h2 class="h sm">Happiness is best<br>in good measure.</h2>
+  </div>
+  <img src="assets/age-card.webp" alt="Are you 18 or older? age gate card" style="position:absolute;left:90px;top:300px;width:480px;transform:rotate(-3deg)">
+  <div style="position:absolute;left:640px;right:80px;top:96px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div class="card" style="grid-column:span 2;background:var(--red);color:var(--cream);display:flex;gap:22px;align-items:center">
+      <div style="flex:none;width:110px;height:110px;border-radius:50%;border:5px solid var(--cream);display:grid;place-items:center;font:400 46px var(--f-slab)">18+</div>
+      <p style="font-size:18px;line-height:1.4;color:var(--cream)">BERRYVALE is an alcoholic beverage, 5.0% alc./vol. It is sold and marketed only to adults of legal drinking age (18+, or higher where local law requires). Every digital touchpoint opens with an age gate.</p>
+    </div>
+    <div class="card"><h4>Mandatory on every asset</h4><ul class="dots"><li>18+ mark or "For adults of legal drinking age"</li><li>"Please enjoy responsibly."</li><li>Volume and strength: 330 ml · 5.0% alc./vol.</li><li>www.berryvale.com</li></ul></div>
+    <div class="card"><h4>We never</h4><ul class="dots"><li>Target or appeal to under-18s, or use talent under 25</li><li>Link drinking to driving, sport, work or success</li><li>Encourage excess, speed or "down it" behaviour</li><li>Make health or nutrition claims</li></ul></div>
+    <div class="card"><h4>Characters &amp; comics</h4><p>The Crew are adults. Never draw them as children, in school settings or near toys; no Crew merch for kids.</p></div>
+    <div class="card"><h4>On-pack lines</h4><p>Ingredients, allergens if any, nutrition, ABV, volume, producer address, recycling mark and pregnancy/drink-drive symbols where required.</p></div>
+  </div>
+  <p class="hand" style="position:absolute;left:100px;bottom:60px;font-size:30px;color:var(--green)">Sip slowly. Share generously. Get home safe.</p>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="pg dark" id="contact" data-t="Contact" data-toc="Contact">
+  <div class="rays-green"></div>
+  <div class="awn"></div>
+  <div class="bunt" style="top:110px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <img src="assets/logo.webp" alt="BERRYVALE" style="position:absolute;left:90px;top:200px;width:500px;filter:drop-shadow(10px 10px 0 rgba(0,0,0,.35))">
+  <div style="position:absolute;left:900px;top:220px;width:620px">
+    <span class="kick">Contact</span>
+    <h2 class="h sm" style="margin-top:16px">Come say hello<br>at the Valley.</h2>
+    <div style="margin-top:26px;display:grid;gap:12px;font-size:22px">
+      <div><span class="lab" style="color:var(--gold);display:inline-block;width:150px">Website</span>www.berryvale.com</div>
+      <div><span class="lab" style="color:var(--gold);display:inline-block;width:150px">Hotline</span>1900 8888</div>
+      <div><span class="lab" style="color:var(--gold);display:inline-block;width:150px">Social</span>@berryvalecraft</div>
+      <div style="display:flex"><span class="lab" style="color:var(--gold);flex:none;width:150px;padding-top:5px">Brand team</span><span>Questions about these guidelines? Ask us before you print.</span></div>
+    </div>
+    <p class="hand" style="color:var(--gold);font-size:44px;margin-top:22px">Taste the Valley.</p>
+  </div>
+  <div style="position:absolute;left:70px;bottom:44px;display:flex;align-items:flex-end;gap:14px;z-index:3">
+    <img src="assets/char-strawberry.webp" alt="" style="height:300px">
+    <img src="assets/char-watermelon.webp" alt="" style="height:300px">
+    <img src="assets/char-blueberry.webp" alt="" style="height:300px">
+    <img src="assets/char-pineapple.webp" alt="" style="height:290px">
+  </div>
+  <p class="lab" style="position:absolute;left:900px;bottom:28px;font-size:12px;opacity:.75;color:var(--cream)">© 2026 BERRYVALE · 18+ only · Please enjoy responsibly · Brand Book edition 01</p>
+</section>
+
+</main>
+
+<script>
+{
+/* ---------- data ---------- */
+const FL=[
+ {k:'strawberry',no:'01',n:'Strawberry Fizz',s:'Wild Berry Apéritif',c:'#B4252F',cr:'180,37,47',ch:'Rosie',q:'"Berry picking? I\'d rather be berry sipping."',ing:'Sparkling water, craft spirit, natural strawberry juice, botanical herb extracts (basil, mint), natural flavours.',nose:'Sun-warm strawberries, torn basil leaf.',pal:'Juicy red berry, a bright apéritif lift, cool mint.',fin:'Dry and refreshing with a gentle bitter snap.',pair:'Burrata and tomatoes, prosciutto, lemon tart.',serve:'Wine glass over ice, a basil leaf and half a strawberry.',m:[3,4,3],herb:'Basil · mint'},
+ {k:'watermelon',no:'02',n:'Watermelon Splash',s:'Melon & Herbal Spritz',c:'#D0473A',cr:'80,160,100',ch:'Mel',q:'"One more slice of summer, coming right up!"',ing:'Sparkling water, craft spirit, natural watermelon juice, botanical herb extracts (basil, mint), natural flavours.',nose:'Fresh-cut watermelon, crushed mint.',pal:'Light, juicy and cucumber-cool with soft basil.',fin:'Crisp and thirst-quenching.',pair:'Watermelon-feta salad, grilled shrimp, salted crisps.',serve:'Tall glass, lots of ice, mint sprig and a melon wedge.',m:[3,4,3],herb:'Basil · mint'},
+ {k:'blueberry',no:'03',n:'Blueberry Kiss',s:'Blueberry Botanical',c:'#353A7A',cr:'53,58,122',ch:'Blu',q:'"Slightly sharp. Perfectly balanced. Like me."',ing:'Sparkling water, craft spirit, natural blueberry juice, botanical herb extracts (mint, rosemary), natural flavours.',nose:'Blueberry jam, rosemary resin.',pal:'Dark berry, slightly sharp, piney herbal lift.',fin:'Balanced and dry, with a lingering herb note.',pair:'Goat cheese, herb-roast chicken, dark chocolate.',serve:'Rocks glass, one big cube, rosemary sprig and blueberries.',m:[2,3,4],herb:'Mint · rosemary'},
+ {k:'pineapple',no:'04',n:'Pineapple Paradise',s:'Pineapple & Amaro',c:'#C9542C',cr:'246,203,70',ch:'Pina',q:'"Grab your hat — we\'re going on an adventure!"',ing:'Sparkling water, craft spirit, natural pineapple juice, botanical extracts (orange zest, amaro herbs), natural flavours.',nose:'Ripe pineapple, fresh orange zest.',pal:'Tropical and juicy, then bittersweet amaro herbs.',fin:'Warm, gently bitter orange.',pair:'Fish tacos, spicy grilled chicken, coconut sweets.',serve:'Highball over ice, orange twist and a pineapple wedge.',m:[4,3,3],herb:'Orange zest · amaro'}
+];
+const CH=[
+ {k:'strawberry',n:'Rosie',t:'The Market Daydreamer',c:'#B4252F',q:FL[0].q,
+  pers:'Dreamy, romantic and a little scatter-brained. Gets lost between the stalls, always comes back with the best berries.',
+  look:['Red curly bob, rosy cheeks, big smile','Red-and-cream striped blouse, olive high-waist trousers, rolled cuffs','Holds a Strawberry Fizz glass with a strawberry on the rim'],
+  pose:'Waving hello with glass raised; daydreaming on a crate; reaching for berries.',
+  sw:['#B4252F','#F3B79E','#6E7A3C','#FCF7EC'],
+  d:'Keep her open and friendly, glass at chest height.',x:'Don\'t make her clumsy or drunk; no strawberry-red skin tones.'},
+ {k:'watermelon',n:'Mel',t:'The Picnic Captain',c:'#D0473A',q:FL[1].q,
+  pers:'The organiser. Brings the blanket, the playlist and a whole watermelon. Loud laugh, big heart.',
+  look:['Tousled brown hair, freckles, easy grin','Peach striped short-sleeve shirt, olive trousers, sneakers','Watermelon under one arm, spritz glass in the other'],
+  pose:'Mid-stride carrying the melon; captain\'s salute; serving slices.',
+  sw:['#D0473A','#F3B79E','#6E7A3C','#4E8A55'],
+  d:'Show him in motion, leading the group outdoors.',x:'Don\'t show him chugging or carrying multiple cans for himself.'},
+ {k:'blueberry',n:'Blu',t:'The Botanical Café Regular',c:'#353A7A',q:FL[2].q,
+  pers:'Witty, observant, quietly stylish. Knows every herb by its Latin name and the best seat in the café.',
+  look:['Dark bob, round glasses, calm half-smile','Light-blue denim shirt over a navy top, olive trousers','Blueberry glass with a mint sprig, held low and relaxed'],
+  pose:'Leaning on a café table; reading with a glass; one eyebrow raised.',
+  sw:['#353A7A','#8FB3D9','#6E7A3C','#FCF7EC'],
+  d:'Keep her composed, with a dry wink.',x:'Don\'t make her cold or snobbish; no sunglasses hiding her eyes.'},
+ {k:'pineapple',n:'Pina',t:'The Adventurer',c:'#C9542C',q:FL[3].q,
+  pers:'Fearless, sunny and always on the move. Knows a shortcut to every view in the Valley.',
+  look:['Dark curly hair, wide straw sun hat, bright smile','Terracotta jumpsuit with rolled sleeves','Cream bicycle with a basket of pineapples'],
+  pose:'Riding the bike, pineapple held high; pointing to the horizon; map in hand.',
+  sw:['#C9542C','#F6CB46','#E9D9B0','#4E8A55'],
+  d:'Always outdoors, always heading somewhere.',x:'Never show her drinking while riding — the can stays in the basket.'}
+];
+const PAL=[
+ {n:'Valley Cream',h:'#F6EEDC',cm:'3 · 5 · 15 · 0',u:'Main paper ground for every page and pack.',t:'#1E4A2D'},
+ {n:'Card Cream',h:'#FCF7EC',cm:'1 · 2 · 7 · 0',u:'Cards, tickets, labels on cream.',t:'#1E4A2D'},
+ {n:'Forest Green',h:'#1E4A2D',cm:'83 · 42 · 88 · 45',u:'Ink: outlines, type, shadows. Our black.',t:'#F6EEDC'},
+ {n:'Pine Green',h:'#234B31',cm:'80 · 40 · 85 · 42',u:'Dark sections and panels.',t:'#F6EEDC'},
+ {n:'Footer Green',h:'#1F4C2F',cm:'84 · 40 · 90 · 44',u:'Footers, bands, merch fabric.',t:'#F6EEDC'},
+ {n:'Tomato Red',h:'#D0412A',cm:'10 · 88 · 92 · 2',u:'Accent: awnings, buttons, headlines shadow.',t:'#FCF7EC'},
+ {n:'Sticker Gold',h:'#F6CB46',cm:'3 · 20 · 82 · 0',u:'Stickers, SFX, highlights. Small doses.',t:'#1E4A2D'},
+ {n:'Peach',h:'#F3B79E',cm:'2 · 33 · 36 · 0',u:'Sunburst rays, soft fills, bunting.',t:'#1E4A2D'}
+];
+const RATIO=[['Cream',45,'#F6EEDC','#1E4A2D'],['Card',10,'#FCF7EC','#1E4A2D'],['Forest greens',25,'#1E4A2D','#F6EEDC'],['Tomato',12,'#D0412A','#FCF7EC'],['Gold',5,'#F6CB46','#1E4A2D'],['Peach',3,'#F3B79E','#1E4A2D']];
+const FONTS=[
+ {n:'Rye',r:'Heritage display',cls:'rye',ab:'ABCDEFGHIJKLM nopqrstuvwxyz',p:'Covers, hero words, the tagline. 1–3 words, 72–160 px, title case.'},
+ {n:'Alfa Slab One',r:'Headlines',cls:'slab',ab:'ABCDEFGHIJKLM nopqrstuvwxyz 0123456789',p:'H1/H2, flavour names, prices. 28–80 px with a cream + red offset shadow.'},
+ {n:'Oswald',r:'Labels & UI',st:'font-family:var(--f-lab);font-weight:600',ab:'ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789',p:'Kickers, buttons, specs, nav. 12–20 px, uppercase, +8–14% tracking.'},
+ {n:'Archivo',r:'Body copy',st:'font-family:var(--f-body);font-weight:500',ab:'ABCDEFGHIJKLM nopqrstuvwxyz 0123456789',p:'Paragraphs and ingredients. 15–19 px, line-height 1.45, max 70 characters.'},
+ {n:'Caveat',r:'Handwritten notes',st:'font-family:var(--f-hand);font-weight:700',ab:'ABCDEFGHIJKLM nopqrstuvwxyz',p:'Quotes, annotations, sign-offs. 24–44 px, in red or green.'},
+ {n:'Bangers',r:'Comic SFX only',st:'font-family:var(--f-sfx)',ab:'PSSHT! FIZZ! CLINK! BRRR! GLUG!',p:'Sound effects in bursts. 48–200 px, gold fill, green stroke. Never for words.'}
+];
+
+const $=s=>document.querySelector(s);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(' · ');
+
+/* palette */
+$('#sw').innerHTML=PAL.map(p=>`<div class="s" style="background:${p.h};color:${p.t}"><h4>${p.n}</h4><div class="code">HEX ${p.h}<br>RGB ${rgb(p.h)}<br>CMYK ${p.cm}</div><div class="use">${p.u}</div></div>`).join('');
+$('#ratio').innerHTML=RATIO.map(r=>`<div style="width:${r[1]}%;background:${r[2]};color:${r[3]}">${r[1]>=10?r[0]+' ':''}${r[1]}%</div>`).join('');
+
+/* flavour colours */
+$('#flc').innerHTML=FL.map(f=>`<div class="c"><div class="top ging" style="--g:rgba(${f.cr},.3)"><span class="chip" style="background:${f.c}"></span><img src="assets/char-${f.k}.webp" alt=""></div><div class="bd"><h4 style="color:${f.c}">${f.ch} · ${f.n.split(' ')[0]}</h4><div class="code">HEX ${f.c}<br>RGB ${rgb(f.c)}<br>CMYK ${({strawberry:'18 · 98 · 88 · 8',watermelon:'12 · 86 · 84 · 2',blueberry:'90 · 82 · 20 · 8',pineapple:'14 · 77 · 92 · 3'})[f.k]}</div></div></div>`).join('');
+
+/* type */
+$('#tg').innerHTML=FONTS.map(f=>`<div class="f card"><div class="nm"><b>${f.n}</b><span>${f.r}</span></div><div class="sp"><div class="aa ${f.cls||''}" style="${f.st||''}">Aa</div><div class="ab ${f.cls||''}" style="${f.st||''}">${f.ab}</div></div><p>${f.p}</p></div>`).join('');
+
+/* flavour sheets */
+const meter=v=>`<span class="meter">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</span>`;
+$('#flavours-slot').outerHTML=FL.map((f,i)=>`
+<section class="pg fl" id="flavour-${f.k}" data-t="Flavour · ${f.n}" ${i==0?'data-toc="The four flavours"':''}>
+  <div class="ging" style="--g:rgba(${f.cr},.18);position:absolute;inset:0"></div>
+  <div class="art poster"><img src="assets/${({strawberry:'pos-straw-berry',watermelon:'pos-melon-summer',blueberry:'pos-blue-magic',pineapple:'pos-pine-find'})[f.k]}.webp" alt="${f.n} poster"></div>
+  <div class="shot"><img src="assets/ph-${f.k}.webp" alt="${f.n} product shot"><span class="tape" style="left:50px;top:-14px;transform:rotate(-5deg)"></span></div>
+  <div class="info">
+    <span class="no">No. ${f.no} · ${f.ch}'s flavour</span>
+    <h2 class="nm" style="color:${f.c}">${f.n}</h2>
+    <div class="st">${f.s} · ${f.herb}</div>
+    <div class="q" style="color:${f.c}">${f.q}</div>
+    <div class="stats"><div><b>330 ml</b><span>Slim can</span></div><div><b>5.0%</b><span>alc./vol.</span></div><div><b>100%</b><span>Natural fruit</span></div><div><b>0</b><span>Artificial</span></div></div>
+    <div class="rows">
+      <div class="full"><h5 style="color:${f.c}">Ingredients</h5><p>${f.ing}</p></div>
+      <div><h5 style="color:${f.c}">Nose</h5><p>${f.nose}</p></div>
+      <div><h5 style="color:${f.c}">Palate</h5><p>${f.pal}</p></div>
+      <div><h5 style="color:${f.c}">Finish</h5><p>${f.fin}</p></div>
+      <div><h5 style="color:${f.c}">Pairs with</h5><p>${f.pair}</p></div>
+      <div><h5 style="color:${f.c}">Perfect serve</h5><p>${f.serve}</p></div>
+      <div><h5 style="color:${f.c}">Profile</h5><div class="meters"><span>Sweet</span>${meter(f.m[0])}<span>Fizz</span>${meter(f.m[1])}<span>Herbal</span>${meter(f.m[2])}</div></div>
+    </div>
+    <div class="price"><div>Single<b>$4.99</b></div><div>4-Pack<b>$17.99</b></div><div>Crate · 12<b>$49.99</b></div></div>
+  </div>
+</section>`).join('');
+
+/* character guides: two per page */
+const chHalf=(c,lr)=>`<div class="col ${lr}">
+  <div class="fig"><img src="assets/char-${c.k}.webp" alt="${c.n}"><span class="floor"></span></div>
+  <div class="txt">
+    <h3 style="color:${c.c}">${c.n}</h3><div class="t">${c.t}</div>
+    <div class="bub">${c.q}</div>
+    <h5>Personality</h5><p>${c.pers}</p>
+    <h5>How to draw</h5><ul class="dots">${c.look.map(l=>`<li>${l}</li>`).join('')}</ul>
+    <h5>Signature poses</h5><p>${c.pose}</p>
+    <h5>Colours</h5><div class="sw">${c.sw.map(s=>`<i style="background:${s}"></i>`).join('')}</div>
+    <div class="dd"><div class="do"><h4>Do</h4><p>${c.d}</p></div><div class="dont"><h4>Don't</h4><p>${c.x}</p></div></div>
+  </div></div>`;
+$('#chars-slot').outerHTML=[0,2].map(i=>`<section class="pg chg" id="chars-${i?2:1}" data-t="Characters · ${CH[i].n} &amp; ${CH[i+1].n}">
+  <div style="position:absolute;left:799px;top:60px;bottom:60px;border-left:3px dashed rgba(30,74,45,.3)"></div>
+  ${chHalf(CH[i],'l')}${chHalf(CH[i+1],'r')}</section>`).join('');
+
+/* pack range */
+$('#range').innerHTML=FL.map(f=>`<div class="fc"><div class="ims"><img src="assets/pk4-${f.k}.webp" alt=""><img src="assets/pk12-${f.k}.webp" alt=""><img src="assets/pk24-${f.k}.webp" alt=""></div><div class="lb"><h4 style="color:${f.c}">${f.n}</h4><span>4 · 12 · 24</span></div></div>`).join('');
+/* cans row */
+$('#canrow').innerHTML=FL.map(f=>`<div class="grp"><div class="cn ging" style="--g:rgba(${f.cr},.22)">${['front','story','back'].map(v=>`<img src="assets/can-${f.k}-${v}.webp" alt="${f.n} ${v}">`).join('')}</div><div class="lbl">${f.n}</div><div class="fb"><span>Front</span><span>Story</span><span>Back</span></div></div>`).join('');
+
+/* bursts */
+const burst=(n,ri)=>{let p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,r=i%2?ri:50;p.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1))}return p.join(' ')};
+document.querySelectorAll('.bst').forEach(e=>{const s=+e.dataset.s||150;e.style.width=e.style.height=s+'px';
+ e.innerHTML=`<svg viewBox="-4 -4 108 108"><polygon points="${burst(14,36)}" fill="#1E4A2D" transform="translate(3 3)"/><polygon points="${burst(14,36)}" fill="${e.dataset.c}" stroke="#1E4A2D" stroke-width="2.6" stroke-linejoin="round"/></svg><span style="font-size:${s*.22}px;color:${e.dataset.tc||'#1E4A2D'}">${e.dataset.t}</span>`});
+
+/* page numbers, footers, toc, nav */
+const pages=[...document.querySelectorAll('.pg')];
+pages.forEach((p,i)=>{if(i===0||p.id==='contact')return;const f=document.createElement('footer');f.className='pf';f.innerHTML=`<span>BERRYVALE · Brand Book · ${p.dataset.t}</span><span class="pn">${String(i+1).padStart(2,'0')}</span>`;p.appendChild(f)});
+const tocs=pages.filter(p=>p.dataset.toc);
+$('#toc').innerHTML=tocs.map(p=>`<li><a href="#${p.id}"><span>${p.dataset.toc}</span><em>${String(pages.indexOf(p)+1).padStart(2,'0')}</em></a></li>`).join('');
+$('#bar').insertAdjacentHTML('beforeend',tocs.map(p=>`<a href="#${p.id}">${p.dataset.toc}</a>`).join(''));
+
+/* fit to screen */
+const fit=()=>document.documentElement.style.setProperty('--z',Math.min(1,(innerWidth-24)/1600).toFixed(4));
+addEventListener('resize',fit);fit();
+}
+</script>
+</body>
+</html>

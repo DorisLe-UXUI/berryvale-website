@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Story — Berryvale</title>
+<meta name="description" content="How Berryvale began at a wooden table on the edge of an orchard.">
+<meta name="theme-color" content="#F6EEDC">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700&family=Bangers&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Oswald:wght@500;600;700&family=Rye&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/cv/curtain.webp">
+<link rel="stylesheet" href="styles.css?v=63">
+<link rel="stylesheet" href="v2.css?v=63">
+<script>document.documentElement.classList.add(sessionStorage.getItem('bv-age')==='yes'?'curtain-in':'first-visit');</script>
+</head>
+<body data-page="story">
+<div class="agegate hide" id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
+  <img class="agegate__bg" src="assets/cv/age-bg.webp" alt="">
+  <div class="ticket ticket--img">
+    <img class="ticket__art" src="assets/cv/age-card.webp" alt="Berryvale — Admit one to the valley">
+    <h2 id="ag-title" class="sr">Are you 18 or older?</h2>
+    <button class="ticket__hit ticket__hit--yes" data-age="yes" aria-label="Yes, pour me one!"></button>
+    <button class="ticket__hit ticket__hit--no" data-age="no" aria-label="Not yet"></button>
+  </div>
+  <p class="ticket__no" hidden>Come back when you’re 18 — the valley will wait for you. 🍓</p>
+</div>
+<div class="loader" id="loader" aria-hidden="true"><img class="loader__img" src="assets/cv/loader-bg.webp" alt=""></div>
+<div class="curtain" aria-hidden="true"><img src="assets/cv/curtain.webp" alt=""></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="fizzmeter" aria-hidden="true"><div class="fizzmeter__liquid"></div></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo"><img src="assets/logo.webp" alt="Berryvale home"></a>
+  <nav class="nav__links" aria-label="Main"><a href="story.html" class="active">Our Story</a><a href="products.html">Products</a><a href="serve.html">How to Serve</a><a href="faq.html">FAQ</a></nav>
+  <div class="nav__right">
+    <a href="products.html#shop" class="nav__shop">Shop</a>
+    <button class="btn btn--sm btn--red cartbtn" id="cartbtn" aria-label="Open basket"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9zm5 0l4-6 4 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Basket <span class="cartcount" id="cartcount">0</span></button>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobilemenu" id="mobilemenu"><a href="index.html">Home</a><a href="story.html">Our Story</a><a href="products.html">Products</a><a href="serve.html">How to Serve</a><a href="faq.html">FAQ</a><a href="orders.html">My orders</a></div>
+<aside class="cart" id="cart" aria-hidden="true">
+  <div class="cart__scrim" data-close></div>
+  <div class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <header class="cart__head"><h3 id="cart-title">Your basket</h3><button class="cart__x" data-close aria-label="Close basket">×</button></header>
+    <div class="cart__ship"><span id="shipmsg">Free delivery on orders over $30</span><i><b id="shipbar"></b></i></div>
+    <ul class="cart__items" id="cartitems"></ul>
+    <div class="cart__empty" id="cartempty"><img src="assets/char-pineapple.webp" alt=""><p>Your basket is empty — the valley is waiting!</p><a class="btn btn--red btn--sm" href="products.html#shop">Shop the range</a></div>
+    <footer class="cart__foot" id="cartfoot">
+      <div class="crow"><span>Subtotal</span><b id="csub">$0.00</b></div>
+      <div class="crow"><span>Delivery</span><b id="cship">$0.00</b></div>
+      <div class="crow crow--total"><span>Total</span><b id="ctotal">$0.00</b></div>
+      <button class="btn btn--red cart__go" id="checkoutbtn">Checkout <span class="arrow">→</span></button>
+      <p class="cart__note">18+ only · ID may be checked on delivery</p>
+    </footer>
+  </div>
+</aside>
+<div class="checkout" id="checkout" aria-hidden="true">
+  <div class="checkout__scrim" data-close></div>
+  <div class="checkout__box" role="dialog" aria-modal="true" aria-labelledby="co-title">
+    <button class="cart__x checkout__x" data-close aria-label="Close checkout">×</button>
+    <form class="checkout__form" id="coform">
+      <span class="kicker" style="color:var(--red)">Step 1 of 1</span>
+      <h3 id="co-title" class="display display--md">Checkout</h3>
+      <div class="cogrid">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9 +]{9,14}"></label>
+        <label class="full">Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="full">Delivery address<input name="address" autocomplete="street-address" required></label>
+        <label>City / State / ZIP<input name="city" autocomplete="address-level2" required></label>
+        <label>Delivery time<select name="slot"><option>Anytime</option><option>Morning (8am–12pm)</option><option>Afternoon (1–5pm)</option><option>Evening (6–9pm)</option></select></label>
+        <label class="full">Note for the courier<textarea name="note" rows="2"></textarea></label>
+      </div>
+      <fieldset class="paym"><legend>Payment</legend>
+        <label class="payopt"><input type="radio" name="pay" value="Cash on delivery" checked><span><b>Cash on delivery</b><small>Pay the courier when your Berryvale arrives</small></span></label>
+        <label class="payopt"><input type="radio" name="pay" value="Bank transfer"><span><b>Bank transfer</b><small>We’ll send transfer details with your order email</small></span></label>
+      </fieldset>
+      <label class="agecheck"><input type="checkbox" required> I confirm I am 18 or older and will drink responsibly.</label>
+      <button class="btn btn--red co-submit" type="submit"><span class="co-label">Place order · <span data-total>$0.00</span></span><span class="co-wait">Sending your order<i></i></span></button>
+    </form>
+    <div class="bill" id="bill">
+      <div class="bill__paper">
+        <img src="assets/logo.webp" alt="Berryvale" class="bill__logo">
+        <div class="bill__meta"><span id="billno">Order summary</span><span id="billdate"></span></div>
+        <ul class="bill__items" id="billitems"></ul>
+        <div class="bill__row"><span>Subtotal</span><b id="bsub"></b></div>
+        <div class="bill__row"><span>Delivery</span><b id="bship"></b></div>
+        <div class="bill__row"><span>Sales tax (incl.)</span><b id="bvat"></b></div>
+        <div class="bill__row bill__row--total"><span>Total</span><b id="btotal"></b></div>
+        <div class="bill__thanks" id="billthanks">Taste the valley!</div>
+      </div>
+    </div>
+    <div class="done" id="codone" hidden>
+      <div class="sfxbox done__burst"><div class="burst " data-points="16"></div><span class="sfx">CHEERS!</span></div>
+      <h3 class="display display--md">Order received!</h3>
+      <p id="donemsg"></p>
+      <div class="done__btns"><a class="btn btn--red" href="orders.html">Track my orders</a><button class="btn" data-close>Keep shopping</button></div>
+    </div>
+  </div>
+</div>
+<main>
+
+<section class="xshero">
+  <div class="xawning" aria-hidden="true"></div>
+  <div class="xshero__art">
+    <img src="assets/cv/story-hero-clean.webp" alt="" class="xshero__img">
+    <div class="xshero__copy">
+      <span class="xshero__tag">Premium craft cocktails</span>
+      <h1 class="xshero__h"><span class="l1">Wild at heart.</span><span class="l2">Crafted by hand.</span></h1>
+      <p class="xshero__p">Somewhere between the orchard and the market stall, four little cocktails were born.</p>
+      <a href="#book" class="xshero__open" data-openbook><span>📖</span> Open the storybook <i>→</i></a>
+    </div>
+  </div>
+</section>
+
+<div class="xbook" id="book" role="dialog" aria-modal="true" aria-label="The Berryvale storybook" aria-hidden="true">
+  <div class="xbook__stage">
+    <div class="xbook__lights" aria-hidden="true"></div>
+    <header class="xbook__top"><span class="xbook__kick">✦ The Berryvale Storybook ✦</span><button class="xbook__close" data-bclose aria-label="Close the storybook">✕ Close</button></header>
+    <div class="book" data-book data-n="6">
+      <div class="book__body"><div class="bleaf" data-i="0"><div class="bface bface--front"><div class="bcover"><div class="bcover__frame">
+      <img src="assets/logo.webp" alt="Berryvale" class="bcover__logo">
+      <span class="bcover__kick">The Berryvale</span>
+      <h3 class="bcover__title">Storybook</h3>
+      <span class="bcover__sub">Wild at heart · Crafted by hand</span>
+      <div class="bcover__chars"><img src="assets/char-strawberry.webp" alt=""><img src="assets/char-watermelon.webp" alt=""><img src="assets/char-blueberry.webp" alt=""><img src="assets/char-pineapple.webp" alt=""></div>
+      <span class="bcover__open">Tap to open ↻</span></div></div></div><div class="bface bface--back"><div class="bpage bpage--c1 bpage--r "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><span class="bkick">Chapter One</span><h3 class="btitle">The origin.</h3>
+           <p class="bdrop">Great cocktails shouldn’t wait for a rooftop bar or a Friday night.</p>
+           <p>Berryvale began at a wooden table on the edge of our orchard — a few friends, a basket of sun-warmed fruit, a handful of garden herbs and a very stubborn idea: that a proper cocktail should taste like the place it comes from.</p>
+           <div class="bcast"><b class="bcast__h">Meet the market crew</b>
+             <div class="bcast__row"><figure><img src="assets/char-strawberry.webp" alt=""><figcaption>Rosie<small>Strawberry</small></figcaption></figure><figure><img src="assets/char-watermelon.webp" alt=""><figcaption>Mel<small>Watermelon</small></figcaption></figure><figure><img src="assets/char-blueberry.webp" alt=""><figcaption>Blu<small>Blueberry</small></figcaption></figure><figure><img src="assets/char-pineapple.webp" alt=""><figcaption>Pina<small>Pineapple</small></figcaption></figure></div></div></div><span class="bpage__n">1</span></div></div></div><div class="bleaf" data-i="1"><div class="bface bface--front"><div class="bpage bpage--c1 bpage--l "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><figure class="bpanel"><img src="assets/cv/comic-a.webp" alt=""></figure><p class="bcap">It started at a wooden table on the edge of our orchard…</p><p>Long summer evenings, string lights in the apple trees and the market stalls packing up below — that’s where the first recipes were scribbled down.</p></div><span class="bpage__n">2</span></div></div><div class="bface bface--back"><div class="bpage bpage--c1 bpage--r "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><figure class="bpanel bpanel--wide"><img src="assets/cv/comic-b.webp" alt=""></figure><p class="bcap">…armed with crushed garden herbs and sun-warmed fruit.</p><p>Basil from the kitchen garden, mint from by the well, strawberries still warm from the morning sun.</p></div><span class="bpage__n">3</span></div></div></div><div class="bleaf" data-i="2"><div class="bface bface--front"><div class="bpage bpage--c1 bpage--l "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><figure class="bpanel"><img src="assets/cv/comic-c.webp" alt=""></figure><p class="bcap">Plus a stubborn refusal to use anything artificial.</p><p>No syrups. No concentrates. No shortcuts. If it didn’t grow in the valley, it didn’t go in the can.</p></div><span class="bpage__n">4</span></div></div><div class="bface bface--back"><div class="bpage bpage--c1 bpage--r "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><figure class="bpanel"><img src="assets/cv/comic-d.webp" alt=""></figure><p class="bcap">So we sealed that golden-hour magic into every crisp 5% spritz.</p><p>Four flavours, four friends from the market — Rosie, Mel, Blu and Pina.</p></div><span class="bpage__n">5</span></div></div></div><div class="bleaf" data-i="3"><div class="bface bface--front"><div class="bpage bpage--c2 bpage--l "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><span class="bkick">Chapter Two</span><h3 class="btitle">Farm to can.</h3>
+           <p class="bdrop">Every flavour begins in the field — hand-picked at peak ripeness, cold-pressed with garden herbs, and canned right in the valley.</p>
+           <ul class="bfacts"><li><b>Dawn</b><span>fruit picked as the sun comes up</span></li><li><b>Same day</b><span>cold-pressed, never from concentrate</span></li><li><b>24 h</b><span>garden herbs steeped in-house</span></li><li><b>5.0%</b><span>a light, crisp sparkling spritz</span></li></ul>
+           <img src="assets/cv/notebook.webp" alt="The Berryvale recipe notebook" class="bbook"></div><span class="bpage__n">6</span></div></div><div class="bface bface--back"><div class="bpage bpage--c2 bpage--r "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><div class="bsteps"><figure class="bstep"><img src="assets/cv/step-1.webp" alt="01 Pick"></figure><figure class="bstep"><img src="assets/cv/step-2.webp" alt="02 Press"></figure></div></div><span class="bpage__n">7</span></div></div></div><div class="bleaf" data-i="4"><div class="bface bface--front"><div class="bpage bpage--c2 bpage--l "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><div class="bsteps"><figure class="bstep"><img src="assets/cv/step-3.webp" alt="03 Steep"></figure><figure class="bstep"><img src="assets/cv/step-4.webp" alt="04 Blend"></figure></div></div><span class="bpage__n">8</span></div></div><div class="bface bface--back"><div class="bpage bpage--c2 bpage--r "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><div class="bsteps bsteps--one"><figure class="bstep"><img src="assets/cv/step-5.webp" alt="05 Fizz &amp; seal"></figure></div><p class="bcap">A sparkle of bubbles, a crisp can — golden hour, sealed fresh.</p><div class="bbatch"><span>Batch No. 001</span><span>330 ml</span><span>5.0% alc./vol.</span><span>Small batch</span></div></div><span class="bpage__n">9</span></div></div></div><div class="bleaf" data-i="5"><div class="bface bface--front"><div class="bpage bpage--c3 bpage--l "><span class="bpage__corner bpage__corner--tl"></span><span class="bpage__corner bpage__corner--tr"></span><span class="bpage__corner bpage__corner--bl"></span><span class="bpage__corner bpage__corner--br"></span><div class="bpage__in"><span class="bkick">Chapter Three</span><h3 class="btitle">Three rules.</h3>
+           <ol class="brules"><li><b>100% natural fruit.</b> Real juice from sun-ripened fruit — no concentrates.</li>
+           <li><b>Fresh garden herbs.</b> Basil, mint and rosemary, crushed and steeped in-house.</li>
+           <li><b>Small batch only.</b> Every can tastes as fresh as the very first batch.</li></ol>
+           <p class="bend">The end… <span>or your first sip.</span></p>
+           <a href="products.html" class="btn btn--red btn--sm">Meet the flavours <span class="arrow">→</span></a></div><span class="bpage__n">10</span></div></div><div class="bface bface--back"><div class="bcover bcover--back"><div class="bcover__frame"><img src="assets/logo.webp" alt="" class="bcover__logo"><span class="bcover__sub">Taste the valley ✦ 18+ · Drink responsibly</span><svg class="xstamp bcover__stamp" viewBox="0 0 230 200" aria-hidden="true"><defs>
+<path id="stt4" d="M40,100 a60,60 0 1,1 120,0"/><path id="stb4" d="M34,100 a66,66 0 1,0 132,0"/></defs>
+<g class="st-lines"><path d="M150 70 q20 -8 40 0 t40 0"/><path d="M150 84 q20 -8 40 0 t40 0"/><path d="M150 98 q20 -8 40 0 t40 0"/><path d="M150 112 q20 -8 40 0 t40 0"/></g>
+<circle cx="100" cy="100" r="86" class="st-ring"/><circle cx="100" cy="100" r="78" class="st-ring st-thin"/><circle cx="100" cy="100" r="50" class="st-ring st-thin"/>
+<text class="st-t"><textPath href="#stt4" startOffset="50%" text-anchor="middle">BERRYVALE VALLEY</textPath></text>
+<text class="st-t"><textPath href="#stb4" startOffset="50%" text-anchor="middle" side="left">CRAFTED WITH CARE</textPath></text>
+<text x="100" y="108" text-anchor="middle" class="st-m" style="font-size:30px">5.0%</text><text x="100" y="122" text-anchor="middle" class="st-s">ABV</text>
+<circle cx="24" cy="100" r="3" class="st-dot"/><circle cx="176" cy="100" r="3" class="st-dot"/></svg></div></div></div></div></div>
+    </div>
+    <div class="book__ctrl">
+      <button class="book__btn" data-bprev aria-label="Previous page">← Back</button>
+      <span class="book__count" data-bcount>Cover</span>
+      <button class="book__btn book__btn--go" data-bnext aria-label="Next page">Open the book →</button>
+    </div>
+  </div>
+  <div class="bdrop" aria-hidden="true"><img src="assets/cv/curtain.webp" alt=""></div>
+</div>
+
+<section class="xvalues">
+  <div class="wrap xvalues__grid">
+    <div><b>100%</b><span>natural fruit</span></div>
+    <div><b>5.0%</b><span>alc. / vol.</span></div>
+    <div><b>0</b><span>artificial anything</span></div>
+    <div><b>4</b><span>friends to meet</span></div>
+  </div>
+</section>
+<a class="nextpage" href="products.html"><div class="dotsbg"></div><small>Next up →</small><div class="display">Meet the flavours</div></a>
+</main>
+<footer class="footer">
+  <img src="assets/cv/foot-orn.webp" alt="" class="footer__orn footer__orn--l"><img src="assets/cv/foot-orn.webp" alt="" class="footer__orn footer__orn--r">
+  <div class="footer__inner wrap">
+    <img src="assets/logo.webp" alt="Berryvale" class="footer__logo">
+    <div class="footer__cols">
+      <div><h4>Explore</h4><a href="story.html">Our story</a><a href="products.html">Products &amp; flavours</a><a href="serve.html">How to serve</a><a href="faq.html">FAQ &amp; contact</a><a href="orders.html">My orders</a></div>
+      <div><h4>Contact</h4><a href="tel:19008888">Hotline 1900 8888</a><a href="https://www.berryvale.com">www.berryvale.com</a><a href="#">@berryvalecraft</a></div>
+      <div><h4>Produced &amp; canned by</h4><p>Berryvale Craft Cocktails<br>Berryvale Farm</p></div>
+    </div>
+  </div>
+  <div class="footer__big" aria-hidden="true"><span>★</span> Taste the Valley <span>★</span></div>
+  <div class="footer__legal wrap"><span>© 2026 Berryvale Craft Cocktails</span><span>18+ only · Please drink responsibly · Do not drink and drive</span></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js?v=63"></script>
+</body>
+</html>

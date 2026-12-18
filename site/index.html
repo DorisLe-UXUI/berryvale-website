@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berryvale — Premium Craft Cocktail · A Little Sip of Happiness</title>
+<meta name="description" content="Berryvale premium craft cocktails. 100% natural fruit, 5% alc. vol., naturally refreshing.">
+<meta name="theme-color" content="#F6EEDC">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700&family=Bangers&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Oswald:wght@500;600;700&family=Rye&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/cv/curtain.webp">
+<link rel="stylesheet" href="styles.css?v=63">
+<link rel="stylesheet" href="v2.css?v=63">
+<script>document.documentElement.classList.add(sessionStorage.getItem('bv-age')==='yes'?'curtain-in':'first-visit');</script>
+</head>
+<body data-page="home">
+<div class="agegate hide" id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
+  <img class="agegate__bg" src="assets/cv/age-bg.webp" alt="">
+  <div class="ticket ticket--img">
+    <img class="ticket__art" src="assets/cv/age-card.webp" alt="Berryvale — Admit one to the valley">
+    <h2 id="ag-title" class="sr">Are you 18 or older?</h2>
+    <button class="ticket__hit ticket__hit--yes" data-age="yes" aria-label="Yes, pour me one!"></button>
+    <button class="ticket__hit ticket__hit--no" data-age="no" aria-label="Not yet"></button>
+  </div>
+  <p class="ticket__no" hidden>Come back when you’re 18 — the valley will wait for you. 🍓</p>
+</div>
+<div class="loader" id="loader" aria-hidden="true"><img class="loader__img" src="assets/cv/loader-bg.webp" alt=""></div>
+<div class="curtain" aria-hidden="true"><img src="assets/cv/curtain.webp" alt=""></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="fizzmeter" aria-hidden="true"><div class="fizzmeter__liquid"></div></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo"><img src="assets/logo.webp" alt="Berryvale home"></a>
+  <nav class="nav__links" aria-label="Main"><a href="story.html">Our Story</a><a href="products.html">Products</a><a href="serve.html">How to Serve</a><a href="faq.html">FAQ</a></nav>
+  <div class="nav__right">
+    <a href="products.html#shop" class="nav__shop">Shop</a>
+    <button class="btn btn--sm btn--red cartbtn" id="cartbtn" aria-label="Open basket"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9zm5 0l4-6 4 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Basket <span class="cartcount" id="cartcount">0</span></button>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobilemenu" id="mobilemenu"><a href="index.html">Home</a><a href="story.html">Our Story</a><a href="products.html">Products</a><a href="serve.html">How to Serve</a><a href="faq.html">FAQ</a><a href="orders.html">My orders</a></div>
+<aside class="cart" id="cart" aria-hidden="true">
+  <div class="cart__scrim" data-close></div>
+  <div class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <header class="cart__head"><h3 id="cart-title">Your basket</h3><button class="cart__x" data-close aria-label="Close basket">×</button></header>
+    <div class="cart__ship"><span id="shipmsg">Free delivery on orders over $30</span><i><b id="shipbar"></b></i></div>
+    <ul class="cart__items" id="cartitems"></ul>
+    <div class="cart__empty" id="cartempty"><img src="assets/char-pineapple.webp" alt=""><p>Your basket is empty — the valley is waiting!</p><a class="btn btn--red btn--sm" href="products.html#shop">Shop the range</a></div>
+    <footer class="cart__foot" id="cartfoot">
+      <div class="crow"><span>Subtotal</span><b id="csub">$0.00</b></div>
+      <div class="crow"><span>Delivery</span><b id="cship">$0.00</b></div>
+      <div class="crow crow--total"><span>Total</span><b id="ctotal">$0.00</b></div>
+      <button class="btn btn--red cart__go" id="checkoutbtn">Checkout <span class="arrow">→</span></button>
+      <p class="cart__note">18+ only · ID may be checked on delivery</p>
+    </footer>
+  </div>
+</aside>
+<div class="checkout" id="checkout" aria-hidden="true">
+  <div class="checkout__scrim" data-close></div>
+  <div class="checkout__box" role="dialog" aria-modal="true" aria-labelledby="co-title">
+    <button class="cart__x checkout__x" data-close aria-label="Close checkout">×</button>
+    <form class="checkout__form" id="coform">
+      <span class="kicker" style="color:var(--red)">Step 1 of 1</span>
+      <h3 id="co-title" class="display display--md">Checkout</h3>
+      <div class="cogrid">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9 +]{9,14}"></label>
+        <label class="full">Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="full">Delivery address<input name="address" autocomplete="street-address" required></label>
+        <label>City / State / ZIP<input name="city" autocomplete="address-level2" required></label>
+        <label>Delivery time<select name="slot"><option>Anytime</option><option>Morning (8am–12pm)</option><option>Afternoon (1–5pm)</option><option>Evening (6–9pm)</option></select></label>
+        <label class="full">Note for the courier<textarea name="note" rows="2"></textarea></label>
+      </div>
+      <fieldset class="paym"><legend>Payment</legend>
+        <label class="payopt"><input type="radio" name="pay" value="Cash on delivery" checked><span><b>Cash on delivery</b><small>Pay the courier when your Berryvale arrives</small></span></label>
+        <label class="payopt"><input type="radio" name="pay" value="Bank transfer"><span><b>Bank transfer</b><small>We’ll send transfer details with your order email</small></span></label>
+      </fieldset>
+      <label class="agecheck"><input type="checkbox" required> I confirm I am 18 or older and will drink responsibly.</label>
+      <button class="btn btn--red co-submit" type="submit"><span class="co-label">Place order · <span data-total>$0.00</span></span><span class="co-wait">Sending your order<i></i></span></button>
+    </form>
+    <div class="bill" id="bill">
+      <div class="bill__paper">
+        <img src="assets/logo.webp" alt="Berryvale" class="bill__logo">
+        <div class="bill__meta"><span id="billno">Order summary</span><span id="billdate"></span></div>
+        <ul class="bill__items" id="billitems"></ul>
+        <div class="bill__row"><span>Subtotal</span><b id="bsub"></b></div>
+        <div class="bill__row"><span>Delivery</span><b id="bship"></b></div>
+        <div class="bill__row"><span>Sales tax (incl.)</span><b id="bvat"></b></div>
+        <div class="bill__row bill__row--total"><span>Total</span><b id="btotal"></b></div>
+        <div class="bill__thanks" id="billthanks">Taste the valley!</div>
+      </div>
+    </div>
+    <div class="done" id="codone" hidden>
+      <div class="sfxbox done__burst"><div class="burst " data-points="16"></div><span class="sfx">CHEERS!</span></div>
+      <h3 class="display display--md">Order received!</h3>
+      <p id="donemsg"></p>
+      <div class="done__btns"><a class="btn btn--red" href="orders.html">Track my orders</a><button class="btn" data-close>Keep shopping</button></div>
+    </div>
+  </div>
+</div>
+<main>
+
+<section class="reel" id="hero">
+  <div class="reel__bg" aria-hidden="true"><div class="xhero__rays"></div><div class="xhero__dots"></div></div>
+  <div class="xawning" aria-hidden="true"></div><div class="xbunting" aria-hidden="true"><div class="xbunting__lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="xbunting__flags"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+  <div class="reel__pin">
+    <div class="reel__media">
+      <div class="drop3d" data-drop role="img" aria-label="Four Berryvale cans drop onto the market stall counter">
+        <div class="drop3d__glow"></div>
+        <div class="drop3d__counter"><span></span></div>
+        <canvas class="bv3d" data-can3d aria-hidden="true"></canvas>
+        <img class="dfruit dfruit--0" src="assets/cv/fr-strawberry.webp" alt=""><img class="dfruit dfruit--1" src="assets/cv/fr-strawhalf.webp" alt=""><img class="dfruit dfruit--2" src="assets/cv/fr-melonwedge.webp" alt=""><img class="dfruit dfruit--3" src="assets/cv/fr-blueberries.webp" alt=""><img class="dfruit dfruit--4" src="assets/cv/fr-pinewedge.webp" alt=""><img class="dfruit dfruit--5" src="assets/cv/fr-leaf.webp" alt=""><img class="dfruit dfruit--6" src="assets/cv/fr-pinering.webp" alt=""><img class="dfruit dfruit--7" src="assets/cv/fr-melon.webp" alt=""><img class="dfruit dfruit--8" src="assets/cv/fr-leaves.webp" alt=""><img class="dfruit dfruit--9" src="assets/cv/fr-strawberry.webp" alt=""><div class="dcan dcan--0" data-k="pineapple"><span class="dcan__sh"></span><div class="dcan__body"><img class="dcan__img" src="assets/can-pineapple-front.webp" alt=""><span class="dcan__gloss" style="-webkit-mask-image:url(assets/can-pineapple-front.webp);mask-image:url(assets/can-pineapple-front.webp)"></span></div></div><div class="dcan dcan--1" data-k="strawberry"><span class="dcan__sh"></span><div class="dcan__body"><img class="dcan__img" src="assets/can-strawberry-front.webp" alt=""><span class="dcan__gloss" style="-webkit-mask-image:url(assets/can-strawberry-front.webp);mask-image:url(assets/can-strawberry-front.webp)"></span></div></div><div class="dcan dcan--2" data-k="blueberry"><span class="dcan__sh"></span><div class="dcan__body"><img class="dcan__img" src="assets/can-blueberry-front.webp" alt=""><span class="dcan__gloss" style="-webkit-mask-image:url(assets/can-blueberry-front.webp);mask-image:url(assets/can-blueberry-front.webp)"></span></div></div><div class="dcan dcan--3" data-k="watermelon"><span class="dcan__sh"></span><div class="dcan__body"><img class="dcan__img" src="assets/can-watermelon-front.webp" alt=""><span class="dcan__gloss" style="-webkit-mask-image:url(assets/can-watermelon-front.webp);mask-image:url(assets/can-watermelon-front.webp)"></span></div></div>
+      </div>
+      <div class="sfxbox reel__sfx reel__sfx--a"><div class="burst " data-points="14"></div><span class="sfx">THUD!</span></div>
+      <div class="sfxbox reel__sfx reel__sfx--b"><div class="burst " data-points="12"></div><span class="sfx">FIZZ!</span></div>
+    </div>
+    <div class="reel__head">
+      <span class="xtag "><i></i>Premium craft cocktail · 330 ml</span>
+      <h1 class="sr">A little sip of happiness — Berryvale premium craft cocktails</h1>
+      <img class="reel__title" src="assets/cv/title-happy.webp" alt="">
+      <img class="reel__ribbon" src="assets/cv/ribbon.webp" alt="Fresh flavours. Playful moments.">
+      <p class="reel__lead">Four sparkling countryside aperitivos made with sun-ripened fruit and fresh garden herbs. Crack one open, golden hour starts now.</p>
+      <div class="reel__ctas"><a href="products.html" class="btn btn--red btn--lg">Meet the flavours <span class="arrow">→</span></a><a href="products.html#shop" class="btn btn--lg">Shop the range</a></div>
+      <ul class="reel__facts"><li class="reel__st"><b>5%</b><span>alc. / vol.</span></li><li class="reel__st"><b>100%</b><span>real fruit</span></li><li class="reel__st"><b>0</b><span>artificial</span></li></ul>
+    </div>
+  </div>
+</section>
+<div class="marquee marquee--green" aria-hidden="true"><div class="marquee__track"><span>100% Natural Fruit</span><em>✦</em><span>5.0% Alc. Vol.</span><em>✦</em><span>Naturally Refreshing</span><em>✦</em><span>Small Batch</span><em>✦</em><span>Craft Cocktails</span><em>✦</em><span>100% Natural Fruit</span><em>✦</em><span>5.0% Alc. Vol.</span><em>✦</em><span>Naturally Refreshing</span><em>✦</em><span>Small Batch</span><em>✦</em><span>Craft Cocktails</span><em>✦</em><span>100% Natural Fruit</span><em>✦</em><span>5.0% Alc. Vol.</span><em>✦</em><span>Naturally Refreshing</span><em>✦</em><span>Small Batch</span><em>✦</em><span>Craft Cocktails</span><em>✦</em></div></div>
+<div class="marquee marquee--red marquee--rev" aria-hidden="true"><div class="marquee__track"><span>Strawberry Fizz</span><em>✦</em><span>Watermelon Splash</span><em>✦</em><span>Blueberry Kiss</span><em>✦</em><span>Pineapple Paradise</span><em>✦</em><span>Strawberry Fizz</span><em>✦</em><span>Watermelon Splash</span><em>✦</em><span>Blueberry Kiss</span><em>✦</em><span>Pineapple Paradise</span><em>✦</em><span>Strawberry Fizz</span><em>✦</em><span>Watermelon Splash</span><em>✦</em><span>Blueberry Kiss</span><em>✦</em><span>Pineapple Paradise</span><em>✦</em><span>Strawberry Fizz</span><em>✦</em><span>Watermelon Splash</span><em>✦</em><span>Blueberry Kiss</span><em>✦</em><span>Pineapple Paradise</span><em>✦</em></div></div>
+
+<section class="xlineup">
+  <div class="wrap">
+    <div class="xhead center"><span class="xtag "><i></i>The line-up</span>
+      <div class="sprigs"><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--l"><h2 class="display display--xl reveal">Pick your <span class="red">flavour.</span></h2><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--r"></div>
+      <p class="lead">Four cans, four characters, four little stories from the valley. Tap one to see it up close.</p></div>
+    <div class="xlineup__grid"><a class="xlcard" href="products.html#p-strawberry" data-theme="strawberry"><img src="assets/cv/lc-strawberry.webp" alt="Strawberry Fizz — Wild Berry Apéritif"></a><a class="xlcard" href="products.html#p-watermelon" data-theme="watermelon"><img src="assets/cv/lc-watermelon.webp" alt="Watermelon Splash — Melon &amp; Herbal Spritz"></a><a class="xlcard" href="products.html#p-blueberry" data-theme="blueberry"><img src="assets/cv/lc-blueberry.webp" alt="Blueberry Kiss — Blueberry Botanical"></a><a class="xlcard" href="products.html#p-pineapple" data-theme="pineapple"><img src="assets/cv/lc-pineapple.webp" alt="Pineapple Paradise — Pineapple &amp; Amaro"></a></div>
+  </div>
+  <img src="assets/cv/deco-flower.webp" class="xdeco" style="left:3%;top:18%;width:70px" alt=""><img src="assets/cv/deco-berries.webp" class="xdeco" style="right:3%;top:12%;width:120px" alt="">
+</section>
+
+<section class="boom" id="boom">
+  <div class="boom__pin">
+    <canvas class="boom__cv" aria-label="Berryvale cans bursting with fresh fruit"></canvas>
+    <div class="boom__copy">
+      <span class="xtag "><i></i>Inside every can</span>
+      <h2 class="display display--xxl boom__word">Real <span class="red">fruit.</span></h2>
+      <p class="boom__lead">Sun-ripened strawberries, basil &amp; mint.</p>
+      <div class="boom__panels"><div class="boom__panel is-on" data-i="0"><ul class="boom__list"><li><img src="assets/cv/fr-strawberry.webp" alt=""><div><b>100% wild strawberries</b><span>Sun-ripened &amp; sweet</span></div></li><li><img src="assets/cv/fr-leaf.webp" alt=""><div><b>Fresh basil</b><span>Garden-fresh &amp; peppery</span></div></li><li><img src="assets/cv/fr-leaves.webp" alt=""><div><b>Garden mint</b><span>Crisp &amp; cool</span></div></li></ul></div><div class="boom__panel" data-i="1"><ul class="boom__list"><li><img src="assets/cv/fr-melon.webp" alt=""><div><b>100% fresh watermelon</b><span>Sun-ripened &amp; juicy</span></div></li><li><img src="assets/cv/fr-leaf.webp" alt=""><div><b>Garden basil</b><span>Crisp &amp; herbaceous</span></div></li><li><img src="assets/cv/fr-leaves.webp" alt=""><div><b>Cool mint</b><span>Refreshing &amp; bright</span></div></li></ul></div><div class="boom__panel" data-i="2"><ul class="boom__list"><li><img src="assets/cv/fr-blueberries.webp" alt=""><div><b>100% wild blueberries</b><span>Plump, sweet &amp; tart</span></div></li><li><img src="assets/cv/fr-sprig.webp" alt=""><div><b>Fresh rosemary</b><span>Woodsy &amp; aromatic</span></div></li><li><img src="assets/cv/fr-leaves.webp" alt=""><div><b>Botanical herbs</b><span>Crisp &amp; balanced</span></div></li></ul></div><div class="boom__panel" data-i="3"><ul class="boom__list"><li><img src="assets/cv/fr-pinering.webp" alt=""><div><b>Sun-ripened pineapple</b><span>Sweet, juicy &amp; tropical</span></div></li><li><img src="assets/cv/fr-pinewedge.webp" alt=""><div><b>Orange zest</b><span>Bright, zesty &amp; citrus</span></div></li><li><img src="assets/cv/fr-sprig.webp" alt=""><div><b>Botanical amaro</b><span>Herbal, complex &amp; aromatic</span></div></li></ul></div></div>
+      <svg class="xstamp boom__stamp" viewBox="0 0 230 200" aria-hidden="true"><defs>
+<path id="stt1" d="M40,100 a60,60 0 1,1 120,0"/><path id="stb1" d="M34,100 a66,66 0 1,0 132,0"/></defs>
+<g class="st-lines"><path d="M150 70 q20 -8 40 0 t40 0"/><path d="M150 84 q20 -8 40 0 t40 0"/><path d="M150 98 q20 -8 40 0 t40 0"/><path d="M150 112 q20 -8 40 0 t40 0"/></g>
+<circle cx="100" cy="100" r="86" class="st-ring"/><circle cx="100" cy="100" r="78" class="st-ring st-thin"/><circle cx="100" cy="100" r="50" class="st-ring st-thin"/>
+<rect x="22" y="84" width="156" height="30" class="st-band"/><text class="st-t"><textPath href="#stt1" startOffset="50%" text-anchor="middle">5.0% ABV</textPath></text>
+<text class="st-t"><textPath href="#stb1" startOffset="50%" text-anchor="middle" side="left">NO ARTIFICIALS</textPath></text>
+<text x="100" y="106" text-anchor="middle" class="st-m" style="font-size:17px">ALL NATURAL</text>
+<circle cx="24" cy="100" r="3" class="st-dot"/><circle cx="176" cy="100" r="3" class="st-dot"/></svg>
+    </div>
+    <div class="boom__steps"><b class="is-on"><img src="assets/cv/fr-strawberry.webp" alt="">Strawberry</b><b class=""><img src="assets/cv/fr-melon.webp" alt="">Watermelon</b><b class=""><img src="assets/cv/fr-blueberries.webp" alt="">Blueberry</b><b class=""><img src="assets/cv/fr-pinering.webp" alt="">Pineapple</b></div>
+    <div class="sfxbox boom__sfx"><div class="burst " data-points="14"></div><span class="sfx">BOOM!</span></div>
+  </div>
+</section>
+
+<section class="xfarm">
+  <div class="xfarm__art">
+    <img src="assets/cv/farm.webp" alt="Berryvale farm: market stalls, orchards and the farmhouse at golden hour" class="xfarm__img">
+    <button class="hotspot" style="left:56%;top:47.5%" data-tip="Rosie’s fruit stall — strawberries picked at sunrise, sold by noon."><span>+</span></button>
+    <button class="hotspot" style="left:79.3%;top:62.2%" data-tip="The berry rows — blueberries, raspberries and wild strawberries."><span>+</span></button>
+    <button class="hotspot" style="left:24%;top:42%" data-tip="The old herb stall — basil, mint and rosemary, crushed fresh."><span>+</span></button>
+    <a class="xfarm__link" href="story.html#book" aria-label="Read our story — open the storybook"></a>
+    <div class="xfarm__card">
+      <span class="kicker">The Berryvale story</span>
+      <h2>Born on the edge of an orchard.</h2>
+      <p>Great cocktails shouldn’t wait for a rooftop bar or a Friday night. Berryvale began at a wooden table on the edge of our orchard — armed with crushed garden herbs, sun-warmed fruit and a stubborn refusal to use anything artificial.</p>
+      <ul><li>🍓 100% real fruit</li><li>▦ Small batch</li><li>✿ Zero artificial</li></ul>
+      <a href="story.html#book" class="btn btn--red btn--sm">Open the storybook <span class="arrow">→</span></a>
+      <svg class="xstamp xfarm__stamp" viewBox="0 0 230 200" aria-hidden="true"><defs>
+<path id="stt2" d="M40,100 a60,60 0 1,1 120,0"/><path id="stb2" d="M34,100 a66,66 0 1,0 132,0"/></defs>
+<g class="st-lines"><path d="M150 70 q20 -8 40 0 t40 0"/><path d="M150 84 q20 -8 40 0 t40 0"/><path d="M150 98 q20 -8 40 0 t40 0"/><path d="M150 112 q20 -8 40 0 t40 0"/></g>
+<circle cx="100" cy="100" r="86" class="st-ring"/><circle cx="100" cy="100" r="78" class="st-ring st-thin"/><circle cx="100" cy="100" r="50" class="st-ring st-thin"/>
+<rect x="22" y="84" width="156" height="30" class="st-band"/><text class="st-t"><textPath href="#stt2" startOffset="50%" text-anchor="middle">5.0% ABV</textPath></text>
+<text class="st-t"><textPath href="#stb2" startOffset="50%" text-anchor="middle" side="left">NO ARTIFICIALS</textPath></text>
+<text x="100" y="106" text-anchor="middle" class="st-m" style="font-size:17px">ALL NATURAL</text>
+<circle cx="24" cy="100" r="3" class="st-dot"/><circle cx="176" cy="100" r="3" class="st-dot"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="xstats"><img src="assets/cv/statsband.webp" alt="100% natural fruit · 5% alc. vol. · 0 artificial anything · 330 ml of golden hour · 4 characters to collect"></section>
+
+<section class="xritual">
+  <div class="wrap">
+    <div class="xhead center"><span class="xtag "><i></i>The golden-hour ritual</span>
+      <div class="sprigs"><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--l"><h2 class="display display--xl reveal">Chill. Crack. Pour.<br><span class="red">Cheers.</span></h2><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--r"></div>
+      <p class="lead">Four simple rituals to unlock the flavour of the valley. Press play — or pick a step.</p></div>
+    <div class="xplayer" data-player>
+      <div class="xplayer__tabs" role="tablist"><button class="xplayer__tab is-on" data-i="0"><b>01</b><span>Chill it<small>Ice-cold for 30 mins</small></span><i class="xplayer__bar"></i></button><button class="xplayer__tab" data-i="1"><b>02</b><span>Crack it<small>Hear the fizz</small></span><i class="xplayer__bar"></i></button><button class="xplayer__tab" data-i="2"><b>03</b><span>Pour it<small>Over fresh ice</small></span><i class="xplayer__bar"></i></button><button class="xplayer__tab" data-i="3"><b>04</b><span>Cheers!<small>Share the moment</small></span><i class="xplayer__bar"></i></button></div>
+      <div class="xplayer__frame"><i class="xplayer__tape"></i>
+        <div class="xplayer__screen"><video class="xplayer__v is-on" data-psrc="assets/video/chill.mp4" muted playsinline preload="none" aria-label="Chill it"></video><video class="xplayer__v" data-psrc="assets/video/crack.mp4" muted playsinline preload="none" aria-label="Crack it"></video><video class="xplayer__v" data-psrc="assets/video/pour.mp4" muted playsinline preload="none" aria-label="Pour it"></video><video class="xplayer__v" data-psrc="assets/video/cheers.mp4" muted playsinline preload="none" aria-label="Cheers!"></video><div class="xplayer__sfxwrap"><span class="xplayer__sfx is-on">BRRR!</span><span class="xplayer__sfx">PSSHT!</span><span class="xplayer__sfx">GLUG!</span><span class="xplayer__sfx">CLINK!</span></div></div>
+        <div class="xplayer__caps"><div class="xplayer__cap is-on"><b>01 · Chill it</b><span>Cold is non-negotiable. A Berryvale is at its crispest between 2–4 °C.</span></div><div class="xplayer__cap"><b>02 · Crack it</b><span>Listen for the fizz — that’s the sound of the valley waking up.</span></div><div class="xplayer__cap"><b>03 · Pour it</b><span>Over plenty of ice, slowly down the side of the glass to keep the sparkle.</span></div><div class="xplayer__cap"><b>04 · Cheers!</b><span>Share it. Golden hour is better with company.</span></div></div>
+      </div>
+    </div>
+    <div class="xritual__foot"><span class="xlabel">Best served chilled<br>with fresh herbs 🌿</span><a href="serve.html" class="btn btn--red">Signature serves <span class="arrow">→</span></a><svg class="xstamp xritual__stamp" viewBox="0 0 230 200" aria-hidden="true"><defs>
+<path id="stt3" d="M40,100 a60,60 0 1,1 120,0"/><path id="stb3" d="M34,100 a66,66 0 1,0 132,0"/></defs>
+<g class="st-lines"><path d="M150 70 q20 -8 40 0 t40 0"/><path d="M150 84 q20 -8 40 0 t40 0"/><path d="M150 98 q20 -8 40 0 t40 0"/><path d="M150 112 q20 -8 40 0 t40 0"/></g>
+<circle cx="100" cy="100" r="86" class="st-ring"/><circle cx="100" cy="100" r="78" class="st-ring st-thin"/><circle cx="100" cy="100" r="50" class="st-ring st-thin"/>
+<text class="st-t"><textPath href="#stt3" startOffset="50%" text-anchor="middle">BERRYVALE VALLEY</textPath></text>
+<text class="st-t"><textPath href="#stb3" startOffset="50%" text-anchor="middle" side="left">CRAFTED WITH CARE</textPath></text>
+<text x="100" y="108" text-anchor="middle" class="st-m" style="font-size:30px">5.0%</text><text x="100" y="122" text-anchor="middle" class="st-s">ABV</text>
+<circle cx="24" cy="100" r="3" class="st-dot"/><circle cx="176" cy="100" r="3" class="st-dot"/></svg></div>
+  </div>
+</section>
+<section class="xreviews" id="reviews">
+  <div class="wrap">
+    <div class="xhead center"><span class="xtag "><i></i>#TasteTheValley</span>
+      <div class="sprigs"><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--l"><h2 class="display display--xl reveal">Straight from<br><span class="red">the valley crowd.</span></h2><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--r"></div>
+      <p class="lead">Picnics, patios and backyard parties — here’s how Berryvale fans are sipping. Share yours with <b>#TasteTheValley</b> and tag <b>@berryvalecraft</b>.</p></div>
+    <div class="xreviews__feat"><img src="assets/ugc/ugc-4.webp" alt="The four Berryvale cans with fresh fruit" loading="lazy">
+      <div><span class="kicker">Rated by the valley</span><b class="xreviews__score">★★★★★</b><p>“Real fruit, real herbs, really good.”</p><a href="products.html#shop" class="btn btn--red btn--sm">Try the 4-Pack <span class="arrow">→</span></a></div></div>
+    <div class="xreviews__rail" data-rail><div class="xreviews__track"><article class="xrev" style="--c:#D0473A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-1.webp);background-position:50% 30%"></span>
+    <div><b>Hannah R.</b><small>2 days ago · Portland, OR · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Watermelon Splash</b></p>
+  <p class="xrev__txt">Grabbed a Watermelon Splash at the Saturday market and honestly forgot every other drink exists. Tastes like actual watermelon, not candy. 🍉</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-1.webp" alt="Hannah R. with a can of Watermelon Splash" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-melon.webp" alt="">Watermelon Splash</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 214</span><span>31 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article class="xrev" style="--c:#B4252F">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-2.webp);background-position:55% 25%"></span>
+    <div><b>Daniel K.</b><small>5 days ago · Austin, TX · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Strawberry Fizz</b></p>
+  <p class="xrev__txt">Strawberry Fizz with a basil leaf on the patio = my new Friday ritual. Light, crisp, not too sweet.</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-2.webp" alt="Daniel K. with a can of Strawberry Fizz" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-strawberry.webp" alt="">Strawberry Fizz</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 187</span><span>22 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article class="xrev" style="--c:#353A7A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-3.webp);background-position:60% 22%"></span>
+    <div><b>Marco T.</b><small>1 week ago · Brooklyn, NY · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Blueberry Kiss</b></p>
+  <p class="xrev__txt">Blueberry Kiss is the grown-up one. Herbal, a little sharp, super refreshing over ice. Blu on the can is a whole mood. 💙</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-3.webp" alt="Marco T. with a can of Blueberry Kiss" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-blueberries.webp" alt="">Blueberry Kiss</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 162</span><span>18 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article class="xrev" style="--c:#C9542C">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-7.webp);background-position:50% 30%"></span>
+    <div><b>The Okafor crew</b><small>1 week ago · Atlanta, GA · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Pineapple Paradise</b></p>
+  <p class="xrev__txt">Brought the Taste the Valley 4-Pack to a birthday — everyone picked a different flavour and then fought over the last Pineapple Paradise. 😂</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-7.webp" alt="The Okafor crew with a can of Pineapple Paradise" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-pinering.webp" alt="">Pineapple Paradise</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 341</span><span>57 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article class="xrev" style="--c:#B4252F">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-5.webp);background-position:45% 30%"></span>
+    <div><b>Claire M.</b><small>2 weeks ago · Denver, CO · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Strawberry Fizz</b></p>
+  <p class="xrev__txt">Real fruit, 5%, zero weird aftertaste. Strawberry Fizz is going in my picnic bag all summer. 🍓</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-5.webp" alt="Claire M. with a can of Strawberry Fizz" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-strawberry.webp" alt="">Strawberry Fizz</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 128</span><span>14 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article class="xrev" style="--c:#D0473A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-6.webp);background-position:50% 60%"></span>
+    <div><b>Sam & friends</b><small>2 weeks ago · Asheville, NC · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Watermelon Splash</b></p>
+  <p class="xrev__txt">Picnic essentials: blanket, baguette, a 12-pack of Berryvale. The cans are almost too pretty to open.</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-6.webp" alt="Sam & friends with a can of Watermelon Splash" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-melon.webp" alt="">Watermelon Splash</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 276</span><span>40 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article class="xrev" style="--c:#C9542C">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-9.webp);background-position:45% 30%"></span>
+    <div><b>Lena & Josh</b><small>3 weeks ago · San Diego, CA · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Pineapple Paradise</b></p>
+  <p class="xrev__txt">She’s team Strawberry, I’m team Pineapple. The bittersweet amaro finish is so good. Already ordered the crate.</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-9.webp" alt="Lena & Josh with a can of Pineapple Paradise" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-pinering.webp" alt="">Pineapple Paradise</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 198</span><span>26 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article class="xrev" style="--c:#D0473A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-8.webp);background-position:50% 22%"></span>
+    <div><b>Ryan P.</b><small>3 weeks ago · Chicago, IL · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Watermelon Splash</b></p>
+  <p class="xrev__txt">Took a can to a backyard dinner — three people asked where to buy it before dessert. 🍉✨</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-8.webp" alt="Ryan P. with a can of Watermelon Splash" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-melon.webp" alt="">Watermelon Splash</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 153</span><span>19 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article class="xrev" style="--c:#353A7A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-10.webp);background-position:50% 55%"></span>
+    <div><b>Ava & Ben</b><small>1 month ago · Nashville, TN · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Blueberry Kiss</b></p>
+  <p class="xrev__txt">Golden hour, garden table, Strawberry Fizz and Blueberry Kiss side by side. This is what the label promised. 🌿</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-10.webp" alt="Ava & Ben with a can of Blueberry Kiss" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-blueberries.webp" alt="">Blueberry Kiss</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 221</span><span>28 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article aria-hidden="true" class="xrev" style="--c:#D0473A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-1.webp);background-position:50% 30%"></span>
+    <div><b>Hannah R.</b><small>2 days ago · Portland, OR · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Watermelon Splash</b></p>
+  <p class="xrev__txt">Grabbed a Watermelon Splash at the Saturday market and honestly forgot every other drink exists. Tastes like actual watermelon, not candy. 🍉</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-1.webp" alt="Hannah R. with a can of Watermelon Splash" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-melon.webp" alt="">Watermelon Splash</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 214</span><span>31 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article aria-hidden="true" class="xrev" style="--c:#B4252F">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-2.webp);background-position:55% 25%"></span>
+    <div><b>Daniel K.</b><small>5 days ago · Austin, TX · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Strawberry Fizz</b></p>
+  <p class="xrev__txt">Strawberry Fizz with a basil leaf on the patio = my new Friday ritual. Light, crisp, not too sweet.</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-2.webp" alt="Daniel K. with a can of Strawberry Fizz" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-strawberry.webp" alt="">Strawberry Fizz</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 187</span><span>22 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article aria-hidden="true" class="xrev" style="--c:#353A7A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-3.webp);background-position:60% 22%"></span>
+    <div><b>Marco T.</b><small>1 week ago · Brooklyn, NY · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Blueberry Kiss</b></p>
+  <p class="xrev__txt">Blueberry Kiss is the grown-up one. Herbal, a little sharp, super refreshing over ice. Blu on the can is a whole mood. 💙</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-3.webp" alt="Marco T. with a can of Blueberry Kiss" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-blueberries.webp" alt="">Blueberry Kiss</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 162</span><span>18 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article aria-hidden="true" class="xrev" style="--c:#C9542C">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-7.webp);background-position:50% 30%"></span>
+    <div><b>The Okafor crew</b><small>1 week ago · Atlanta, GA · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Pineapple Paradise</b></p>
+  <p class="xrev__txt">Brought the Taste the Valley 4-Pack to a birthday — everyone picked a different flavour and then fought over the last Pineapple Paradise. 😂</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-7.webp" alt="The Okafor crew with a can of Pineapple Paradise" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-pinering.webp" alt="">Pineapple Paradise</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 341</span><span>57 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article aria-hidden="true" class="xrev" style="--c:#B4252F">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-5.webp);background-position:45% 30%"></span>
+    <div><b>Claire M.</b><small>2 weeks ago · Denver, CO · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Strawberry Fizz</b></p>
+  <p class="xrev__txt">Real fruit, 5%, zero weird aftertaste. Strawberry Fizz is going in my picnic bag all summer. 🍓</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-5.webp" alt="Claire M. with a can of Strawberry Fizz" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-strawberry.webp" alt="">Strawberry Fizz</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 128</span><span>14 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article aria-hidden="true" class="xrev" style="--c:#D0473A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-6.webp);background-position:50% 60%"></span>
+    <div><b>Sam & friends</b><small>2 weeks ago · Asheville, NC · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Watermelon Splash</b></p>
+  <p class="xrev__txt">Picnic essentials: blanket, baguette, a 12-pack of Berryvale. The cans are almost too pretty to open.</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-6.webp" alt="Sam & friends with a can of Watermelon Splash" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-melon.webp" alt="">Watermelon Splash</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 276</span><span>40 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article aria-hidden="true" class="xrev" style="--c:#C9542C">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-9.webp);background-position:45% 30%"></span>
+    <div><b>Lena & Josh</b><small>3 weeks ago · San Diego, CA · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Pineapple Paradise</b></p>
+  <p class="xrev__txt">She’s team Strawberry, I’m team Pineapple. The bittersweet amaro finish is so good. Already ordered the crate.</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-9.webp" alt="Lena & Josh with a can of Pineapple Paradise" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-pinering.webp" alt="">Pineapple Paradise</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 198</span><span>26 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article aria-hidden="true" class="xrev" style="--c:#D0473A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-8.webp);background-position:50% 22%"></span>
+    <div><b>Ryan P.</b><small>3 weeks ago · Chicago, IL · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Watermelon Splash</b></p>
+  <p class="xrev__txt">Took a can to a backyard dinner — three people asked where to buy it before dessert. 🍉✨</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-8.webp" alt="Ryan P. with a can of Watermelon Splash" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-melon.webp" alt="">Watermelon Splash</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 153</span><span>19 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article><article aria-hidden="true" class="xrev" style="--c:#353A7A">
+  <header class="xrev__head"><span class="xrev__av" style="background-image:url(assets/ugc/ugc-10.webp);background-position:50% 55%"></span>
+    <div><b>Ava & Ben</b><small>1 month ago · Nashville, TN · 🌐</small></div><span class="xrev__dots">•••</span></header>
+  <p class="xrev__stars" aria-label="5 out of 5"><span>★★★★★</span> recommends <b>Blueberry Kiss</b></p>
+  <p class="xrev__txt">Golden hour, garden table, Strawberry Fizz and Blueberry Kiss side by side. This is what the label promised. 🌿</p>
+  <figure class="xrev__img"><img src="assets/ugc/ugc-10.webp" alt="Ava & Ben with a can of Blueberry Kiss" loading="lazy"><span class="xrev__tag"><img src="assets/cv/fr-blueberries.webp" alt="">Blueberry Kiss</span></figure>
+  <footer class="xrev__foot"><span class="xrev__react"><i>👍</i><i>❤️</i><i>😋</i> 221</span><span>28 comments</span></footer>
+  <div class="xrev__acts"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+</article></div></div>
+    <p class="xreviews__hint">← Swipe or hover to pause →</p>
+  </div>
+</section>
+<section class="xfind">
+  <div class="xawning" aria-hidden="true"></div>
+  <div class="wrap xfind__grid">
+    <div class="xfind__copy">
+      <h2 class="display display--xl">Available at <span class="red">supermarkets &amp; convenience stores</span> nationwide.</h2>
+      <p class="lead">Discover more at <b>www.berryvale.com</b> ✦ Hotline <b>1900 8888</b> ✦ Try it today!</p>
+      <form class="newsletter" id="newsletter"><label for="email" class="sr">Email</label>
+        <input id="email" type="email" placeholder="your@email.com" required><button class="btn btn--red" type="submit">Join the valley <span class="arrow">→</span></button></form>
+      <p class="xnote">✦ Receive fresh news &amp; recipes from the valley!</p>
+      <p class="newsletter__ok" hidden>You’re on the list! Fresh news from the orchard, coming soon. 🍓</p>
+    </div>
+    <div class="xfind__cans"><img src="assets/cv/avail-cans.webp" alt="The four Berryvale cans with fresh fruit"></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <img src="assets/cv/foot-orn.webp" alt="" class="footer__orn footer__orn--l"><img src="assets/cv/foot-orn.webp" alt="" class="footer__orn footer__orn--r">
+  <div class="footer__inner wrap">
+    <img src="assets/logo.webp" alt="Berryvale" class="footer__logo">
+    <div class="footer__cols">
+      <div><h4>Explore</h4><a href="story.html">Our story</a><a href="products.html">Products &amp; flavours</a><a href="serve.html">How to serve</a><a href="faq.html">FAQ &amp; contact</a><a href="orders.html">My orders</a></div>
+      <div><h4>Contact</h4><a href="tel:19008888">Hotline 1900 8888</a><a href="https://www.berryvale.com">www.berryvale.com</a><a href="#">@berryvalecraft</a></div>
+      <div><h4>Produced &amp; canned by</h4><p>Berryvale Craft Cocktails<br>Berryvale Farm</p></div>
+    </div>
+  </div>
+  <div class="footer__big" aria-hidden="true"><span>★</span> Taste the Valley <span>★</span></div>
+  <div class="footer__legal wrap"><span>© 2026 Berryvale Craft Cocktails</span><span>18+ only · Please drink responsibly · Do not drink and drive</span></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="can3d.js?v=63"></script>
+<script src="main.js?v=63"></script>
+</body>
+</html>

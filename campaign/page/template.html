@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berryvale US launch plan</title>
+<meta name="claude:search" content="A US market launch campaign plan for a craft cocktail can brand, written in Vietnamese with English image and video generation prompts. Readers scroll through objectives, KPIs, a 12-week timeline, budget bars, channel plans, a content calendar and copyable prompt blocks. It looks like a vintage comic market stall: cream paper, a red-and-cream striped awning, forest green ink and Western display lettering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Bangers&family=Alfa+Slab+One&family=Oswald:wght@500;600&family=Archivo:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6EEDC,#14261a);--card:light-dark(#fffaf0,#1c3324);--ink:light-dark(#1E4A2D,#F6EEDC);--body:light-dark(#2a2a22,#e9e1cd);--red:light-dark(#D0412A,#ff7a5c);--gold:#F6CB46;--peach:#F3B79E;--line:light-dark(#d9cdb0,#2f4d39);--code:light-dark(#1E4A2D,#0d1a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--body);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+.awning{height:46px;background:repeating-linear-gradient(90deg,#D0412A 0 44px,#F6EEDC 44px 88px);position:relative}
+.awning::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 22px 0,#D0412A 14px,transparent 15px) 0 0/88px 14px repeat-x,radial-gradient(circle at 66px 0,#F6EEDC 14px,transparent 15px) 0 0/88px 14px repeat-x}
+.hero{position:relative;overflow:hidden;padding:56px max(5vw,16px) 40px;background:repeating-conic-gradient(from 0deg at 72% 60%,light-dark(#f2e3bf,#1a3021) 0 6deg,transparent 6deg 12deg),var(--bg)}
+.hero .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero img.logo{width:min(230px,55%);display:block;margin-bottom:12px}
+h1{font:400 clamp(36px,6vw,64px)/1.02 Rye,Georgia,serif;color:var(--ink);margin:0 0 6px;text-shadow:3px 3px 0 var(--red)}
+.script{font:600 clamp(24px,3vw,34px)/1.1 Caveat,cursive;color:var(--red);margin:0 0 18px}
+.lede{max-width:56ch;margin:0 0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.facts li{font:600 14px/1 Oswald,sans-serif;letter-spacing:.02em;color:var(--ink);border:2px dashed var(--ink);padding:9px 12px;background:var(--card)}
+.cans{display:flex;justify-content:center;align-items:flex-end;gap:2%;filter:drop-shadow(0 14px 10px rgba(0,0,0,.22))}
+.cans img{width:23%;transition:transform .3s}
+.cans img:nth-child(odd){transform:translateY(-14px) rotate(-3deg)}.cans img:nth-child(even){transform:rotate(3deg)}
+.burst{position:absolute;right:max(4vw,12px);top:70px;font:400 clamp(22px,3vw,34px)/1 Bangers,'Alfa Slab One',sans-serif;color:var(--ink);background:var(--gold);padding:12px 16px;transform:rotate(8deg);clip-path:polygon(0 18%,12% 0,30% 12%,50% 0,68% 12%,88% 0,100% 20%,92% 50%,100% 80%,86% 100%,66% 88%,48% 100%,30% 88%,12% 100%,0 80%,8% 50%)}
+.kpis{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px)}
+.kpis .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}
+.kpis b{display:block;font:400 clamp(28px,4vw,40px)/1 'Alfa Slab One',serif;color:var(--gold)}
+.kpis span{font:500 14px/1.3 Oswald,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--ink)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px max(5vw,16px);white-space:nowrap}
+nav a{flex:none;font:500 15px/1 Oswald,sans-serif;color:var(--ink);text-decoration:none;padding:12px 10px;border-radius:4px}
+nav a:hover,nav a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+main{max-width:1000px;margin:auto;padding:24px max(5vw,16px) 64px}
+main h2{font:400 clamp(26px,3.6vw,38px)/1.1 'Alfa Slab One',serif;color:var(--ink);margin:56px 0 16px;padding-top:12px;border-top:4px double var(--ink);text-shadow:2px 2px 0 light-dark(#F3B79E,#3a2a20)}
+main h3{font:600 21px/1.25 Oswald,sans-serif;color:var(--red);margin:32px 0 10px}
+main a{color:var(--red)}
+blockquote{margin:16px 0;padding:14px 18px;background:var(--card);border:2px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--peach)}
+blockquote p{margin:4px 0}
+.scroll,pre{overflow-x:auto}
+.tw{margin:16px 0;border:2px solid var(--ink);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font:600 14px/1.25 Oswald,sans-serif;text-align:left;background:var(--ink);color:var(--bg);padding:10px}
+td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:light-dark(#fbf3e2,#1f3828)}
+.pb{margin:16px 0 22px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--code)}
+.pb header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 6px 6px 14px;background:repeating-linear-gradient(90deg,#D0412A 0 22px,#b8361f 22px 44px);color:#F6EEDC;font:600 14px/1.2 Oswald,sans-serif}
+.pb header span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb button{flex:none;font:600 14px/1 Oswald,sans-serif;min-height:40px;min-width:86px;padding:0 14px;border:2px solid #F6EEDC;border-radius:4px;background:#1E4A2D;color:#F6EEDC;cursor:pointer}
+.pb button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+pre{margin:0;padding:16px;max-height:520px;color:#F6EEDC;font:13.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:light-dark(#efe3c6,#24402e);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+pre code{background:none;padding:0;font-size:inherit}
+.bars{margin:16px 0;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--red);border-radius:3px;box-shadow:3px 3px 0 var(--ink)}
+.bar b{font:600 15px/1 Oswald,sans-serif;color:var(--ink);text-align:right}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:28px 16px;font:500 15px/1.5 Oswald,sans-serif}
+#loading{font:600 18px Caveat,cursive;color:var(--ink)}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.burst{display:none}.bar{grid-template-columns:minmax(0,1fr) 5.5em}.bar i{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<header class="hero">
+  <div class="burst" aria-hidden="true">PSSHT!</div>
+  <div class="in">
+    <div>
+      <img class="logo" src="assets/logo.webp" alt="Berryvale — Premium craft cocktail">
+      <h1>Taste the Valley</h1>
+      <p class="script">A little sip of happiness</p>
+      <p class="lede">Kế hoạch đưa 4 vị cocktail lon BERRYVALE vào thị trường Mỹ: ra mắt trước tại California đúng mùa hè 2027 (3/5 – 25/7), ngân sách marketing 250.000 USD, lộ trình pháp lý nhập khẩu, kênh, lịch nội dung và thư viện prompt hình ảnh/video sẵn để copy.</p>
+      <ul class="facts"><li>330 ml · 11.2 fl oz · 5.0% ALC./VOL.</li><li>California trước</li><li>Chỉ 21+</li><li>Bản đề xuất 2.0 · 18/12/2026</li></ul>
+    </div>
+    <div class="cans">
+      <img src="assets/can-strawberry-front.webp" alt="Lon Strawberry Fizz">
+      <img src="assets/can-watermelon-front.webp" alt="Lon Watermelon Splash">
+      <img src="assets/can-blueberry-front.webp" alt="Lon Blueberry Kiss">
+      <img src="assets/can-pineapple-front.webp" alt="Lon Pineapple Paradise">
+    </div>
+  </div>
+</header>
+<section class="kpis" aria-label="Chỉ tiêu chính">
+  <div class="in">
+    <div><b>250K USD</b><span>ngân sách marketing 12 tuần</span></div>
+    <div><b>25M</b><span>impressions mục tiêu</span></div>
+    <div><b>310</b><span>cửa hàng + bar/nhà hàng tại CA</span></div>
+    <div><b>30K</b><span>mẫu thử hợp lệ (21+)</span></div>
+    <div><b>2/tuần</b><span>hộp 4-Pack mỗi cửa hàng</span></div>
+  </div>
+</section>
+<nav aria-label="Các phần"><div class="scroll" id="nav"></div></nav>
+<main id="doc"><p id="loading">Đang mở kế hoạch…</p></main>
+<footer>BERRYVALE · berryvale.com · @berryvalecraft<br>21+ · Please enjoy responsibly · Don&#39;t drink and drive</footer>
+<script type="text/markdown" id="md">__MD__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<script>
+{
+  const doc = document.getElementById('doc');
+  const src = document.getElementById('md').textContent;
+  doc.innerHTML = marked.parse(src, {mangle:false, headerIds:false});
+  // drop the markdown's own title block and TOC: the hero and nav replace them
+  const h1 = doc.querySelector('h1'); if (h1) { const n = h1.nextElementSibling; if (n && n.tagName === 'H3') n.remove(); h1.remove(); }
+  doc.querySelector('hr')?.remove();
+  for (const h of doc.querySelectorAll('h2')) if (/Mục lục/.test(h.textContent)) { const ul = h.nextElementSibling; if (ul?.tagName === 'OL') ul.remove(); const hr = h.nextElementSibling; if (hr?.tagName === 'HR') hr.remove(); h.remove(); }
+  doc.querySelectorAll('hr').forEach(x => x.remove());
+  // nav from h2
+  const short = ['Mục tiêu & KPI','Khách hàng & định vị','Big idea','Lộ trình & ngân sách','Kênh','Lịch nội dung','Prompt hình ảnh','Prompt video','Pháp lý Mỹ 21+','Đo lường','Rủi ro','Brand sheet'];
+  const nav = document.getElementById('nav');
+  doc.querySelectorAll('h2').forEach((h, i) => { h.id = 'p' + (i + 1); const a = document.createElement('a'); a.href = '#' + h.id; a.textContent = short[i] || h.textContent; nav.appendChild(a); });
+  // tables in scroll wrappers
+  doc.querySelectorAll('table').forEach(t => { const w = document.createElement('div'); w.className = 'tw scroll'; t.before(w); w.appendChild(t); });
+  // prompt blocks with copy
+  doc.querySelectorAll('pre').forEach(p => {
+    const text = p.textContent; const first = text.split('\n')[0].trim();
+    const box = document.createElement('div'); box.className = 'pb';
+    const hd = document.createElement('header'); const s = document.createElement('span'); s.textContent = first.length > 90 ? first.slice(0, 88) + '…' : first;
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Copy';
+    b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(text); b.textContent = 'Đã copy'; } catch { const r = document.createRange(); r.selectNodeContents(p); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Đã chọn — ⌘C'; } setTimeout(() => b.textContent = 'Copy', 1800); });
+    hd.append(s, b); p.before(box); box.append(hd, p);
+  });
+  // budget bars after the budget table
+  const budget = [...doc.querySelectorAll('h3')].find(h => /Phân bổ ngân sách/.test(h.textContent));
+  if (budget) {
+    const rows = [['Paid social & digital',26,'65.000'],['Creator',18,'45.000'],['Sampling & pop-up',18,'45.000'],['Retail activation',14,'35.000'],['Sản xuất nội dung',10,'25.000'],['OOH',7,'17.500'],['PR & trade',5,'12.500'],['Dự phòng',2,'5.000']];
+    const bars = document.createElement('div'); bars.className = 'bars';
+    bars.innerHTML = rows.map(r => `<div class="bar"><span>${r[0]} · ${r[1]}%</span><i style="width:${r[1] / 26 * 100}%"></i><b>${r[2]} USD</b></div>`).join('');
+    budget.after(bars);
+  }
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+</script>
+</body>
+</html>

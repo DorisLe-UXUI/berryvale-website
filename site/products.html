@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products & Flavours — Berryvale</title>
+<meta name="description" content="The Berryvale range: four 330ml craft cocktail cans, 5% alc. vol. Artwork, 360° view and full label for every flavour.">
+<meta name="theme-color" content="#F6EEDC">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700&family=Bangers&family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,0..100,0..1&family=Oswald:wght@500;600;700&family=Rye&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/cv/curtain.webp">
+<link rel="stylesheet" href="styles.css?v=63">
+<link rel="stylesheet" href="v2.css?v=63">
+<script>document.documentElement.classList.add(sessionStorage.getItem('bv-age')==='yes'?'curtain-in':'first-visit');</script>
+</head>
+<body data-page="products">
+<div class="agegate hide" id="agegate" role="dialog" aria-modal="true" aria-labelledby="ag-title">
+  <img class="agegate__bg" src="assets/cv/age-bg.webp" alt="">
+  <div class="ticket ticket--img">
+    <img class="ticket__art" src="assets/cv/age-card.webp" alt="Berryvale — Admit one to the valley">
+    <h2 id="ag-title" class="sr">Are you 18 or older?</h2>
+    <button class="ticket__hit ticket__hit--yes" data-age="yes" aria-label="Yes, pour me one!"></button>
+    <button class="ticket__hit ticket__hit--no" data-age="no" aria-label="Not yet"></button>
+  </div>
+  <p class="ticket__no" hidden>Come back when you’re 18 — the valley will wait for you. 🍓</p>
+</div>
+<div class="loader" id="loader" aria-hidden="true"><img class="loader__img" src="assets/cv/loader-bg.webp" alt=""></div>
+<div class="curtain" aria-hidden="true"><img src="assets/cv/curtain.webp" alt=""></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="fizzmeter" aria-hidden="true"><div class="fizzmeter__liquid"></div></div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__logo"><img src="assets/logo.webp" alt="Berryvale home"></a>
+  <nav class="nav__links" aria-label="Main"><a href="story.html">Our Story</a><a href="products.html" class="active">Products</a><a href="serve.html">How to Serve</a><a href="faq.html">FAQ</a></nav>
+  <div class="nav__right">
+    <a href="products.html#shop" class="nav__shop">Shop</a>
+    <button class="btn btn--sm btn--red cartbtn" id="cartbtn" aria-label="Open basket"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9zm5 0l4-6 4 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Basket <span class="cartcount" id="cartcount">0</span></button>
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobilemenu" id="mobilemenu"><a href="index.html">Home</a><a href="story.html">Our Story</a><a href="products.html">Products</a><a href="serve.html">How to Serve</a><a href="faq.html">FAQ</a><a href="orders.html">My orders</a></div>
+<aside class="cart" id="cart" aria-hidden="true">
+  <div class="cart__scrim" data-close></div>
+  <div class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <header class="cart__head"><h3 id="cart-title">Your basket</h3><button class="cart__x" data-close aria-label="Close basket">×</button></header>
+    <div class="cart__ship"><span id="shipmsg">Free delivery on orders over $30</span><i><b id="shipbar"></b></i></div>
+    <ul class="cart__items" id="cartitems"></ul>
+    <div class="cart__empty" id="cartempty"><img src="assets/char-pineapple.webp" alt=""><p>Your basket is empty — the valley is waiting!</p><a class="btn btn--red btn--sm" href="products.html#shop">Shop the range</a></div>
+    <footer class="cart__foot" id="cartfoot">
+      <div class="crow"><span>Subtotal</span><b id="csub">$0.00</b></div>
+      <div class="crow"><span>Delivery</span><b id="cship">$0.00</b></div>
+      <div class="crow crow--total"><span>Total</span><b id="ctotal">$0.00</b></div>
+      <button class="btn btn--red cart__go" id="checkoutbtn">Checkout <span class="arrow">→</span></button>
+      <p class="cart__note">18+ only · ID may be checked on delivery</p>
+    </footer>
+  </div>
+</aside>
+<div class="checkout" id="checkout" aria-hidden="true">
+  <div class="checkout__scrim" data-close></div>
+  <div class="checkout__box" role="dialog" aria-modal="true" aria-labelledby="co-title">
+    <button class="cart__x checkout__x" data-close aria-label="Close checkout">×</button>
+    <form class="checkout__form" id="coform">
+      <span class="kicker" style="color:var(--red)">Step 1 of 1</span>
+      <h3 id="co-title" class="display display--md">Checkout</h3>
+      <div class="cogrid">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9 +]{9,14}"></label>
+        <label class="full">Email<input name="email" type="email" autocomplete="email" required></label>
+        <label class="full">Delivery address<input name="address" autocomplete="street-address" required></label>
+        <label>City / State / ZIP<input name="city" autocomplete="address-level2" required></label>
+        <label>Delivery time<select name="slot"><option>Anytime</option><option>Morning (8am–12pm)</option><option>Afternoon (1–5pm)</option><option>Evening (6–9pm)</option></select></label>
+        <label class="full">Note for the courier<textarea name="note" rows="2"></textarea></label>
+      </div>
+      <fieldset class="paym"><legend>Payment</legend>
+        <label class="payopt"><input type="radio" name="pay" value="Cash on delivery" checked><span><b>Cash on delivery</b><small>Pay the courier when your Berryvale arrives</small></span></label>
+        <label class="payopt"><input type="radio" name="pay" value="Bank transfer"><span><b>Bank transfer</b><small>We’ll send transfer details with your order email</small></span></label>
+      </fieldset>
+      <label class="agecheck"><input type="checkbox" required> I confirm I am 18 or older and will drink responsibly.</label>
+      <button class="btn btn--red co-submit" type="submit"><span class="co-label">Place order · <span data-total>$0.00</span></span><span class="co-wait">Sending your order<i></i></span></button>
+    </form>
+    <div class="bill" id="bill">
+      <div class="bill__paper">
+        <img src="assets/logo.webp" alt="Berryvale" class="bill__logo">
+        <div class="bill__meta"><span id="billno">Order summary</span><span id="billdate"></span></div>
+        <ul class="bill__items" id="billitems"></ul>
+        <div class="bill__row"><span>Subtotal</span><b id="bsub"></b></div>
+        <div class="bill__row"><span>Delivery</span><b id="bship"></b></div>
+        <div class="bill__row"><span>Sales tax (incl.)</span><b id="bvat"></b></div>
+        <div class="bill__row bill__row--total"><span>Total</span><b id="btotal"></b></div>
+        <div class="bill__thanks" id="billthanks">Taste the valley!</div>
+      </div>
+    </div>
+    <div class="done" id="codone" hidden>
+      <div class="sfxbox done__burst"><div class="burst " data-points="16"></div><span class="sfx">CHEERS!</span></div>
+      <h3 class="display display--md">Order received!</h3>
+      <p id="donemsg"></p>
+      <div class="done__btns"><a class="btn btn--red" href="orders.html">Track my orders</a><button class="btn" data-close>Keep shopping</button></div>
+    </div>
+  </div>
+</div>
+<main>
+
+<section class="xhero xhero--products" data-rays="peach">
+  <div class="xhero__rays"></div><div class="xhero__dots"></div>
+  <div class="xawning" aria-hidden="true"></div><div class="xbunting" aria-hidden="true"><div class="xbunting__lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="xbunting__flags"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+  <div class="xhero__l" aria-hidden="true"></div><div class="xhero__r" aria-hidden="true"><div class="pfan"><a href="#p-strawberry" class="pfan__card pfan__card--0" style="--c:#B4252F"><img src="assets/cv/lc-strawberry.webp" alt="Strawberry Fizz"><span class="pfan__price">$4.99</span></a><a href="#p-watermelon" class="pfan__card pfan__card--1" style="--c:#D0473A"><img src="assets/cv/lc-watermelon.webp" alt="Watermelon Splash"><span class="pfan__price">$4.99</span></a><a href="#p-blueberry" class="pfan__card pfan__card--2" style="--c:#353A7A"><img src="assets/cv/lc-blueberry.webp" alt="Blueberry Kiss"><span class="pfan__price">$4.99</span></a><a href="#p-pineapple" class="pfan__card pfan__card--3" style="--c:#C9542C"><img src="assets/cv/lc-pineapple.webp" alt="Pineapple Paradise"><span class="pfan__price">$4.99</span></a></div></div>
+  <div class="xhero__copy">
+    <span class="xtag "><i></i>Products &amp; flavours</span>
+    <h1 class="rye">The<br><span class="red">range.</span></h1>
+    <p class="xhero__lead">Four slim 330 ml cans of sparkling countryside aperitivo. 5% alc. vol., 100% natural fruit, zero artificial anything.</p>
+    <div class="xhero__facts"><span>330 ml</span><span>5.0% alc./vol.</span><span>100% natural fruit</span><span>0 artificial</span></div><div class="xhero__ctas"><a href="#shop" class="btn btn--red btn--lg">Shop the 4-pack · $17.99 <span class="arrow">→</span></a><a href="#p-strawberry" class="btn btn--lg">Explore flavours</a></div>
+  </div>
+  <img src="assets/cv/fr-star.webp" alt="" class="twinkle" style="left:32%;top:40%"><img src="assets/cv/fr-star.webp" alt="" class="twinkle" style="right:30%;top:34%;animation-delay:-1.2s">
+</section>
+<nav class="xjump" aria-label="Jump to a flavour"><div class="xjump__in"><a href="#p-strawberry" style="--c:#B4252F"><img src="assets/cv/fr-strawberry.webp" alt="">Strawberry Fizz</a><a href="#p-watermelon" style="--c:#D0473A"><img src="assets/cv/fr-melon.webp" alt="">Watermelon Splash</a><a href="#p-blueberry" style="--c:#353A7A"><img src="assets/cv/fr-blueberries.webp" alt="">Blueberry Kiss</a><a href="#p-pineapple" style="--c:#C9542C"><img src="assets/cv/fr-pinering.webp" alt="">Pineapple Paradise</a><a href="#shop" class="xjump__packs">Packs &amp; crates</a></div></nav>
+
+<section class="xrange"><div class="wrap">
+  <p class="xrange__hint">For every can: <b>✦ Artwork</b> · <b>↻ 360° 3D</b> (drag to spin) · <b>▤ Label</b> (front, story &amp; back)</p>
+  <article class="xpd xpd2" id="p-strawberry" data-theme="strawberry" style="--c:#B4252F;--bgc:#F2C9B4">
+  <div class="xpd2__left">
+    <div class="xpd__viewer" data-viewer data-k="strawberry">
+    <div class="xpd__modes" role="tablist">
+      <button class="xpd__mode is-on" data-mode="art"><span>✦</span>Artwork</button>
+      <button class="xpd__mode" data-mode="spin"><span>↻</span>360° 3D</button>
+      <button class="xpd__mode" data-mode="label"><span>▤</span>Label</button>
+    </div>
+    <div class="xpd__stage">
+      <span class="xpd__no">No. 01</span>
+      <span class="xpd2__badge">Best<br>seller</span><button class="xpd2__arr xpd2__arr--l" data-step="-1" aria-label="Previous view">‹</button><button class="xpd2__arr xpd2__arr--r" data-step="1" aria-label="Next view">›</button>
+      <div class="xpd__pane xpd__pane--art is-on"><img src="assets/cv/art-strawberry.webp" alt="Strawberry Fizz can bursting with strawberry and garden herbs" loading="eager"></div>
+      <div class="xpd__pane xpd__pane--spin" data-seqspin data-k="strawberry">
+        <img class="xpd__ring" src="assets/cv/ring2-strawberry.webp" alt="">
+        <canvas class="seqcan" width="460" height="1020" aria-label="Strawberry Fizz can rotating 360 degrees — drag to turn"></canvas>
+        <span class="xpd__hint">↻ drag to spin</span>
+      </div>
+      <div class="xpd__pane xpd__pane--label">
+        <div class="xpd__halo" style="--c:#F2C9B4"></div>
+        <img class="xpd__can" src="assets/can-strawberry-front.webp" alt="Strawberry Fizz can — front label" data-k="strawberry">
+        <div class="xpd__views"><button class="chip is-on" data-view="front">Front</button><button class="chip" data-view="story">Story</button><button class="chip" data-view="back">Back</button></div>
+      </div>
+    </div>
+  </div>
+    <div class="xthumbs"><button class="xthumb is-on" data-go="art"><img src="assets/cv/art-strawberry.webp" alt="Artwork"></button><button class="xthumb" data-go="spin"><img src="assets/can-strawberry-front.webp" alt="360°"><span>360°</span></button><button class="xthumb" data-go="label" data-v="front"><img src="assets/can-strawberry-front.webp" alt="Front label"><span>Front</span></button><button class="xthumb" data-go="label" data-v="story"><img src="assets/can-strawberry-story.webp" alt="Story label"><span>Story</span></button><button class="xthumb" data-go="label" data-v="back"><img src="assets/can-strawberry-back.webp" alt="Back label"><span>Back</span></button></div>
+    <div class="xwhy"><img class="xwhy__char" src="assets/char-strawberry.webp" alt="Rosie"><div class="xwhy__box"><h3>Why you’ll <span>love it</span></h3><ul><li><img src="assets/cv/fr-strawberry.webp" alt=""><b>Real strawberry taste</b></li><li><img src="assets/cv/fr-leaf.webp" alt=""><b>Basil &amp; mint</b></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="27" r="7"/><circle cx="26" cy="14" r="5"/><circle cx="29" cy="30" r="3.5"/><circle cx="15" cy="9" r="2.5"/></svg><b>Lightly sparkling</b></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h10l-1 10a4 4 0 0 1-8 0zM13 20v12M9 33h8M22 6h10l-1 10a4 4 0 0 1-8 0zM27 20v12M23 33h8"/></svg><b>Made for sharing</b></li></ul></div></div>
+  </div>
+  <div class="xpd2__right">
+  <div class="xpd__info">
+    <img class="xpd2__deco" src="assets/cv/fr-strawberry.webp" alt="">
+    <span class="tapelabel">Flavour No. 01 · Wild Berry Apéritif</span>
+    <h2 class="ftitle">Strawberry <span>Fizz</span></h2>
+    <p class="xpd__desc">Sweet sun-ripened strawberries meet garden-fresh basil and cool mint — a crisp, sparkling 5% countryside aperitivo made to be served chilled.</p>
+    <div class="xpd__char"><img src="assets/char-strawberry.webp" alt="Rosie"><div><b>Rosie · <i>The Market Daydreamer</i></b><q>Berry picking? I’d rather be berry sipping.</q></div><span class="xpd2__stars" aria-label="Rated 5 out of 5">★★★★★<small>Fan favourite</small></span></div>
+    <div class="notes"><span class="note">Sun-ripened strawberry</span><span class="note">Fresh basil &amp; mint</span><span class="note note--hot">5% ABV · serve chilled</span></div>
+    <div class="xspecs"><div><b>330</b><span>ml</span></div><div><b>5.0%</b><span>alc./vol.</span></div><div><b><img src="assets/cv/fr-strawberry.webp" alt=""></b><span>real fruit</span></div><div><b>0</b><span>artificial</span></div></div>
+    <dl class="xpd__meta xpd2__meta"><div><dt><i>🍴</i>Tastes like</dt><dd>Market stalls in June</dd></div><div><dt><i>🧺</i>Pair with</dt><dd>Burrata, salty crisps</dd></div><div><dt><i>🥂</i>Serve in</dt><dd>Tall glass, lots of ice</dd></div></dl>
+    <p class="ingr"><b>Ingredients:</b> Sparkling water, craft spirit, natural strawberry juice, botanical herb extracts (basil, rosemary, mint), natural flavours.</p>
+    <div class="xpd__buy">
+      <span class="price">$4.99 <small>/ can</small></span>
+      <div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="48" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div>
+      <button class="btn btn--red addcart" data-id="strawberry" data-name="Strawberry Fizz" data-price="4.99" data-img="assets/can-strawberry-front.webp">Add to basket +</button>
+      <button class="xheart" type="button" aria-pressed="false" aria-label="Save Strawberry Fizz to favourites">♥</button>
+    </div>
+  </div>
+  <div class="xalso"><h3 class="xalso__h">You may also <span>like</span></h3><div class="xalso__row"><a href="#p-watermelon" class="xalso__card" style="--c:#D0473A"><img src="assets/can-watermelon-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-melon.webp" alt=""><span><b>Watermelon Splash</b><em>$4.99</em></span><i>→</i></a><a href="#p-blueberry" class="xalso__card" style="--c:#353A7A"><img src="assets/can-blueberry-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-blueberries.webp" alt=""><span><b>Blueberry Kiss</b><em>$4.99</em></span><i>→</i></a><a href="#p-pineapple" class="xalso__card" style="--c:#C9542C"><img src="assets/can-pineapple-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-pinering.webp" alt=""><span><b>Pineapple Paradise</b><em>$4.99</em></span><i>→</i></a></div></div>
+  </div>
+</article><article class="xpd xpd2 xpd--rev" id="p-watermelon" data-theme="watermelon" style="--c:#D0473A;--bgc:#F4B7A6">
+  <div class="xpd2__left">
+    <div class="xpd__viewer" data-viewer data-k="watermelon">
+    <div class="xpd__modes" role="tablist">
+      <button class="xpd__mode is-on" data-mode="art"><span>✦</span>Artwork</button>
+      <button class="xpd__mode" data-mode="spin"><span>↻</span>360° 3D</button>
+      <button class="xpd__mode" data-mode="label"><span>▤</span>Label</button>
+    </div>
+    <div class="xpd__stage">
+      <span class="xpd__no">No. 02</span>
+      <span class="xpd2__badge">Summer<br>pick</span><button class="xpd2__arr xpd2__arr--l" data-step="-1" aria-label="Previous view">‹</button><button class="xpd2__arr xpd2__arr--r" data-step="1" aria-label="Next view">›</button>
+      <div class="xpd__pane xpd__pane--art is-on"><img src="assets/cv/art-watermelon.webp" alt="Watermelon Splash can bursting with watermelon and garden herbs" loading="lazy"></div>
+      <div class="xpd__pane xpd__pane--spin" data-seqspin data-k="watermelon">
+        <img class="xpd__ring" src="assets/cv/ring2-watermelon.webp" alt="">
+        <canvas class="seqcan" width="460" height="1020" aria-label="Watermelon Splash can rotating 360 degrees — drag to turn"></canvas>
+        <span class="xpd__hint">↻ drag to spin</span>
+      </div>
+      <div class="xpd__pane xpd__pane--label">
+        <div class="xpd__halo" style="--c:#F4B7A6"></div>
+        <img class="xpd__can" src="assets/can-watermelon-front.webp" alt="Watermelon Splash can — front label" data-k="watermelon">
+        <div class="xpd__views"><button class="chip is-on" data-view="front">Front</button><button class="chip" data-view="story">Story</button><button class="chip" data-view="back">Back</button></div>
+      </div>
+    </div>
+  </div>
+    <div class="xthumbs"><button class="xthumb is-on" data-go="art"><img src="assets/cv/art-watermelon.webp" alt="Artwork"></button><button class="xthumb" data-go="spin"><img src="assets/can-watermelon-front.webp" alt="360°"><span>360°</span></button><button class="xthumb" data-go="label" data-v="front"><img src="assets/can-watermelon-front.webp" alt="Front label"><span>Front</span></button><button class="xthumb" data-go="label" data-v="story"><img src="assets/can-watermelon-story.webp" alt="Story label"><span>Story</span></button><button class="xthumb" data-go="label" data-v="back"><img src="assets/can-watermelon-back.webp" alt="Back label"><span>Back</span></button></div>
+    <div class="xwhy"><img class="xwhy__char" src="assets/char-watermelon.webp" alt="Mel"><div class="xwhy__box"><h3>Why you’ll <span>love it</span></h3><ul><li><img src="assets/cv/fr-melon.webp" alt=""><b>Real watermelon taste</b></li><li><img src="assets/cv/fr-leaf.webp" alt=""><b>Basil &amp; mint</b></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="27" r="7"/><circle cx="26" cy="14" r="5"/><circle cx="29" cy="30" r="3.5"/><circle cx="15" cy="9" r="2.5"/></svg><b>Lightly sparkling</b></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h10l-1 10a4 4 0 0 1-8 0zM13 20v12M9 33h8M22 6h10l-1 10a4 4 0 0 1-8 0zM27 20v12M23 33h8"/></svg><b>Made for sharing</b></li></ul></div></div>
+  </div>
+  <div class="xpd2__right">
+  <div class="xpd__info">
+    <img class="xpd2__deco" src="assets/cv/fr-melon.webp" alt="">
+    <span class="tapelabel">Flavour No. 02 · Melon &amp; Herbal Spritz</span>
+    <h2 class="ftitle">Watermelon <span>Splash</span></h2>
+    <p class="xpd__desc">Juicy sun-ripened watermelon, garden-fresh basil and mint, and a whisper of crisp botanical herbs. A refreshing, crushable spritz for long, lazy afternoons.</p>
+    <div class="xpd__char"><img src="assets/char-watermelon.webp" alt="Mel"><div><b>Mel · <i>The Picnic Captain</i></b><q>One more slice of summer, coming right up!</q></div><span class="xpd2__stars" aria-label="Rated 5 out of 5">★★★★★<small>Fan favourite</small></span></div>
+    <div class="notes"><span class="note">Juicy watermelon</span><span class="note">Basil · mint · herbs</span><span class="note note--hot">5% ABV · serve chilled</span></div>
+    <div class="xspecs"><div><b>330</b><span>ml</span></div><div><b>5.0%</b><span>alc./vol.</span></div><div><b><img src="assets/cv/fr-melon.webp" alt=""></b><span>real fruit</span></div><div><b>0</b><span>artificial</span></div></div>
+    <dl class="xpd__meta xpd2__meta"><div><dt><i>🍴</i>Tastes like</dt><dd>A picnic that ran late</dd></div><div><dt><i>🧺</i>Pair with</dt><dd>Feta salad, grilled prawns</dd></div><div><dt><i>🥂</i>Serve in</dt><dd>Copper mug, crushed ice</dd></div></dl>
+    <p class="ingr"><b>Ingredients:</b> Sparkling water, craft spirit, natural watermelon juice, botanical herb extracts (basil, mint), natural flavours.</p>
+    <div class="xpd__buy">
+      <span class="price">$4.99 <small>/ can</small></span>
+      <div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="48" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div>
+      <button class="btn btn--red addcart" data-id="watermelon" data-name="Watermelon Splash" data-price="4.99" data-img="assets/can-watermelon-front.webp">Add to basket +</button>
+      <button class="xheart" type="button" aria-pressed="false" aria-label="Save Watermelon Splash to favourites">♥</button>
+    </div>
+  </div>
+  <div class="xalso"><h3 class="xalso__h">You may also <span>like</span></h3><div class="xalso__row"><a href="#p-strawberry" class="xalso__card" style="--c:#B4252F"><img src="assets/can-strawberry-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-strawberry.webp" alt=""><span><b>Strawberry Fizz</b><em>$4.99</em></span><i>→</i></a><a href="#p-blueberry" class="xalso__card" style="--c:#353A7A"><img src="assets/can-blueberry-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-blueberries.webp" alt=""><span><b>Blueberry Kiss</b><em>$4.99</em></span><i>→</i></a><a href="#p-pineapple" class="xalso__card" style="--c:#C9542C"><img src="assets/can-pineapple-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-pinering.webp" alt=""><span><b>Pineapple Paradise</b><em>$4.99</em></span><i>→</i></a></div></div>
+  </div>
+</article><article class="xpd xpd2" id="p-blueberry" data-theme="blueberry" style="--c:#353A7A;--bgc:#C9D6EE">
+  <div class="xpd2__left">
+    <div class="xpd__viewer" data-viewer data-k="blueberry">
+    <div class="xpd__modes" role="tablist">
+      <button class="xpd__mode is-on" data-mode="art"><span>✦</span>Artwork</button>
+      <button class="xpd__mode" data-mode="spin"><span>↻</span>360° 3D</button>
+      <button class="xpd__mode" data-mode="label"><span>▤</span>Label</button>
+    </div>
+    <div class="xpd__stage">
+      <span class="xpd__no">No. 03</span>
+      <span class="xpd2__badge">Staff<br>pick</span><button class="xpd2__arr xpd2__arr--l" data-step="-1" aria-label="Previous view">‹</button><button class="xpd2__arr xpd2__arr--r" data-step="1" aria-label="Next view">›</button>
+      <div class="xpd__pane xpd__pane--art is-on"><img src="assets/cv/art-blueberry.webp" alt="Blueberry Kiss can bursting with blueberry and garden herbs" loading="lazy"></div>
+      <div class="xpd__pane xpd__pane--spin" data-seqspin data-k="blueberry">
+        <img class="xpd__ring" src="assets/cv/ring2-blueberry.webp" alt="">
+        <canvas class="seqcan" width="460" height="1020" aria-label="Blueberry Kiss can rotating 360 degrees — drag to turn"></canvas>
+        <span class="xpd__hint">↻ drag to spin</span>
+      </div>
+      <div class="xpd__pane xpd__pane--label">
+        <div class="xpd__halo" style="--c:#C9D6EE"></div>
+        <img class="xpd__can" src="assets/can-blueberry-front.webp" alt="Blueberry Kiss can — front label" data-k="blueberry">
+        <div class="xpd__views"><button class="chip is-on" data-view="front">Front</button><button class="chip" data-view="story">Story</button><button class="chip" data-view="back">Back</button></div>
+      </div>
+    </div>
+  </div>
+    <div class="xthumbs"><button class="xthumb is-on" data-go="art"><img src="assets/cv/art-blueberry.webp" alt="Artwork"></button><button class="xthumb" data-go="spin"><img src="assets/can-blueberry-front.webp" alt="360°"><span>360°</span></button><button class="xthumb" data-go="label" data-v="front"><img src="assets/can-blueberry-front.webp" alt="Front label"><span>Front</span></button><button class="xthumb" data-go="label" data-v="story"><img src="assets/can-blueberry-story.webp" alt="Story label"><span>Story</span></button><button class="xthumb" data-go="label" data-v="back"><img src="assets/can-blueberry-back.webp" alt="Back label"><span>Back</span></button></div>
+    <div class="xwhy"><img class="xwhy__char" src="assets/char-blueberry.webp" alt="Blu"><div class="xwhy__box"><h3>Why you’ll <span>love it</span></h3><ul><li><img src="assets/cv/fr-blueberries.webp" alt=""><b>Real blueberry taste</b></li><li><img src="assets/cv/fr-leaf.webp" alt=""><b>Mint &amp; rosemary</b></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="27" r="7"/><circle cx="26" cy="14" r="5"/><circle cx="29" cy="30" r="3.5"/><circle cx="15" cy="9" r="2.5"/></svg><b>Lightly sparkling</b></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h10l-1 10a4 4 0 0 1-8 0zM13 20v12M9 33h8M22 6h10l-1 10a4 4 0 0 1-8 0zM27 20v12M23 33h8"/></svg><b>Made for sharing</b></li></ul></div></div>
+  </div>
+  <div class="xpd2__right">
+  <div class="xpd__info">
+    <img class="xpd2__deco" src="assets/cv/fr-blueberries.webp" alt="">
+    <span class="tapelabel">Flavour No. 03 · Blueberry Botanical</span>
+    <h2 class="ftitle">Blueberry <span>Kiss</span></h2>
+    <p class="xpd__desc">Plump wild blueberries meet garden-fresh mint and crisp botanical herbs — an unhurried, slightly sharp and perfectly balanced 5% aperitivo, served cold.</p>
+    <div class="xpd__char"><img src="assets/char-blueberry.webp" alt="Blu"><div><b>Blu · <i>The Botanical Café Regular</i></b><q>Slightly sharp. Perfectly balanced. Like me.</q></div><span class="xpd2__stars" aria-label="Rated 5 out of 5">★★★★★<small>Fan favourite</small></span></div>
+    <div class="notes"><span class="note">Wild blueberry</span><span class="note">Fresh mint &amp; herbs</span><span class="note note--hot">5% ABV · serve chilled</span></div>
+    <div class="xspecs"><div><b>330</b><span>ml</span></div><div><b>5.0%</b><span>alc./vol.</span></div><div><b><img src="assets/cv/fr-blueberries.webp" alt=""></b><span>real fruit</span></div><div><b>0</b><span>artificial</span></div></div>
+    <dl class="xpd__meta xpd2__meta"><div><dt><i>🍴</i>Tastes like</dt><dd>A quiet botanical café</dd></div><div><dt><i>🧺</i>Pair with</dt><dd>Goat cheese, dark chocolate</dd></div><div><dt><i>🥂</i>Serve in</dt><dd>Wine glass, a splash of tonic</dd></div></dl>
+    <p class="ingr"><b>Ingredients:</b> Sparkling water, craft spirit, natural blueberry juice, botanical herb extracts (mint, rosemary), natural flavours, citric acid.</p>
+    <div class="xpd__buy">
+      <span class="price">$4.99 <small>/ can</small></span>
+      <div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="48" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div>
+      <button class="btn btn--red addcart" data-id="blueberry" data-name="Blueberry Kiss" data-price="4.99" data-img="assets/can-blueberry-front.webp">Add to basket +</button>
+      <button class="xheart" type="button" aria-pressed="false" aria-label="Save Blueberry Kiss to favourites">♥</button>
+    </div>
+  </div>
+  <div class="xalso"><h3 class="xalso__h">You may also <span>like</span></h3><div class="xalso__row"><a href="#p-strawberry" class="xalso__card" style="--c:#B4252F"><img src="assets/can-strawberry-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-strawberry.webp" alt=""><span><b>Strawberry Fizz</b><em>$4.99</em></span><i>→</i></a><a href="#p-watermelon" class="xalso__card" style="--c:#D0473A"><img src="assets/can-watermelon-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-melon.webp" alt=""><span><b>Watermelon Splash</b><em>$4.99</em></span><i>→</i></a><a href="#p-pineapple" class="xalso__card" style="--c:#C9542C"><img src="assets/can-pineapple-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-pinering.webp" alt=""><span><b>Pineapple Paradise</b><em>$4.99</em></span><i>→</i></a></div></div>
+  </div>
+</article><article class="xpd xpd2 xpd--rev" id="p-pineapple" data-theme="pineapple" style="--c:#C9542C;--bgc:#F3D98A">
+  <div class="xpd2__left">
+    <div class="xpd__viewer" data-viewer data-k="pineapple">
+    <div class="xpd__modes" role="tablist">
+      <button class="xpd__mode is-on" data-mode="art"><span>✦</span>Artwork</button>
+      <button class="xpd__mode" data-mode="spin"><span>↻</span>360° 3D</button>
+      <button class="xpd__mode" data-mode="label"><span>▤</span>Label</button>
+    </div>
+    <div class="xpd__stage">
+      <span class="xpd__no">No. 04</span>
+      <span class="xpd2__badge">Bold<br>pick</span><button class="xpd2__arr xpd2__arr--l" data-step="-1" aria-label="Previous view">‹</button><button class="xpd2__arr xpd2__arr--r" data-step="1" aria-label="Next view">›</button>
+      <div class="xpd__pane xpd__pane--art is-on"><img src="assets/cv/art-pineapple.webp" alt="Pineapple Paradise can bursting with pineapple and garden herbs" loading="lazy"></div>
+      <div class="xpd__pane xpd__pane--spin" data-seqspin data-k="pineapple">
+        <img class="xpd__ring" src="assets/cv/ring2-pineapple.webp" alt="">
+        <canvas class="seqcan" width="460" height="1020" aria-label="Pineapple Paradise can rotating 360 degrees — drag to turn"></canvas>
+        <span class="xpd__hint">↻ drag to spin</span>
+      </div>
+      <div class="xpd__pane xpd__pane--label">
+        <div class="xpd__halo" style="--c:#F3D98A"></div>
+        <img class="xpd__can" src="assets/can-pineapple-front.webp" alt="Pineapple Paradise can — front label" data-k="pineapple">
+        <div class="xpd__views"><button class="chip is-on" data-view="front">Front</button><button class="chip" data-view="story">Story</button><button class="chip" data-view="back">Back</button></div>
+      </div>
+    </div>
+  </div>
+    <div class="xthumbs"><button class="xthumb is-on" data-go="art"><img src="assets/cv/art-pineapple.webp" alt="Artwork"></button><button class="xthumb" data-go="spin"><img src="assets/can-pineapple-front.webp" alt="360°"><span>360°</span></button><button class="xthumb" data-go="label" data-v="front"><img src="assets/can-pineapple-front.webp" alt="Front label"><span>Front</span></button><button class="xthumb" data-go="label" data-v="story"><img src="assets/can-pineapple-story.webp" alt="Story label"><span>Story</span></button><button class="xthumb" data-go="label" data-v="back"><img src="assets/can-pineapple-back.webp" alt="Back label"><span>Back</span></button></div>
+    <div class="xwhy"><img class="xwhy__char" src="assets/char-pineapple.webp" alt="Pina"><div class="xwhy__box"><h3>Why you’ll <span>love it</span></h3><ul><li><img src="assets/cv/fr-pinering.webp" alt=""><b>Real pineapple taste</b></li><li><img src="assets/cv/fr-leaf.webp" alt=""><b>Rosemary &amp; amaro</b></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="27" r="7"/><circle cx="26" cy="14" r="5"/><circle cx="29" cy="30" r="3.5"/><circle cx="15" cy="9" r="2.5"/></svg><b>Lightly sparkling</b></li><li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 6h10l-1 10a4 4 0 0 1-8 0zM13 20v12M9 33h8M22 6h10l-1 10a4 4 0 0 1-8 0zM27 20v12M23 33h8"/></svg><b>Made for sharing</b></li></ul></div></div>
+  </div>
+  <div class="xpd2__right">
+  <div class="xpd__info">
+    <img class="xpd2__deco" src="assets/cv/fr-pinering.webp" alt="">
+    <span class="tapelabel">Flavour No. 04 · Pineapple &amp; Amaro</span>
+    <h2 class="ftitle">Pineapple <span>Paradise</span></h2>
+    <p class="xpd__desc">Sweet sun-ripened pineapple, garden-fresh herbs and a touch of Amaro. An adventurous spritz — just like Pina, who cycles the countryside markets hunting exotic botanicals.</p>
+    <div class="xpd__char"><img src="assets/char-pineapple.webp" alt="Pina"><div><b>Pina · <i>The Adventurer</i></b><q>Grab your hat — we’re going on an adventure!</q></div><span class="xpd2__stars" aria-label="Rated 5 out of 5">★★★★★<small>Fan favourite</small></span></div>
+    <div class="notes"><span class="note">Ripe pineapple</span><span class="note">A touch of Amaro</span><span class="note note--hot">5% ABV · serve chilled</span></div>
+    <div class="xspecs"><div><b>330</b><span>ml</span></div><div><b>5.0%</b><span>alc./vol.</span></div><div><b><img src="assets/cv/fr-pinering.webp" alt=""></b><span>real fruit</span></div><div><b>0</b><span>artificial</span></div></div>
+    <dl class="xpd__meta xpd2__meta"><div><dt><i>🍴</i>Tastes like</dt><dd>A bike ride to nowhere</dd></div><div><dt><i>🧺</i>Pair with</dt><dd>Spicy tacos, BBQ</dd></div><div><dt><i>🥂</i>Serve in</dt><dd>Highball, orange twist</dd></div></dl>
+    <p class="ingr"><b>Ingredients:</b> Sparkling water, craft spirit, natural pineapple juice, Amaro, botanical herb extracts, natural flavours.</p>
+    <div class="xpd__buy">
+      <span class="price">$4.99 <small>/ can</small></span>
+      <div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="48" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div>
+      <button class="btn btn--red addcart" data-id="pineapple" data-name="Pineapple Paradise" data-price="4.99" data-img="assets/can-pineapple-front.webp">Add to basket +</button>
+      <button class="xheart" type="button" aria-pressed="false" aria-label="Save Pineapple Paradise to favourites">♥</button>
+    </div>
+  </div>
+  <div class="xalso"><h3 class="xalso__h">You may also <span>like</span></h3><div class="xalso__row"><a href="#p-strawberry" class="xalso__card" style="--c:#B4252F"><img src="assets/can-strawberry-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-strawberry.webp" alt=""><span><b>Strawberry Fizz</b><em>$4.99</em></span><i>→</i></a><a href="#p-watermelon" class="xalso__card" style="--c:#D0473A"><img src="assets/can-watermelon-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-melon.webp" alt=""><span><b>Watermelon Splash</b><em>$4.99</em></span><i>→</i></a><a href="#p-blueberry" class="xalso__card" style="--c:#353A7A"><img src="assets/can-blueberry-front.webp" alt=""><img class="xalso__fruit" src="assets/cv/fr-blueberries.webp" alt=""><span><b>Blueberry Kiss</b><em>$4.99</em></span><i>→</i></a></div></div>
+  </div>
+</article>
+</div></section>
+
+<section class="xcompare">
+  <div class="wrap">
+    <div class="xhead center"><span class="xtag "><i></i>Side by side</span>
+      <div class="sprigs"><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--l"><h2 class="display display--xl reveal">Find your <span class="red">favourite.</span></h2><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--r"></div>
+      <p class="lead">Same 330 ml, same 5% — four very different moods. Here’s how they stack up.</p></div>
+    <div class="xcompare__wrap"><table class="xcompare__t">
+      <thead><tr><th>Flavour</th><th>Sweet</th><th>Fizz</th><th>Herbal</th><th>Zest</th><th>Pair with</th><th></th></tr></thead>
+      <tbody><tr><th><img src="assets/can-strawberry-front.webp" alt=""><span><b style="color:#B4252F">Strawberry Fizz</b><small>Wild Berry Apéritif</small></span></th><td data-l="Sweet"><i class="bar" style="--v:5;--c:#B4252F"></i></td><td data-l="Fizz"><i class="bar" style="--v:4;--c:#B4252F"></i></td><td data-l="Herbal"><i class="bar" style="--v:3;--c:#B4252F"></i></td><td data-l="Zest"><i class="bar" style="--v:3;--c:#B4252F"></i></td><td data-l="Pair with">Burrata, salty crisps</td><td><a href="#p-strawberry" class="xlink">See it →</a></td></tr><tr><th><img src="assets/can-watermelon-front.webp" alt=""><span><b style="color:#D0473A">Watermelon Splash</b><small>Melon &amp; Herbal Spritz</small></span></th><td data-l="Sweet"><i class="bar" style="--v:4;--c:#D0473A"></i></td><td data-l="Fizz"><i class="bar" style="--v:4;--c:#D0473A"></i></td><td data-l="Herbal"><i class="bar" style="--v:4;--c:#D0473A"></i></td><td data-l="Zest"><i class="bar" style="--v:2;--c:#D0473A"></i></td><td data-l="Pair with">Feta salad, grilled prawns</td><td><a href="#p-watermelon" class="xlink">See it →</a></td></tr><tr><th><img src="assets/can-blueberry-front.webp" alt=""><span><b style="color:#353A7A">Blueberry Kiss</b><small>Blueberry Botanical</small></span></th><td data-l="Sweet"><i class="bar" style="--v:2;--c:#353A7A"></i></td><td data-l="Fizz"><i class="bar" style="--v:3;--c:#353A7A"></i></td><td data-l="Herbal"><i class="bar" style="--v:5;--c:#353A7A"></i></td><td data-l="Zest"><i class="bar" style="--v:4;--c:#353A7A"></i></td><td data-l="Pair with">Goat cheese, dark chocolate</td><td><a href="#p-blueberry" class="xlink">See it →</a></td></tr><tr><th><img src="assets/can-pineapple-front.webp" alt=""><span><b style="color:#C9542C">Pineapple Paradise</b><small>Pineapple &amp; Amaro</small></span></th><td data-l="Sweet"><i class="bar" style="--v:4;--c:#C9542C"></i></td><td data-l="Fizz"><i class="bar" style="--v:3;--c:#C9542C"></i></td><td data-l="Herbal"><i class="bar" style="--v:2;--c:#C9542C"></i></td><td data-l="Zest"><i class="bar" style="--v:5;--c:#C9542C"></i></td><td data-l="Pair with">Spicy tacos, BBQ</td><td><a href="#p-pineapple" class="xlink">See it →</a></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="xquiz">
+  <div class="wrap">
+    <div class="xhead center"><span class="xtag "><i></i>60-second quiz</span>
+      <div class="sprigs"><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--l"><h2 class="display display--xl reveal">Still can’t <span class="red">choose?</span></h2><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--r"></div>
+      <p class="lead">Three quick questions and we’ll match you with your Berryvale.</p></div>
+    <div class="quiz__box xquiz__box">
+      <i class="xquiz__tape"></i>
+      <div class="quiz__step on"><div class="quiz__count">Question 1 / 3 <span class="qdots"><i class="on"></i><i class=""></i><i class=""></i></span></div><h3 class="quiz__q">Your perfect afternoon?</h3><div class="quiz__opts"><button class="qopt" data-v="strawberry"><img src="assets/cv/quiz-1.webp" alt="" class=""><span class="qopt__t"><b>Market stroll</b><small>Browsing stalls, tasting everything</small></span></button><button class="qopt" data-v="watermelon"><img src="assets/cv/quiz-2.webp" alt="" class=""><span class="qopt__t"><b>Picnic in the park</b><small>Blanket, friends, no plans</small></span></button><button class="qopt" data-v="blueberry"><img src="assets/cv/quiz-3.webp" alt="" class=""><span class="qopt__t"><b>Quiet café</b><small>A good book and a corner table</small></span></button><button class="qopt" data-v="pineapple"><img src="assets/cv/quiz-4.webp" alt="" class=""><span class="qopt__t"><b>Bike ride</b><small>Somewhere you’ve never been</small></span></button></div></div><div class="quiz__step"><div class="quiz__count">Question 2 / 3 <span class="qdots"><i class="on"></i><i class="on"></i><i class=""></i></span></div><h3 class="quiz__q">Pick a snack.</h3><div class="quiz__opts"><button class="qopt" data-v="strawberry"><img src="assets/cv/fr-strawberry.webp" alt="" class="qopt__ico"><span class="qopt__t"><b>Burrata &amp; crisps</b><small>Creamy meets crunchy</small></span></button><button class="qopt" data-v="watermelon"><img src="assets/cv/fr-melon.webp" alt="" class="qopt__ico"><span class="qopt__t"><b>Feta salad</b><small>Fresh, salty, summery</small></span></button><button class="qopt" data-v="blueberry"><img src="assets/cv/fr-blueberries.webp" alt="" class="qopt__ico"><span class="qopt__t"><b>Dark chocolate</b><small>A little bittersweet</small></span></button><button class="qopt" data-v="pineapple"><img src="assets/cv/fr-pinering.webp" alt="" class="qopt__ico"><span class="qopt__t"><b>Spicy tacos</b><small>Bring the heat</small></span></button></div></div><div class="quiz__step"><div class="quiz__count">Question 3 / 3 <span class="qdots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div><h3 class="quiz__q">Your vibe?</h3><div class="quiz__opts"><button class="qopt" data-v="strawberry"><img src="assets/cv/fr-strawberry.webp" alt="" class="qopt__ico"><span class="qopt__t"><b>Sweet &amp; bubbly</b><small>Life of the party</small></span></button><button class="qopt" data-v="watermelon"><img src="assets/cv/fr-melon.webp" alt="" class="qopt__ico"><span class="qopt__t"><b>Fresh &amp; easy-going</b><small>Everyone’s favourite</small></span></button><button class="qopt" data-v="blueberry"><img src="assets/cv/fr-blueberries.webp" alt="" class="qopt__ico"><span class="qopt__t"><b>Sharp &amp; balanced</b><small>Quietly clever</small></span></button><button class="qopt" data-v="pineapple"><img src="assets/cv/fr-pinering.webp" alt="" class="qopt__ico"><span class="qopt__t"><b>Bold &amp; adventurous</b><small>First to say yes</small></span></button></div></div>
+      <div class="quiz__result" id="qresult">
+        <img src="assets/can-strawberry-front.webp" alt="" id="qimg">
+        <div><div class="quiz__count">You are…</div><h3 class="ftitle" id="qname" style="--c:var(--red)">Strawberry Fizz</h3>
+          <p id="qdesc"></p><a href="#p-strawberry" class="btn btn--red" id="qlink">See my can <span class="arrow">→</span></a><button class="quiz__again" id="qagain">Try again</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="xfilm" id="films">
+  <div class="wrap">
+    <div class="xhead center"><span class="xtag "><i></i>Shot on the farm</span>
+      <div class="sprigs"><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--l"><h2 class="display display--xl cream reveal">Pour one with us.</h2><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--r"></div>
+      <p class="xfilm__sub">Four short films, one for each character. Pick a flavour and roll the tape.</p></div>
+    <div class="xfilm__grid">
+      <div class="xfilm__screen">
+        <video class="xfilm__v" muted playsinline preload="none" poster="assets/film/strawberry.webp" aria-label="Berryvale product film" data-film></video>
+        <span class="xfilm__rec"><i></i> Now pouring</span>
+        <span class="xfilm__now" data-film-name>Strawberry Fizz</span>
+        <div class="xfilm__bar"><i data-film-bar></i></div>
+      </div>
+      <ul class="xfilm__tabs" role="tablist">
+        <li><button class="xfilm__tab is-on" role="tab" aria-selected="true" data-film-k="strawberry" data-name="Strawberry Fizz">
+          <img src="assets/film/photo-strawberry.webp" alt="Strawberry Fizz can with fresh strawberries" loading="lazy">
+          <span class="xfilm__t"><b>Strawberry Fizz</b><small>Wild berry apéritif, poured over crystal.</small></span><span class="xfilm__p"><i></i></span></button></li><li><button class="xfilm__tab" role="tab" aria-selected="false" data-film-k="watermelon" data-name="Watermelon Splash">
+          <img src="assets/film/photo-watermelon.webp" alt="Watermelon Splash can with fresh watermelon" loading="lazy">
+          <span class="xfilm__t"><b>Watermelon Splash</b><small>Sliced on the farm, served over ice.</small></span><span class="xfilm__p"><i></i></span></button></li><li><button class="xfilm__tab" role="tab" aria-selected="false" data-film-k="blueberry" data-name="Blueberry Kiss">
+          <img src="assets/film/photo-blueberry.webp" alt="Blueberry Kiss can with fresh blueberries" loading="lazy">
+          <span class="xfilm__t"><b>Blueberry Kiss</b><small>Blueberries drop in. Bubbles rise.</small></span><span class="xfilm__p"><i></i></span></button></li><li><button class="xfilm__tab" role="tab" aria-selected="false" data-film-k="pineapple" data-name="Pineapple Paradise">
+          <img src="assets/film/photo-pineapple.webp" alt="Pineapple Paradise can with fresh pineapple" loading="lazy">
+          <span class="xfilm__t"><b>Pineapple Paradise</b><small>A fresh cut, a touch of Amaro.</small></span><span class="xfilm__p"><i></i></span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="xshop" id="shop">
+  <img src="assets/cv/orn-green.webp" alt="" class="xcrew__orn xcrew__orn--l"><img src="assets/cv/orn-green.webp" alt="" class="xcrew__orn xcrew__orn--r">
+  <div class="wrap">
+    <div class="xhead center"><span class="xtag "><i></i>The market stall</span>
+      <div class="sprigs"><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--l"><h2 class="display display--xl cream reveal">Grab a pack.</h2><img src="assets/cv/deco-sprig.webp" alt="" class="sprig sprig--r"></div></div>
+    <div class="xshop__grid">
+      <article class="product xpack">
+        <span class="xpack__badge">Try one</span>
+        <div class="xpack__img"><img src="assets/cv/pack-single.webp" alt="A single can of Berryvale"></div>
+        <h3>The Single</h3><p>One 330 ml can, any flavour. For the curious.</p>
+        <select class="product__sel" aria-label="Choose flavour"><option value="strawberry">Strawberry Fizz</option><option value="watermelon">Watermelon Splash</option><option value="blueberry">Blueberry Kiss</option><option value="pineapple">Pineapple Paradise</option></select>
+        <div class="product__buy"><span class="price">$4.99</span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="48" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-single data-price="4.99">Add +</button></div>
+      </article>
+      <article class="product xpack xpack--hero">
+        <span class="xpack__ribbon">Best seller</span>
+        <div class="xpack__img"><img src="assets/cv/box-4.webp" alt="Berryvale Variety Pack: 4 × 330 ml cans in a carry box"></div>
+        <h3>Variety 4-Pack</h3><p>One of each flavour in a carry box. The perfect intro to Berryvale.</p>
+        <ul class="xpack__inc"><li><img src="assets/cv/fr-strawberry.webp" alt="">Strawberry</li><li><img src="assets/cv/fr-melon.webp" alt="">Watermelon</li><li><img src="assets/cv/fr-blueberries.webp" alt="">Blueberry</li><li><img src="assets/cv/fr-pinering.webp" alt="">Pineapple</li></ul>
+        <div class="product__buy"><span class="price">$17.99 <s>$19.96</s></span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="24" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-id="pack4" data-name="Variety 4-Pack" data-price="17.99" data-img="assets/cv/box-4.webp">Add +</button></div>
+      </article>
+      <article class="product xpack">
+        <span class="xpack__badge">Party mode</span>
+        <div class="xpack__img"><img src="assets/cv/box-12.webp" alt="Berryvale Variety Pack: 12 × 330 ml cans"></div>
+        <h3>Variety 12-Pack</h3><p>Three of each flavour. For picnics, rooftops and long tables.</p>
+        <span class="xpack__save">Save 17%</span>
+        <div class="product__buy"><span class="price">$49.99 <s>$59.88</s></span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="10" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-id="pack12" data-name="Variety 12-Pack" data-price="49.99" data-img="assets/cv/box-12.webp">Add +</button></div>
+      </article>
+      <article class="product xpack">
+        <span class="xpack__badge">Best value</span>
+        <div class="xpack__img"><img src="assets/cv/box-24.webp" alt="Berryvale 24-can Variety Pack"></div>
+        <h3>Variety 24-Pack</h3><p>Six of each flavour — stock the fridge for the whole season.</p>
+        <span class="xpack__save">Save 21%</span>
+        <div class="product__buy"><span class="price">$94.99 <s>$119.76</s></span><div class="qty" data-qty><button type="button" aria-label="Less">−</button><input type="number" min="1" max="6" value="1" aria-label="Quantity"><button type="button" aria-label="More">+</button></div><button class="btn btn--red btn--sm addcart" data-id="pack24" data-name="Variety 24-Pack" data-price="94.99" data-img="assets/cv/box-24.webp">Add +</button></div>
+      </article>
+    </div>
+    <div class="xperks">
+      <div><b>🚚</b><span><strong>Free delivery</strong> on orders over $30</span></div>
+      <div><b>❄️</b><span><strong>Chill-ready</strong> — fridge 2 hours and go</span></div>
+      <div><b>💵</b><span><strong>Cash on delivery</strong> or bank transfer</span></div>
+      <div><b>🔞</b><span><strong>ID checked</strong> on delivery · drink responsibly</span></div>
+    </div>
+    <p class="shop__note">Sold only to adults aged 18+ (21+ where required by law). Prices in USD, sales tax included.</p>
+  </div>
+</section>
+<section class="xfind">
+  <div class="xawning" aria-hidden="true"></div>
+  <div class="wrap xfind__grid">
+    <div class="xfind__copy">
+      <h2 class="display display--xl">Available at <span class="red">supermarkets &amp; convenience stores</span> nationwide.</h2>
+      <p class="lead">Discover more at <b>www.berryvale.com</b> ✦ Hotline <b>1900 8888</b> ✦ Try it today!</p>
+      <form class="newsletter" id="newsletter"><label for="email" class="sr">Email</label>
+        <input id="email" type="email" placeholder="your@email.com" required><button class="btn btn--red" type="submit">Join the valley <span class="arrow">→</span></button></form>
+      <p class="xnote">✦ Receive fresh news &amp; recipes from the valley!</p>
+      <p class="newsletter__ok" hidden>You’re on the list! Fresh news from the orchard, coming soon. 🍓</p>
+    </div>
+    <div class="xfind__cans"><img src="assets/cv/avail-cans.webp" alt="The four Berryvale cans with fresh fruit"></div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <img src="assets/cv/foot-orn.webp" alt="" class="footer__orn footer__orn--l"><img src="assets/cv/foot-orn.webp" alt="" class="footer__orn footer__orn--r">
+  <div class="footer__inner wrap">
+    <img src="assets/logo.webp" alt="Berryvale" class="footer__logo">
+    <div class="footer__cols">
+      <div><h4>Explore</h4><a href="story.html">Our story</a><a href="products.html">Products &amp; flavours</a><a href="serve.html">How to serve</a><a href="faq.html">FAQ &amp; contact</a><a href="orders.html">My orders</a></div>
+      <div><h4>Contact</h4><a href="tel:19008888">Hotline 1900 8888</a><a href="https://www.berryvale.com">www.berryvale.com</a><a href="#">@berryvalecraft</a></div>
+      <div><h4>Produced &amp; canned by</h4><p>Berryvale Craft Cocktails<br>Berryvale Farm</p></div>
+    </div>
+  </div>
+  <div class="footer__big" aria-hidden="true"><span>★</span> Taste the Valley <span>★</span></div>
+  <div class="footer__legal wrap"><span>© 2026 Berryvale Craft Cocktails</span><span>18+ only · Please drink responsibly · Do not drink and drive</span></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js?v=63"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# raw source material (kept locally, not part of the site)
+/_raw/
+/download/
+/tải xuống (1)/
+/PRODUCT */
+/screenshots/
+/screens/
+/*.mp4
+/*.png
+!/logo.png
+.claude/
+.DS_Store
+__pycache__/
