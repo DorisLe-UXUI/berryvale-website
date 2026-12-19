@@ -1865,3 +1865,109 @@ img[src*="/lc-"]{object-fit:contain}
   .xlineup .xdeco:last-of-type{right:4%!important}
   .footer__legal{padding-bottom:64px}
 }
+
+/* ================= v7: product rows — one layout for computers, one for phones ================= */
+.xpd2::after{display:none!important}
+.xpd2.xpd--rev .xpd2__left{order:0!important}
+.xpd2.xpd--rev::before{--gx:28%}
+/* computers: gallery + reasons on the left, details + more flavours on the right, both columns the same height */
+@media (min-width:1101px){
+  .xpd2{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;align-items:stretch!important;
+    gap:clamp(30px,3vw,52px)!important;min-height:0!important;padding:48px 0 64px!important}
+  .xpd2__left{display:grid!important;grid-template-columns:78px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:30px;row-gap:34px;align-items:stretch!important}
+  .xpd2__left>.xpd__viewer{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:16px;min-height:0}
+  .xpd2__left>.xthumbs{grid-column:1;grid-row:1;align-self:end;display:flex!important;flex-direction:column;gap:10px;padding:0}
+  .xpd2__left>.xwhy{grid-column:1 / -1;grid-row:2;margin:0}
+  .xpd2 .xthumb{width:78px;height:78px!important;aspect-ratio:auto!important}
+  .xpd2 .xthumb span{font-size:9px;padding:1px 7px}
+  .xpd2 .xpd__stage{flex:1 1 auto;aspect-ratio:auto!important;height:auto!important;min-height:380px}
+  .xpd2__right{display:flex!important;flex-direction:column;gap:34px}
+  .xpd2 .xalso{margin-top:0}
+  .xpd2 .xwhy__char{height:132px;width:auto;margin-right:-38px}
+}
+/* phones and small tablets: one column in shopping order — photos, details, reasons, more flavours */
+@media (max-width:1100px){
+  .xpd2{display:flex!important;flex-direction:column;align-items:stretch!important;gap:20px!important;min-height:0!important;padding:60px 0 70px!important;max-width:720px;margin-inline:auto}
+  .xpd2__left,.xpd2__right{display:contents!important}
+  .xpd2 .xpd__viewer{order:1}
+  .xpd2 .xpd__viewer,.xpd2 .xthumbs,.xpd2 .xpd__info,.xpd2 .xwhy,.xpd2 .xalso{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+  .xpd2 .xthumbs{order:2;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:0 2px}
+  .xpd2 .xpd__info{order:3;margin-top:14px}
+  .xpd2 .xwhy{order:4;margin-top:26px}
+  .xpd2 .xalso{order:5;margin-top:26px}
+  .xpd2 .xpd__modes{display:none}
+  .xpd2 .xpd__stage{aspect-ratio:5/4!important;height:auto!important;min-height:0!important}
+  .xpd2 .xthumb{height:auto!important;aspect-ratio:1/1!important;width:auto}
+  .xpd2 .xthumb span{font-size:8.5px;padding:1px 5px;bottom:3px}
+  .xpd2 .notes{display:flex;flex-wrap:wrap;gap:6px}
+  .xpd2 .notes .note{margin:0}
+}
+@media (max-width:820px){
+  .xpd2{padding:44px 0 56px!important;gap:16px!important}
+  .xpd2 .xpd__stage{border-radius:18px}
+  .xpd2__badge{width:70px!important;right:16px!important;bottom:16px!important}
+  .xpd2 .xpd__no{left:12px;top:10px;font-size:11px;padding:3px 10px}
+  .xpd2 .xpd__info{padding:22px 16px 18px!important;border-radius:18px;box-shadow:7px 8px 0 rgba(30,74,45,.18)}
+  .xpd2 .ftitle{font-size:clamp(30px,9.2vw,40px)!important;padding-right:56px;margin:12px 0 10px!important}
+  .xpd2 .ftitle span{display:inline}
+  .xpd2__deco{width:58px!important;top:12px!important;right:10px!important}
+  .xpd2 .xpd__desc{font-size:15px;line-height:1.55;margin:0 0 14px}
+  .xpd2 .xpd__char{padding:8px 10px;gap:10px;margin:0 0 12px}
+  .xpd2 .xpd__char img{width:48px;height:48px}
+  .xpd2 .xpd__char b{font-size:13px}
+  .xpd2 .xpd__char q{font-size:16px}
+  .xpd2 .notes{margin:0 0 14px}
+  .xpd2 .note{font-size:10.5px;padding:5px 10px}
+  .xpd2 .xspecs{margin:0 0 14px}
+  .xpd2 .xspecs>div{padding:8px 2px;min-width:0}
+  .xpd2 .xspecs b{font-size:20px}
+  .xpd2 .xspecs b img{height:20px}
+  .xpd2 .xspecs span{font-size:9.5px;letter-spacing:.05em;white-space:nowrap}
+  .xpd2__meta{grid-template-columns:1fr!important;gap:0!important;margin:0 0 12px}
+  .xpd2__meta>div{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:2px solid var(--ink)}
+  .xpd2__meta>div+div{border-left:0!important;padding-left:0!important;border-top:2px dashed rgba(30,74,45,.25)}
+  .xpd2__meta dt{flex:none;width:112px}
+  .xpd2__meta dd{margin:0;font-size:14px}
+  .xpd2 .ingr{font-size:13px;line-height:1.5}
+  .xpd2 .xwhy__char{display:none}
+  .xpd2 .xwhy__box{padding:28px 12px 14px}
+  .xpd2 .xwhy__box h3{margin:-46px auto 14px;font-size:19px}
+  .xpd2 .xwhy ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+  .xpd2 .xwhy li:nth-child(3){border-left:0}
+  .xpd2 .xalso{padding:30px 0 14px}
+  .xpd2 .xalso__row{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 14px 8px;scrollbar-width:none}
+  .xpd2 .xalso__row::-webkit-scrollbar{display:none}
+  .xpd2 .xalso__card{flex:0 0 72%;scroll-snap-align:center;flex-direction:row!important;text-align:left!important;padding:8px 40px 8px 6px!important}
+  .xpd2 .xalso__card>img:first-child{height:72px}
+}
+@media (min-width:1101px){
+  .xpd2{padding:28px 0 56px!important}
+  .xpd2__deco{width:62px!important;top:16px!important;right:20px!important}
+  .xpd2 .xpd__info{padding:18px 24px 16px!important}
+  .xpd2 .xpd__char{margin:0 0 8px!important;padding:6px 12px 6px 8px}
+  .xpd2 .xpd__char img{width:42px;height:42px}
+  .xpd2 .notes{margin:0 0 8px!important}
+  .xpd2 .xspecs{margin:0 0 8px!important}
+  .xpd2 .xspecs>div{padding:6px 4px!important}
+  .xpd2 .xspecs b{font-size:21px!important}
+  .xpd2 .xspecs b img{height:21px!important}
+  .xpd2 .xpd__buy{margin-top:10px!important;padding-top:10px!important}
+  .xpd2 .xalso{padding:24px 10px 10px}
+  .xpd2 .xalso__card{padding:4px 8px 4px 4px!important}
+  .xpd2__left{row-gap:28px}
+  .xpd2__right{gap:28px}
+  .xpd2 .ftitle{font-size:clamp(28px,2.35vw,38px)!important;padding-right:64px;margin:8px 0 6px!important}
+  .xpd2 .ftitle span{display:inline!important}
+  .xpd2 .xpd__desc{font-size:14.5px;line-height:1.5;max-width:60ch}
+  .xpd2 .xalso{padding:26px 12px 12px}
+  .xpd2 .xalso__card>img:first-child{height:54px}
+  .xpd2 .xwhy__box{padding:12px 12px 10px 44px}
+  .xpd2 .xwhy li{gap:5px}
+  .xpd2 .xwhy__char{height:112px}
+}
+@media (min-width:821px) and (max-width:1100px){.xpd2 .xpd__stage{aspect-ratio:4/3!important}}
+@media (max-width:820px){
+  .xpd2__badge{width:74px!important;font-size:12px!important;line-height:1!important;right:14px!important;bottom:14px!important}
+  .xpd2 .tapelabel{font-size:10.5px!important;max-width:calc(100% - 56px);line-height:1.3}
+  .xpd2__deco{z-index:2}
+}

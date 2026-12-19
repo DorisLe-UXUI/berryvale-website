@@ -921,33 +921,6 @@
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
 
-/* products: every flavour block fits one desktop screen — scale the whole block down if it is taller than the view */
-(() => {
-  const arts = [...document.querySelectorAll('.xpd2')];
-  if (!arts.length) return;
-  const fit = () => {
-    const wide = innerWidth > 1100;
-    const hdr = document.querySelector('header');
-    const hb = hdr ? Math.max(96, (parseFloat(getComputedStyle(hdr).top) || 0) + hdr.offsetHeight + 14) : 110;
-    arts.forEach(a => {
-      a.style.zoom = ''; a.style.paddingTop = ''; a.style.paddingBottom = ''; a.style.minHeight = '';
-      if (!wide) return;
-      const cols = [...a.children].filter(c => c.matches('.xpd2__left, .xpd2__right'));
-      const need = Math.max(...cols.map(c => c.scrollHeight)) + 8;
-      const top = hb + 18, bot = 22, avail = innerHeight - top - bot;
-      const z = Math.max(.6, Math.min(1, avail / need));
-      a.style.zoom = z;
-      a.style.setProperty('padding-top', (top / z) + 'px', 'important');
-      a.style.setProperty('padding-bottom', (bot / z) + 'px', 'important');
-      a.style.setProperty('min-height', (innerHeight / z) + 'px', 'important');
-    });
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  };
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fit, 150); });
-  if (document.readyState === 'complete') fit(); else addEventListener('load', fit);
-  document.fonts && document.fonts.ready.then(fit);
-})();
-
 /* shop: flavour picker swaps the box photo and what goes into the basket; the single can follows its dropdown */
 (() => {
   const NM = { strawberry: 'Strawberry Fizz', watermelon: 'Watermelon Splash', blueberry: 'Blueberry Kiss', pineapple: 'Pineapple Paradise', variety: 'Mix' };
